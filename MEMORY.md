@@ -249,3 +249,17 @@
 - e2e：focus.sh に習慣の編集の「Time / None」、journal.sh に入力欄の説明を追加。使えない時間は仮想スマホで時刻を合わせにくいので未テスト（実機確認待ち）
 
 - 2026-11-23 リポジトリを公開に戻した（ユーザーの指示：Google Play に公開するまで公開のまま）。公開中は Actions の分数制限なし。APK はログイン不要
+
+## 2026-12-01 単語帳・何分使うか・未来の自分へのメッセージ・上限の延長は明日から・目標を目立たせる・朝の今日のタスク・言葉は18文字
+- 算数（MathQuiz）は「簡単すぎる」とのことで削除。askMode は "write"/"flip"/"type"。"math" の人は "write" に戻す
+- 単語帳：Guard.cards（prefs guard "vocab"＝[{id,f,b,m}]）、Vocab.kt（pick＝miss が多いほど出やすく、直前の問題は避ける／isCorrect＝NFKC・大小・空白を無視、「/、,」区切りのどれか）。問題が0件なら理由を書く方式で聞く（usesVocab）。めくる＝覚えてた/忘れてた、入力＝正解まで（3回まちがえると答えを見せる）。単体テスト VocabTest
+- 何分使うか：Guard.useTimerOn（既定オフ、オンにするとき通知の許可）。答えたあとに 5/10/15/30 → Guard.useUntil。UseTimer.check（GuardService から毎回）で過ぎたらお知らせ。画面を消したら取り消す
+- 未来の自分へのメッセージ：Guard.futureMsgs/futureOn（既定オン、未登録なら出ない）。AskScreen と待ち画面（GuardDialog）に1つランダム
+- 設定の置き場所：UnlockOptions.kt（方式・単語帳の編集・何分・メッセージ）を「身体の調子」のカードと設定の「スマホを開くとき」（UnlockSection）の両方に出す
+- 上限の変更（ユーザーと相談して決定）：**延ばす・外すのは翌日0時から**、短くする・新しく決めるのはすぐ。Guard.pendingLimits（prefs "pendingLimits"={pkg:[分(-1=外す), 日付]}）、applyPendingLimits は rollDay/isLimited から。setLimit は true=すぐ／false=予約。長押しメニューと設定に「明日から◯分」「予約を取り消す」（PendingLine）
+- 今日の目標を目立たせる：トップの GoalCard は未達成ならアクセント色。ロック解除時・待ち画面に TodayGoalBanner。"goal" 部品は前からの人にも1回だけ一番上に（"addedGoalTop"）
+- 朝の今日のタスク：GoalScreen で目標を決めたとき、Guard.morningTasksOn かつタスクのページを隠していなければ taskStepDay=今日 → MorningTasksScreen（持ち越しのタスク＋追加、「これで1日を始める」か「今日はタスクなし」）。設定の使えない時間帯の欄にスイッチ
+- 「タスク」→「今日のタスク」（page_tasks・w_tasks を unlock.py で上書き）。「これからについて」（有料化の予定）は設定・使い方から削除（文字は ask.py に残っている）
+- 今日の言葉：QuoteWrap（Journal.kt）で18文字ごとに改行（全角1・半角0.5、英単語は空白で、自分の改行はそのまま）。文字の大きさは画面幅から18文字が入る大きさ（最大19sp）。カード・全画面・入力欄（VisualTransformation）で同じ。単体テスト QuoteWrapTest
+- 文字は i18n/unlock.py（build.py の extras の最後）。使い方に「使う時間の上限を変えるとき」のカード
+- e2e：tasks（単語帳・メッセージ・何分）、simple（予約）、goal（朝のタスク）、top（方式の選択肢・今日のタスク）、tutorial（有料化の案内なし）

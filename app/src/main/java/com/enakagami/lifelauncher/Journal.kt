@@ -196,8 +196,7 @@ object QuoteWrap : androidx.compose.ui.text.input.VisualTransformation {
         var i = 0
         while (i < text.length) {
             val c = text[i]
-            if (c == '
-') { lineStart = i + 1; w = 0f; i++; continue }
+            if (c == '\n') { lineStart = i + 1; w = 0f; i++; continue }
             val u = units(c)
             if (w + u > PER_LINE && i > lineStart) {
                 // 英数字の途中なら、行の中の最後の空白の後ろで切る
@@ -220,8 +219,7 @@ object QuoteWrap : androidx.compose.ui.text.input.VisualTransformation {
         val b = breaks(text)
         if (b.isEmpty()) return text
         val sb = StringBuilder()
-        text.forEachIndexed { i, c -> if (i in b) sb.append('
-'); sb.append(c) }
+        text.forEachIndexed { i, c -> if (i in b) sb.append('\n'); sb.append(c) }
         return sb.toString()
     }
 
