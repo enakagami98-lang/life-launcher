@@ -51,17 +51,23 @@ $UI tapclass android.widget.EditText >/dev/null; sleep 4; softword abc; sleep 1
 $UI tap "Set it and start the day" >/dev/null; sleep 2
 lang ja-JP; snap after_goal
 expect_no_text "決めると目標の画面が消える" "夜のおやすみ時間が終わりました"
+expect_text "続けて今日のタスクの画面" "今日やることを入れましょう"
+expect_text "決めた目標が帯で出る" "abc"
+adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
+expect_text "タスクを入れるまでは戻される" "今日やることを入れましょう"
+lang en-US
+$UI tapclass android.widget.EditText >/dev/null; sleep 4; softword xyz; sleep 1; key KEYCODE_BACK
+$UI tap "Start my day" >/dev/null; sleep 2
+lang ja-JP; snap after_tasks
+expect_no_text "始めるとタスクの画面が消える" "今日やることを入れましょう"
 expect_text "トップ画面に戻る" "まずは誕生日と寿命を設定"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
 expect_app "決めた後は他のアプリを使える" com.android.chrome
 key KEYCODE_HOME
 
 log "== 4. トップ画面の「今日の目標」"
-$UI tap "表示する項目を編集" >/dev/null; sleep 2
-expect_text "部品の候補に今日の目標" "今日の目標"
-$UI tap "今日の目標を表示" >/dev/null; sleep 1
-for i in 1 2 3; do $UI tap "今日の目標を上へ" >/dev/null; sleep 1; done
-$UI tap "保存" >/dev/null; sleep 2; snap goal_widget
+snap goal_widget
+expect_text "今日の目標は最初から表示" "今日の目標"
 expect_text "決めた目標がトップに出る" "abc"
 
 log "== 5. もう一度ロック解除しても、もう聞かれない"

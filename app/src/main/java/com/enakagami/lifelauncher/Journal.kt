@@ -147,7 +147,7 @@ fun QuoteCard(store: Store, today: LocalDate) {
         if (q == null) {
             Text(stringResource(R.string.q_empty), fontSize = 15.sp, color = SubInk, textAlign = TextAlign.Center)
         } else {
-            Text("“${q.text}”", style = quoteStyle(), maxLines = 5, overflow = TextOverflow.Ellipsis)
+            Text("“${QuoteWrap.wrap(q.text)}”", style = quoteStyle(), maxLines = 7, overflow = TextOverflow.Ellipsis)
             quoteCredit(q)?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(it, fontSize = 13.sp, color = SubInk, textAlign = TextAlign.Center)
@@ -162,24 +162,82 @@ fun QuoteCard(store: Store, today: LocalDate) {
  * 横幅も同じにするため、どれも「画面の端から20dp＋カードの内側 QuoteSidePad」にそろえる
  */
 @Composable
-private fun quoteStyle(color: androidx.compose.ui.graphics.Color = Ink) = userTextStyle().merge(
-    androidx.compose.ui.text.TextStyle(
-        fontSize = 19.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic,
-        color = color, textAlign = TextAlign.Center,
+private fun quoteStyle(color: androidx.compose.ui.graphics.Color = Ink): androidx.compose.ui.text.TextStyle {
+    // 1行に18文字（全角）がちょうど入る大きさにする（2026-12-01 ユーザーの依頼：18文字で改行に統一）。
+    // 横幅は「画面の端から20dp＋カードの内側 QuoteSidePad」の両側を引いた分。“ ” の分も少し見ておく
+    val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 40 - QuoteSidePad.value * 2
+    val size = with(androidx.compose.ui.platform.LocalDensity.current) { (width / (QuoteWrap.PER_LINE + 1.6f)).dp.toSp() }
+    val fs = if (size.value > 19f) 19.sp else size
+    return userTextStyle().merge(
+        androidx.compose.ui.text.TextStyle(
+            fontSize = fs, lineHeight = fs * 1.5f, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic,
+            color = color, textAlign = TextAlign.Center,
+        )
     )
-)
+}
 
 private val QuoteSidePad = 22.dp
 
-/** 前後に “ ” を付けて見せる（保存する文字には付けない） */
-private object QuoteMarks : androidx.compose.ui.text.input.VisualTransformation {
+/**
+ * 今日の言葉を18文字ごとに改行して、前後に “ ” を付けて見せる（保存する文字には付けない）。
+ * トップのカード・全画面・入力欄で同じ位置で改行する。全角は1文字、半角は0.5文字と数え、
+ * 英単語の途中では切らない（行の中に空白があれば、その後ろで改行）。自分で入れた改行はそのまま
+ */
+object QuoteWrap : androidx.compose.ui.text.input.VisualTransformation {
+    const val PER_LINE = 18
+
+    private fun units(c: Char) = if (c.code >= 0x2E80 || c.code in 0xFF01..0xFF60) 1f else 0.5f
+
+    /** 改行を入れる位置（元の文字の何文字目の前か） */
+    fun breaks(text: String): List<Int> {
+        val out = mutableListOf<Int>()
+        var lineStart = 0
+        var w = 0f
+        var i = 0
+        while (i < text.length) {
+            val c = text[i]
+            if (c == '
+') { lineStart = i + 1; w = 0f; i++; continue }
+            val u = units(c)
+            if (w + u > PER_LINE && i > lineStart) {
+                // 英数字の途中なら、行の中の最後の空白の後ろで切る
+                var at = i
+                if (u < 1f && !c.isWhitespace()) {
+                    val sp = text.lastIndexOf(' ', i - 1)
+                    if (sp >= lineStart && sp + 1 < i) at = sp + 1
+                }
+                out += at
+                lineStart = at
+                w = (at until i).sumOf { units(text[it]).toDouble() }.toFloat()
+            }
+            w += u
+            i++
+        }
+        return out
+    }
+
+    fun wrap(text: String): String {
+        val b = breaks(text)
+        if (b.isEmpty()) return text
+        val sb = StringBuilder()
+        text.forEachIndexed { i, c -> if (i in b) sb.append('
+'); sb.append(c) }
+        return sb.toString()
+    }
+
     override fun filter(text: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.input.TransformedText {
-        val len = text.length
+        val s = text.text
+        val b = breaks(s)
+        val len = s.length
         return androidx.compose.ui.text.input.TransformedText(
-            androidx.compose.ui.text.AnnotatedString("“") + text + androidx.compose.ui.text.AnnotatedString("”"),
+            androidx.compose.ui.text.AnnotatedString("“" + wrap(s) + "”"),
             object : androidx.compose.ui.text.input.OffsetMapping {
-                override fun originalToTransformed(offset: Int) = offset + 1
-                override fun transformedToOriginal(offset: Int) = (offset - 1).coerceIn(0, len)
+                override fun originalToTransformed(offset: Int) = offset + 1 + b.count { it <= offset }
+                override fun transformedToOriginal(offset: Int): Int {
+                    // k 番目の改行は、改行後の文字列の p + k の位置にある
+                    val w = offset - 1
+                    return (w - b.withIndex().count { (k, p) -> p + k < w }).coerceIn(0, len)
+                }
             },
         )
     }
@@ -203,7 +261,7 @@ private fun QuoteTextField(value: String, onChange: (String) -> Unit) {
                 value = value,
                 onValueChange = onChange,
                 textStyle = quoteStyle(),
-                visualTransformation = if (value.isEmpty()) androidx.compose.ui.text.input.VisualTransformation.None else QuoteMarks,
+                visualTransformation = if (value.isEmpty()) androidx.compose.ui.text.input.VisualTransformation.None else QuoteWrap,
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(Blue),
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
@@ -348,7 +406,7 @@ fun QuoteScreen(store: Store, today: LocalDate, onClose: () -> Unit) {
         } else {
             // 今日の言葉と、その詳しいこと（誰の言葉・出どころ・前後の文脈）
             Column(Modifier.fillMaxWidth().card().padding(horizontal = QuoteSidePad, vertical = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("“${q.text}”", style = quoteStyle())
+                Text("“${QuoteWrap.wrap(q.text)}”", style = quoteStyle())
             }
             listOf(R.string.q_by to q.by, R.string.q_source to q.source, R.string.q_note to q.note)
                 .filter { it.second.isNotBlank() }

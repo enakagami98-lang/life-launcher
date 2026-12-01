@@ -75,6 +75,7 @@ fun GuardDialog(req: GuardRequest, label: String, onLaunch: (Int) -> Unit, onClo
         }
     }
     val waited = progress >= 1f
+    val future = remember(req.id) { Guard.futureMsg() }
 
     Dialog(onDismissRequest = onClose, properties = DialogProperties(dismissOnClickOutside = false)) {
         Column(
@@ -84,6 +85,8 @@ fun GuardDialog(req: GuardRequest, label: String, onLaunch: (Int) -> Unit, onClo
                 .padding(26.dp),
         ) {
             Text(label, color = SubInk, fontSize = 15.sp)
+            TodayGoalBanner(Modifier.padding(top = 10.dp))
+            future?.let { FutureMessage(it, Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(8.dp))
             when {
                 remainMin <= 0 -> {

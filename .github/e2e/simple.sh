@@ -34,6 +34,25 @@ $UI tap "5" >/dev/null; sleep 2
 $UI long "Chrome" >/dev/null; sleep 2; snap sheet_limited
 expect_text "登録済みの表示" "使いすぎ防止：1日 5分"
 expect_text "外す項目" "使いすぎ防止から外す"
+log "== 1b. 上限を延ばす・外すのは明日から（短くするのはすぐ）"
+$UI tap "1日の上限を変更" >/dev/null; sleep 2
+expect_text "延長は明日からの注意" "明日から反映されます。短くするのは"
+$UI tap "60" >/dev/null; sleep 2; snap limit_reserved
+expect_text "延ばすと明日からの予約" "明日から60分"
+key KEYCODE_BACK
+$UI long "Chrome" >/dev/null; sleep 2; snap limit_today
+expect_text "今日は5分のまま" "今は1日 5分（明日から60分）"
+expect_text "予約中は取り消しの項目" "予約を取り消す"
+$UI tap "予約を取り消す" >/dev/null; sleep 2
+$UI long "Chrome" >/dev/null; sleep 2
+expect_no_text "取り消すと予約が消える" "明日から60分"
+$UI tap "使いすぎ防止から外す" >/dev/null; sleep 2
+$UI long "Chrome" >/dev/null; sleep 2; snap limit_remove_reserved
+expect_text "外すのも明日から" "明日から制限なし"
+expect_text "今日はまだ制限中" "使いすぎ防止：1日 5分"
+$UI tap "予約を取り消す" >/dev/null; sleep 2
+$UI long "Chrome" >/dev/null; sleep 2
+expect_no_text "外す予約も取り消せる" "明日から制限なし"
 key KEYCODE_BACK
 # 日本語表示ではアプリ名が「時計」になる。トップの部品が増えたので3回スクロールしてお気に入りへ
 $UI long "時計" >/dev/null; sleep 2; $UI tap "お気に入りに追加" >/dev/null; sleep 2

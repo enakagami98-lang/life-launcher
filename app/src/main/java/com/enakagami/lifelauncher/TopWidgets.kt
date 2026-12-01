@@ -185,6 +185,18 @@ private fun MottoCard(motto: String, onEdit: () -> Unit) {
 // ---- 今日の目標 ----
 @Composable
 private fun GoalCard(goal: String, done: Boolean, onClick: () -> Unit) {
+    // 決めてあってまだ達成していない目標は、アクセント色のカードで目立たせる（忘れないように）
+    if (goal.isNotBlank() && !done) {
+        Column(
+            Modifier.fillMaxWidth().clip(CardShape).background(Blue).clickable(onClick = onClick)
+                .padding(horizontal = 22.dp, vertical = 16.dp),
+        ) {
+            Text(stringResource(R.string.goal_title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = OnAccent.copy(alpha = 0.8f))
+            Spacer(Modifier.height(4.dp))
+            Text(goal, fontSize = 20.sp, fontWeight = FontWeight.Black, color = OnAccent, lineHeight = 28.sp, style = userTextStyle())
+        }
+        return
+    }
     CardColumn(onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SmallLabel(stringResource(R.string.goal_title), Modifier.weight(1f))

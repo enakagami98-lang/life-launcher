@@ -48,16 +48,16 @@ expect_text "部品の候補：習慣チェック" "今日の習慣チェック"
 expect_text "部品の候補：歩数" "歩数"
 $UI tapp "昨日のふり返り" >/dev/null; sleep 1
 expect_text "部品の候補：昨日のふり返り" "昨日のふり返り"
-$UI tap "タスクを表示" >/dev/null; sleep 1
-for i in 1 2 3; do $UI tap "タスクを上へ" >/dev/null; sleep 1; done
+$UI tap "今日のタスクを表示" >/dev/null; sleep 1
+for i in 1 2 3; do $UI tap "今日のタスクを上へ" >/dev/null; sleep 1; done
 $UI tap "人生のモットーを表示" >/dev/null; sleep 1
 $UI tap "保存" >/dev/null; sleep 2; snap edited
 expect_no_text "モットーを非表示" "タップして、人生のモットーを入力"
-o=$(order タスク 今日のスマホ 今月の支払額)
-[ "$o" = "タスク<今日のスマホ<今月の支払額" ] && ok "タスクが一番上 ($o)" || ng "並び順 (期待 タスク<今日のスマホ<今月の支払額 / 実際 $o)"
+o=$(order 今日のタスク 今日のスマホ 今月の支払額)
+[ "$o" = "今日のタスク<今日のスマホ<今月の支払額" ] && ok "タスクが一番上 ($o)" || ng "並び順 (期待 タスク<今日のスマホ<今月の支払額 / 実際 $o)"
 key KEYCODE_HOME
-o=$(order タスク 今日のスマホ 今月の支払額)
-[ "$o" = "タスク<今日のスマホ<今月の支払額" ] && ok "ホームに戻っても並びが残る" || ng "並びが戻った ($o)"
+o=$(order 今日のタスク 今日のスマホ 今月の支払額)
+[ "$o" = "今日のタスク<今日のスマホ<今月の支払額" ] && ok "ホームに戻っても並びが残る" || ng "並びが戻った ($o)"
 
 log "== 3. 新しい部品"
 $UI tap "表示する項目を編集" >/dev/null; sleep 2
@@ -101,10 +101,12 @@ notify pay7 "支払い完了" "PayPay ローソンで300円 PayPayポイント3�
 key KEYCODE_HOME; snap after_paypay
 expect_text "ポイントの数ではなく支払額を読む" "¥2,220"
 
-log "== 5. ロック解除時の確認は「理由を書く」「算数を解く」から選ぶ（選択肢の編集は無くなった）"
-prev_page; $UI see "算数を解く" >/dev/null; snap ask_modes
+log "== 5. ロック解除時の確認は「理由を書く」「単語帳（めくる）」「単語帳（入力）」から選ぶ（算数は無くなった）"
+prev_page; $UI see "単語帳（入力）" >/dev/null; snap ask_modes
 expect_text "理由を書く" "理由を書く"
-expect_text "算数を解く" "算数を解く"
+expect_text "単語帳（めくる）" "単語帳（めくる）"
+expect_text "単語帳（入力）" "単語帳（入力）"
+expect_no_text "算数は無い" "算数を解く"
 expect_no_text "選択肢の編集は無い" "選択肢を編集"
 key KEYCODE_HOME
 

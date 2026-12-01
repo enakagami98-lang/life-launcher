@@ -36,11 +36,17 @@ import java.time.LocalDate
  * 決めるまではホーム画面の代わりにこの画面を出し続け、ほかのアプリを開いても戻す（電話は使える）。
  */
 @Composable
-fun GoalScreen() {
+fun GoalScreen(store: Store) {
     val today = LocalDate.now()
     var text by remember { mutableStateOf("") }
     val yesterday = Guard.dailyGoal(today.minusDays(1))
-    val submit = { if (text.isNotBlank()) Guard.setDailyGoal(today, text) }
+    val submit = {
+        if (text.isNotBlank()) {
+            // 「今日のタスク」のページを使っている人は、目標のあとに今日のタスクも入れる（設定でオフにできる）
+            if (Guard.morningTasksOn && "tasks" !in store.hiddenPages) Guard.startMorningTasks()
+            Guard.setDailyGoal(today, text)
+        }
+    }
 
     Column(
         Modifier

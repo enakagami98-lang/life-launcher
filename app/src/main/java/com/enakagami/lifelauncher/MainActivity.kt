@@ -270,7 +270,10 @@ fun LauncherApp(
                     guardRequest?.let { req -> GuardDialogFor(req, apps, context, setGuardRequest) }
                 } else if (Guard.needGoal(now)) {
                     // 夜のおやすみ時間のあと最初：今日の目標を決めるまでホーム画面の代わりに出す
-                    GoalScreen()
+                    GoalScreen(store)
+                } else if (Guard.needMorningTasks(now)) {
+                    // 今日の目標のあと：今日のタスクを入れる
+                    MorningTasksScreen(store, today)
                 } else if (Guard.askPending) {
                     // ロック解除時の「今何してる？」。答えるまでホーム画面の代わりに出す
                     AskScreen(now.toLocalTime())

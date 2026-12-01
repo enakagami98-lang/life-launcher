@@ -3,6 +3,7 @@ package com.enakagami.lifelauncher
 import androidx.compose.foundation.background
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -115,6 +116,7 @@ private val LimitChoices = listOf(5, 10, 15, 30, 45, 60, 90, 120)
 @Composable
 fun LimitChooser(pkg: String, onBack: () -> Unit, onDone: () -> Unit) {
     val current = Guard.limits[pkg]
+    val pending = Guard.pendingLimit(pkg)
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onBack).padding(horizontal = 24.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -124,6 +126,11 @@ fun LimitChooser(pkg: String, onBack: () -> Unit, onDone: () -> Unit) {
         Text(stringResource(R.string.limit_title), color = Ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
     }
     MoreInfo(stringResource(R.string.limit_desc), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), fontSize = 13.sp)
+    if (current != null) {
+        // 延ばす・やめるのは明日から（今日のうちに延ばして使い続けられないように）
+        Text(stringResource(R.string.lp_note), color = SubInk, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
+    }
+    if (pending != null) PendingLine(pending, Modifier.padding(horizontal = 24.dp, vertical = 4.dp)) { Guard.cancelPendingLimit(pkg) }
     Spacer(Modifier.height(10.dp))
     LimitChoices.chunked(4).forEach { row ->
         Row(Modifier.padding(horizontal = 20.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -133,7 +140,9 @@ fun LimitChooser(pkg: String, onBack: () -> Unit, onDone: () -> Unit) {
                     Modifier.weight(1f)
                         .clip(RoundedCornerShape(16.dp))
                         .background(if (selected) Blue else CardBg)
-                        .clickable { Guard.setLimit(pkg, m); onDone() }
+                        .border(1.5.dp, if (pending == m) Blue else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(16.dp))
+                        // すぐ反映したら閉じる。明日からの予約になったら、閉じずに予約の行を見せる
+                        .clickable { if (Guard.setLimit(pkg, m)) onDone() }
                         .padding(vertical = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -152,8 +161,16 @@ fun ReminderItems(pkg: String, onChoose: () -> Unit, close: (() -> Unit) -> Unit
     if (limit == null) {
         SheetItem(Icons.Filled.Notifications, stringResource(R.string.limit_add), stringResource(R.string.limit_add_sub), onClick = onChoose)
     } else {
-        SheetItem(Icons.Filled.Notifications, stringResource(R.string.limit_change), stringResource(R.string.limit_now, limit), onClick = onChoose)
-        SheetItem(Icons.Filled.Clear, stringResource(R.string.limit_remove), onClick = { close { Guard.removeLimit(pkg) } })
+        val pending = Guard.pendingLimit(pkg)
+        val now = stringResource(R.string.limit_now, limit)
+        val sub = when {
+            pending == null -> now
+            pending < 0 -> now + "（" + stringResource(R.string.lp_tomorrow_off) + "）"
+            else -> now + "（" + stringResource(R.string.lp_tomorrow, pending) + "）"
+        }
+        SheetItem(Icons.Filled.Notifications, stringResource(R.string.limit_change), sub, onClick = onChoose)
+        if (pending == null) SheetItem(Icons.Filled.Clear, stringResource(R.string.limit_remove), stringResource(R.string.lp_remove_sub), onClick = { close { Guard.removeLimit(pkg) } })
+        else SheetItem(Icons.Filled.Clear, stringResource(R.string.lp_cancel), onClick = { close { Guard.cancelPendingLimit(pkg) } })
     }
 }
 
@@ -244,5 +261,20 @@ fun AppActionSheet(app: AppInfo, store: Store, onDismiss: () -> Unit) {
                 close { store.hide(app.pkg) }
             }
         }
+    }
+}
+
+/** 「明日から◯分になります」と取り消し */
+@Composable
+fun PendingLine(pending: Int, modifier: Modifier = Modifier, onCancel: () -> Unit) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            if (pending < 0) stringResource(R.string.lp_tomorrow_off) else stringResource(R.string.lp_tomorrow, pending),
+            color = Blue, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f),
+        )
+        Text(
+            stringResource(R.string.lp_cancel), color = SubInk, fontSize = 13.sp,
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onCancel).padding(horizontal = 8.dp, vertical = 6.dp),
+        )
     }
 }

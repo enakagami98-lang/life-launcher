@@ -123,7 +123,10 @@ class GuardService : Service() {
         Steps.ensureListening(this)
         // 習慣の時刻を過ぎてもチェックが無ければお知らせ（画面が消えていても調べる）
         HabitRemind.check(this)
-        if (!getSystemService(PowerManager::class.java).isInteractive) { wasActive = false; return }
+        val screenOn = getSystemService(PowerManager::class.java).isInteractive
+        // ロック解除のときに決めた「何分使うか」が過ぎたらお知らせ（画面を消したらやめる）
+        UseTimer.check(this, screenOn)
+        if (!screenOn) { wasActive = false; return }
         // ロック解除の画面（パスワード入力中）は何もしない
         if (getSystemService(android.app.KeyguardManager::class.java).isKeyguardLocked) { wasActive = false; return }
         Guard.addScreenTime(dt)
@@ -137,7 +140,7 @@ class GuardService : Service() {
         val usage = Guard.hasUsageAccess(this)
         if (usage) updateForeground(now)
         // 質問に答える・今日の目標を決める・終わった後のメモを閉じるまでは、電話以外のアプリを開いてもホーム画面に戻す
-        if (Guard.askPending || Guard.needGoal() || Guard.memoDue() != null) {
+        if (Guard.askPending || Guard.needGoal() || Guard.needMorningTasks() || Guard.memoDue() != null) {
             hideBar()
             val away = if (usage) fg != null && fg != packageName && isBlockable(fg!!) else !Guard.launcherResumed
             if (away && !inCall()) openLauncher(null, "ask")

@@ -87,6 +87,10 @@ object Guard {
         prefs = context.applicationContext.getSharedPreferences("guard", Context.MODE_PRIVATE)
         appContext = context.applicationContext
         JSONObject(prefs.getString("limits", "{}")!!).let { o -> o.keys().forEach { limits[it] = o.getInt(it) } }
+        JSONObject(prefs.getString("pendingLimits", "{}")!!).let { o ->
+            o.keys().forEach { k -> val a = o.getJSONArray(k); pendingLimits[k] = a.getInt(0) to a.getString(1) }
+        }
+        applyPendingLimits()
         JSONObject(prefs.getString("appBlocks", "{}")!!).let { o ->
             o.keys().forEach { k -> val a = o.getJSONArray(k); appBlocks[k] = a.getInt(0) to a.getInt(1) }
         }
@@ -106,7 +110,21 @@ object Guard {
         askEnabled = prefs.getBoolean("askEnabled", false)
         askPending = askEnabled && prefs.getBoolean("askPending", false)
         lastAnswerAt = prefs.getLong("lastAnswerAt", 0)
-        askMode = prefs.getString("askMode", "write")!!
+        // 算数はなくした（簡単すぎた）。算数にしていた人は理由を書く方式に
+        askMode = prefs.getString("askMode", "write")!!.let { if (it == "math") "write" else it }
+        JSONArray(prefs.getString("vocab", "[]")).let { a ->
+            for (i in 0 until a.length()) {
+                val o = a.getJSONObject(i)
+                cards.add(VocabCard(o.getLong("id"), o.optString("f"), o.optString("b"), o.optInt("m")))
+            }
+        }
+        useTimerOn = prefs.getBoolean("useTimerOn", false)
+        useUntil = prefs.getLong("useUntil", 0)
+        useMin = prefs.getInt("useMin", 0)
+        futureOn = prefs.getBoolean("futureOn", true)
+        JSONArray(prefs.getString("futureMsgs", "[]")).let { a -> for (i in 0 until a.length()) futureMsgs.add(a.getString(i)) }
+        morningTasksOn = prefs.getBoolean("morningTasks", true)
+        taskStepDay = prefs.getString("taskStepDay", "")!!
         focusQuiet = prefs.getBoolean("focusQuiet", true)
         memos["night"] = prefs.getString("memo_night", "")!!
         memos["focus"] = prefs.getString("memo_focus", "")!!
@@ -123,11 +141,51 @@ object Guard {
     }
 
     // ---- 設定 ----
-    fun setLimit(pkg: String, minutes: Int) { limits[pkg] = minutes; saveLimits() }
-    fun removeLimit(pkg: String) { limits.remove(pkg); saveLimits() }
+    /**
+     * 1日の上限を決める。短くする・新しく決めるのはすぐ反映。
+     * 長くするのは「明日から」の予約にする（2026-12-01 ユーザーの依頼：もっとやりたくなって簡単に延ばせないように）。
+     * 戻り値 true＝すぐ反映した、false＝明日からの予約にした
+     */
+    fun setLimit(pkg: String, minutes: Int): Boolean {
+        val cur = limits[pkg]
+        if (cur == null || minutes <= cur) {
+            limits[pkg] = minutes
+            pendingLimits.remove(pkg)
+            saveLimits(); return true
+        }
+        pendingLimits[pkg] = minutes to LocalDate.now().plusDays(1).toString()
+        saveLimits(); return false
+    }
+    /** 使いすぎ防止から外す。延ばすのと同じで、明日からの予約 */
+    fun removeLimit(pkg: String) {
+        if (pkg !in limits) { pendingLimits.remove(pkg); saveLimits(); return }
+        pendingLimits[pkg] = -1 to LocalDate.now().plusDays(1).toString()
+        saveLimits()
+    }
+    /** 予約を取り消す（今の上限のまま） */
+    fun cancelPendingLimit(pkg: String) { pendingLimits.remove(pkg); saveLimits() }
+    /** 予約が入っていれば、明日からの分数（-1＝外す） */
+    fun pendingLimit(pkg: String): Int? = pendingLimits[pkg]?.first
+
+    /** 上限の予約：パッケージ名 → (新しい分数。-1＝外す, 反映する日) */
+    val pendingLimits = mutableStateMapOf<String, Pair<Int, String>>()
+    private var pendingCheckedDay = ""
+
+    /** 反映する日になった予約を、上限に移す（日付が変わったときだけ調べる） */
+    private fun applyPendingLimits() {
+        val today = LocalDate.now().toString()
+        if (pendingCheckedDay == today) return
+        pendingCheckedDay = today
+        val due = pendingLimits.filter { it.value.second <= today }
+        if (due.isEmpty()) return
+        due.forEach { (pkg, v) -> if (v.first < 0) limits.remove(pkg) else limits[pkg] = v.first; pendingLimits.remove(pkg) }
+        saveLimits()
+    }
+
     private fun saveLimits() {
         val o = JSONObject(); limits.forEach { (k, v) -> o.put(k, v) }
-        prefs.edit().putString("limits", o.toString()).apply()
+        val p = JSONObject(); pendingLimits.forEach { (k, v) -> p.put(k, JSONArray().put(v.first).put(v.second)) }
+        prefs.edit().putString("limits", o.toString()).putString("pendingLimits", p.toString()).apply()
     }
     fun setAppBlock(pkg: String, start: Int, end: Int) { appBlocks[pkg] = start to end; saveAppBlocks() }
     fun removeAppBlock(pkg: String) { appBlocks.remove(pkg); saveAppBlocks() }
@@ -168,9 +226,10 @@ object Guard {
     }
 
     // ---- 使用時間 ----
-    fun isLimited(pkg: String) = limits.containsKey(pkg)
+    fun isLimited(pkg: String): Boolean { applyPendingLimits(); return limits.containsKey(pkg) }
 
     private fun rollDay() {
+        applyPendingLimits()
         val today = LocalDate.now().toString()
         if (usageDay != today) {
             usageDay = today; usage.clear()
@@ -415,7 +474,7 @@ object Guard {
         unlocks[today] = (unlocks[today] ?: 0) + 1
         saveScreen()
         // 夜のおやすみ時間のあと最初の解除：まず今日の目標（このときは「今何してる？」は聞かない）
-        if (needGoal()) return true
+        if (needGoal() || needMorningTasks()) return true
         // 集中タイム中は「今何してる？」を聞かない（集中の画面を出す）
         if (focusActive()) return false
         if (!askEnabled || askPending) return askPending
@@ -441,23 +500,99 @@ object Guard {
     fun updateAskMode(v: String) { askMode = v; prefs.edit().putString("askMode", v).apply() }
     fun updateFocusQuiet(v: Boolean) { focusQuiet = v; prefs.edit().putBoolean("focusQuiet", v).apply() }
 
-    /** 今出している算数の問題。解くまで変えない（アプリを行き来して問題を選び直せないように） */
-    private var mathNow: MathProblem? = null
-    fun currentMath(): MathProblem = mathNow ?: newMath()
-    fun newMath(): MathProblem = MathQuiz.make().also { mathNow = it }
+    // ---- 単語帳（算数の代わり。2026-12-01） ----
+    /** 自分で作った問題。miss は「忘れてた・まちがえた」で増え、「覚えてた・正解」で減る（多いほど出やすい） */
+    val cards = mutableStateListOf<VocabCard>()
+    /** 今出している問題の id。答えるまで変えない（アプリを行き来して問題を選び直せないように） */
+    private var cardNow: Long? = null
+    private var cardLast: Long? = null
 
-    /** 算数を解いたとき。答えの記録は残さず、質問を閉じる（5分は聞かない） */
-    fun solvedMath() {
-        mathNow = null
+    /** 単語帳の方式なのに問題が1つも無いときは、理由を書く方式で聞く */
+    fun usesVocab() = (askMode == "flip" || askMode == "type") && cards.isNotEmpty()
+
+    fun currentCard(): VocabCard? {
+        cards.firstOrNull { it.id == cardNow }?.let { return it }
+        return Vocab.pick(cards, cardLast)?.also { cardNow = it.id }
+    }
+
+    fun addCard(front: String, back: String) {
+        cards.add(VocabCard(System.currentTimeMillis(), front.trim(), back.trim()))
+        saveCards()
+    }
+    fun updateCard(id: Long, front: String, back: String) {
+        val i = cards.indexOfFirst { it.id == id }
+        if (i >= 0) { cards[i] = cards[i].copy(front = front.trim(), back = back.trim()); saveCards() }
+    }
+    fun deleteCard(id: Long) { cards.removeAll { it.id == id }; if (cardNow == id) cardNow = null; saveCards() }
+
+    /** 単語帳に答えたとき。remembered＝覚えてた・正解。どちらでも質問は閉じる（5分は聞かない） */
+    fun answeredCard(remembered: Boolean) {
+        val id = cardNow
+        val i = cards.indexOfFirst { it.id == id }
+        if (i >= 0) {
+            val c = cards[i]
+            cards[i] = c.copy(miss = if (remembered) (c.miss - 1).coerceAtLeast(0) else (c.miss + 1).coerceAtMost(5))
+            saveCards()
+        }
+        cardLast = id; cardNow = null
+        markAnswered()
+    }
+
+    private fun saveCards() {
+        val a = JSONArray()
+        cards.forEach { a.put(JSONObject().put("id", it.id).put("f", it.front).put("b", it.back).put("m", it.miss)) }
+        prefs.edit().putString("vocab", a.toString()).apply()
+    }
+
+    private fun markAnswered() {
         val now = System.currentTimeMillis()
         lastAnswerAt = now
         prefs.edit().putLong("lastAnswerAt", now).apply()
         setPending(false)
     }
 
+    // ---- 何分使うか（時間が来たらお知らせ。UseTimer.kt） ----
+    var useTimerOn by mutableStateOf(false)
+        private set
+    /** この時刻（ミリ秒）になったらお知らせ。0＝決めていない */
+    var useUntil = 0L
+        private set
+    var useMin = 0
+        private set
+    fun updateUseTimerOn(v: Boolean) { useTimerOn = v; prefs.edit().putBoolean("useTimerOn", v).apply() }
+    fun startUseTimer(minutes: Int) {
+        useMin = minutes
+        useUntil = System.currentTimeMillis() + minutes * 60_000L
+        prefs.edit().putLong("useUntil", useUntil).putInt("useMin", minutes).apply()
+    }
+    fun clearUseTimer() { if (useUntil == 0L) return; useUntil = 0; prefs.edit().putLong("useUntil", 0).apply() }
+
+    // ---- 未来の自分へのメッセージ（開くたびに1つ出す） ----
+    var futureOn by mutableStateOf(true)
+        private set
+    val futureMsgs = mutableStateListOf<String>()
+    fun updateFutureOn(v: Boolean) { futureOn = v; prefs.edit().putBoolean("futureOn", v).apply() }
+    fun addFutureMsg(text: String) { val t = text.trim(); if (t.isNotEmpty()) { futureMsgs.add(t); saveFuture() } }
+    fun removeFutureMsg(i: Int) { if (i in futureMsgs.indices) { futureMsgs.removeAt(i); saveFuture() } }
+    private fun saveFuture() { prefs.edit().putString("futureMsgs", JSONArray(futureMsgs.toList()).toString()).apply() }
+    /** 今回出すメッセージ（オフ・未登録なら null） */
+    fun futureMsg(): String? = if (futureOn && futureMsgs.isNotEmpty()) futureMsgs.random() else null
+
+    // ---- 朝の「今日のタスク」（今日の目標のあとに入れる） ----
+    var morningTasksOn by mutableStateOf(true)
+        private set
+    fun updateMorningTasksOn(v: Boolean) { morningTasksOn = v; if (!v) finishMorningTasks(); prefs.edit().putBoolean("morningTasks", v).apply() }
+    /** タスクを入れる日（今日の目標を決めた日）。この日のうちは、タスクを入れるまで出す */
+    private var taskStepDay by mutableStateOf("")
+    fun startMorningTasks() { taskStepDay = LocalDate.now().toString(); prefs.edit().putString("taskStepDay", taskStepDay).apply() }
+    fun finishMorningTasks() { taskStepDay = ""; prefs.edit().putString("taskStepDay", "").apply() }
+    fun needMorningTasks(now: LocalDateTime = LocalDateTime.now()) =
+        morningTasksOn && taskStepDay == now.toLocalDate().toString() && activeLock(now) == null
+
     fun answer(doing: String, purpose: String) {
         val now = System.currentTimeMillis()
         lastAnswerAt = now
+        cardNow = null
         unlockLogs.add(UnlockLog(now, doing, purpose))
         // 古い答えは120日分だけ残す
         val keep = now - 120 * 86_400_000L

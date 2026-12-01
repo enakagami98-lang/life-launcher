@@ -63,13 +63,14 @@ next "次へ"
 
 log "== 6. トップに出す情報"
 expect_text "情報のページ" "トップ画面に出す情報を選ぼう"
-$UI tap "今日の目標を表示" >/dev/null; sleep 1
+expect_text "今日の目標は最初から表示" "今日の目標"
 snap widgets
 next "次へ"
 
 log "== 7. 毎日の記録（日記など）"
 expect_text "毎日の記録のページ" "毎日を振り返る機能も使えます"
 expect_text "開く前のひと呼吸の説明" "開く前のひと呼吸"
+$UI see "使う時間の上限を変えるとき" >/dev/null; expect_text "上限の変更は明日からの説明" "使う時間の上限を変えるとき"
 $UI see "おやすみ・集中中のメモ" >/dev/null; expect_text "メモの説明" "おやすみ・集中中のメモ"
 $UI see "振り返り日記" >/dev/null; expect_text "日記の説明" "振り返り日記"
 $UI see "日めくり" >/dev/null; expect_text "日めくりの説明" "日めくり"
@@ -79,7 +80,7 @@ next "次へ"
 log "== 8. 使い方"
 expect_text "最後のページ" "準備ができました"
 expect_text "ページの案内に日記がある" "習慣・目標・日記・タスク"
-$UI see "これからについて" >/dev/null; expect_text "有料化の予定の案内" "これからについて"
+expect_no_text "有料化の予定の案内は消した" "これからについて"
 snap done
 next "使いはじめる"
 

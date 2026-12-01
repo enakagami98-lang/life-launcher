@@ -232,6 +232,11 @@ class Store(context: Context) {
             if ("focus" !in this) { val i = indexOf("screen"); if (i >= 0) add(i + 1, "focus") else add("focus") }
             prefs.edit().putBoolean("addedFocus", true).putString("widgets", joinToString(",")).apply()
         }
+        // 今日の目標（2026-12-01）：2回目以降に開いたときに目立つよう、まだ出していない人は一番上に1回だけ足す
+        if (!prefs.getBoolean("addedGoalTop", false)) {
+            if ("goal" !in this) add(0, "goal")
+            prefs.edit().putBoolean("addedGoalTop", true).putString("widgets", joinToString(",")).apply()
+        }
     }
 
     // ---- 表示しないページ（OPTIONAL_PAGES のキー）。隠しても中身は消さない ----

@@ -146,6 +146,9 @@ fun ReminderSection(apps: List<AppInfo>) {
         }
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.s_limited_apps), color = SubInk, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+        if (Guard.limits.isNotEmpty()) {
+            Text(stringResource(R.string.lp_note), color = SubInk, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp))
+        }
         if (!usageOk && Guard.limits.isNotEmpty()) {
             Text(stringResource(R.string.s_count_warning), color = Danger, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp))
         }
@@ -188,6 +191,7 @@ private fun LimitRow(pkg: String, label: String, minutes: Int) {
         Column(Modifier.weight(1f)) {
             Text(label, color = Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.s_used_today, used.toInt()), color = SubInk, fontSize = 12.sp)
+            Guard.pendingLimit(pkg)?.let { PendingLine(it) { Guard.cancelPendingLimit(pkg) } }
         }
         Box {
             Text(
@@ -246,6 +250,26 @@ fun PagesSection(store: Store) {
     }
 }
 
+// ======================== スマホを開くとき ========================
+@Composable
+fun UnlockSection() {
+    Section(stringResource(R.string.s_unlock))
+    Column(cardPad.fillMaxWidth().card().padding(horizontal = 20.dp, vertical = 12.dp)) {
+        SwitchRowPlain(stringResource(R.string.ul_switch), Guard.askEnabled) { Guard.updateAskEnabled(it) }
+        MoreInfo(stringResource(R.string.ul_note))
+        UnlockOptions(Modifier.padding(top = 8.dp))
+    }
+}
+
+@Composable
+private fun SwitchRowPlain(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = Ink, fontSize = 15.sp, lineHeight = 21.sp, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(12.dp))
+        AccentSwitch(checked, label, onChange)
+    }
+}
+
 // ======================== 使えない時間帯 ========================
 @Composable
 fun LockSection() {
@@ -260,6 +284,7 @@ fun LockSection() {
         }
         RangeEditor(stringResource(R.string.night), Guard.night) { Guard.updateNight(it) }
         SwitchRow(stringResource(R.string.s_goal_on), Guard.goalOn) { Guard.updateGoalOn(it) }
+        SwitchRow(stringResource(R.string.mt_switch), Guard.morningTasksOn) { Guard.updateMorningTasksOn(it) }
         SwitchRow(stringResource(R.string.s_home_on_off), Guard.homeOnScreenOff) { Guard.updateHomeOnScreenOff(it) }
     }
 }
