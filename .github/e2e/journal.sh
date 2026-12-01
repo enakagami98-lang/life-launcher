@@ -18,7 +18,7 @@ ng() { log "FAIL | $1"; }
 expect_text() { if $UI hasp "$2" >/dev/null; then ok "$1 「$2」あり"; else ng "$1 「$2」なし / 画面の文字: $($UI texts | paste -sd' ' | cut -c1-200)"; fi; }
 expect_no_text() { if $UI hasp "$2" >/dev/null; then ng "$1 「$2」が出ている"; else ok "$1 「$2」なし"; fi; }
 lang() { adb shell cmd locale set-app-locales $PKG --locales $1 >/dev/null 2>&1; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 3; }
-to_tasks_en() { for i in 1 2 3 4 5 6 7; do $UI has "Tasks" >/dev/null && $UI has "Add" >/dev/null && return; next_page; done; }
+to_tasks_en() { for i in 1 2 3 4 5 6 7; do $UI has "Today's tasks" >/dev/null && $UI has "Add" >/dev/null && return; next_page; done; }
 to_journal() { key KEYCODE_HOME; for i in 1 2 3 4; do next_page; done; }
 # 入力中の欄の書き始め（上端から1行分）がキーボードより上に見えているか。
 # キーボードの上端は Pixel 6 の英字キーボード（候補の帯つき）で約1515（撮影画像で確認、2026-11-04）
