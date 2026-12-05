@@ -415,8 +415,16 @@ fun QuoteScreen(store: Store, today: LocalDate, onClose: () -> Unit) {
                         Text(text, fontSize = 16.sp, color = Ink, lineHeight = 24.sp, style = userTextStyle())
                     }
                 }
-            TextButton(onClick = { editing = q }, modifier = Modifier.align(Alignment.End)) {
-                Text(stringResource(R.string.q_edit), fontWeight = FontWeight.Bold)
+            Row(Modifier.align(Alignment.End)) {
+                // 「チェンジする」：ほかの言葉をランダムに表示する（今日だけ。言葉が2つ以上あるとき）
+                if (store.quotes.size >= 2) {
+                    TextButton(onClick = { store.changeQuoteToday(today) }) {
+                        Text("⟳ " + stringResource(R.string.q_change), fontWeight = FontWeight.Bold)
+                    }
+                }
+                TextButton(onClick = { editing = q }) {
+                    Text(stringResource(R.string.q_edit), fontWeight = FontWeight.Bold)
+                }
             }
         }
         BigButton("＋ " + stringResource(R.string.q_add), onClick = newQuote)

@@ -73,7 +73,7 @@ object Guard {
     var askPending by mutableStateOf(false)
         private set
     private var lastAnswerAt = 0L
-    /** ロック解除のときに出すもの："write"＝今していることと開く理由を書く、"math"＝算数を1問解く */
+    /** ロック解除のときに出すもの："write"＝今していることと開く理由を書く、"math"＝算数（2桁×2桁）を1問解く */
     var askMode by mutableStateOf("write")
         private set
     /** 集中タイム中は電話以外の通知を止める（おやすみモード。FocusQuiet.kt） */
@@ -105,24 +105,19 @@ object Guard {
         JSONObject(prefs.getString("sessions", "{}")!!).let { o ->
             o.keys().forEach { k -> val a = o.getJSONArray(k); sessionEnd[k] = a.getLong(0); sessionLen[k] = a.getLong(1) }
         }
+        extraDay = prefs.getString("extraDay", "")!!
+        extraPkg = prefs.getString("extraPkg", "")!!
         JSONObject(prefs.getString("screen", "{}")!!).let { o -> o.keys().forEach { screenMs[it] = o.getLong(it) } }
         JSONObject(prefs.getString("unlocks", "{}")!!).let { o -> o.keys().forEach { unlocks[it] = o.getInt(it) } }
         askEnabled = prefs.getBoolean("askEnabled", false)
         askPending = askEnabled && prefs.getBoolean("askPending", false)
         lastAnswerAt = prefs.getLong("lastAnswerAt", 0)
-        // 算数はなくした（簡単すぎた）。算数にしていた人は理由を書く方式に
-        askMode = prefs.getString("askMode", "write")!!.let { if (it == "math") "write" else it }
-        JSONArray(prefs.getString("vocab", "[]")).let { a ->
-            for (i in 0 until a.length()) {
-                val o = a.getJSONObject(i)
-                cards.add(VocabCard(o.getLong("id"), o.optString("f"), o.optString("b"), o.optInt("m")))
-            }
-        }
+        // 単語帳はいったんなくした（2026-12-05）。単語帳にしていた人は、復活した算数（2桁×2桁）に。
+        // 単語帳の問題（prefs "vocab"）と未来の自分へのメッセージ（"futureMsgs"）は消さずに残してある
+        askMode = prefs.getString("askMode", "write")!!.let { if (it == "flip" || it == "type") "math" else it }
         useTimerOn = prefs.getBoolean("useTimerOn", false)
         useUntil = prefs.getLong("useUntil", 0)
         useMin = prefs.getInt("useMin", 0)
-        futureOn = prefs.getBoolean("futureOn", true)
-        JSONArray(prefs.getString("futureMsgs", "[]")).let { a -> for (i in 0 until a.length()) futureMsgs.add(a.getString(i)) }
         morningTasksOn = prefs.getBoolean("morningTasks", true)
         taskStepDay = prefs.getString("taskStepDay", "")!!
         focusQuiet = prefs.getBoolean("focusQuiet", true)
@@ -296,7 +291,22 @@ object Guard {
      */
     fun appTotalMs(usage: Map<String, Long>): Long = usage.filterKeys { it !in notCounted() }.values.sum()
 
-    fun remainingMs(pkg: String): Long = (limits[pkg] ?: 0) * 60_000L - usedMs(pkg)
+    fun remainingMs(pkg: String): Long = (limits[pkg] ?: 0) * 60_000L + extraMs(pkg) - usedMs(pkg)
+
+    // ---- 1日1回だけの「あと5分」（2026-12-05 ユーザーの依頼） ----
+    // 上限を使い切ったときに、その日1回だけ、そのアプリに5分足せる。翌日は元に戻る
+    const val EXTRA_MIN = 5
+    /** 延長を使った日と、延長したアプリ */
+    private var extraDay by mutableStateOf("")
+    private var extraPkg = ""
+    private fun extraMs(pkg: String) = if (extraDay == LocalDate.now().toString() && extraPkg == pkg) EXTRA_MIN * 60_000L else 0L
+    /** 今日はまだ延長を使っていないか */
+    fun canExtend() = extraDay != LocalDate.now().toString()
+    fun useExtension(pkg: String) {
+        if (!canExtend()) return
+        extraDay = LocalDate.now().toString(); extraPkg = pkg
+        prefs.edit().putString("extraDay", extraDay).putString("extraPkg", pkg).apply()
+    }
 
     fun addUsage(pkg: String, ms: Long) {
         rollDay()
@@ -500,48 +510,16 @@ object Guard {
     fun updateAskMode(v: String) { askMode = v; prefs.edit().putString("askMode", v).apply() }
     fun updateFocusQuiet(v: Boolean) { focusQuiet = v; prefs.edit().putBoolean("focusQuiet", v).apply() }
 
-    // ---- 単語帳（算数の代わり。2026-12-01） ----
-    /** 自分で作った問題。miss は「忘れてた・まちがえた」で増え、「覚えてた・正解」で減る（多いほど出やすい） */
-    val cards = mutableStateListOf<VocabCard>()
-    /** 今出している問題の id。答えるまで変えない（アプリを行き来して問題を選び直せないように） */
-    private var cardNow: Long? = null
-    private var cardLast: Long? = null
+    // ---- 算数（2桁×2桁。2026-12-05 に復活） ----
+    /** 今出している算数の問題。解くまで変えない（アプリを行き来して問題を選び直せないように） */
+    private var mathNow: MathProblem? = null
+    fun currentMath(): MathProblem = mathNow ?: newMath()
+    fun newMath(): MathProblem = MathQuiz.make().also { mathNow = it }
 
-    /** 単語帳の方式なのに問題が1つも無いときは、理由を書く方式で聞く */
-    fun usesVocab() = (askMode == "flip" || askMode == "type") && cards.isNotEmpty()
-
-    fun currentCard(): VocabCard? {
-        cards.firstOrNull { it.id == cardNow }?.let { return it }
-        return Vocab.pick(cards, cardLast)?.also { cardNow = it.id }
-    }
-
-    fun addCard(front: String, back: String) {
-        cards.add(VocabCard(System.currentTimeMillis(), front.trim(), back.trim()))
-        saveCards()
-    }
-    fun updateCard(id: Long, front: String, back: String) {
-        val i = cards.indexOfFirst { it.id == id }
-        if (i >= 0) { cards[i] = cards[i].copy(front = front.trim(), back = back.trim()); saveCards() }
-    }
-    fun deleteCard(id: Long) { cards.removeAll { it.id == id }; if (cardNow == id) cardNow = null; saveCards() }
-
-    /** 単語帳に答えたとき。remembered＝覚えてた・正解。どちらでも質問は閉じる（5分は聞かない） */
-    fun answeredCard(remembered: Boolean) {
-        val id = cardNow
-        val i = cards.indexOfFirst { it.id == id }
-        if (i >= 0) {
-            val c = cards[i]
-            cards[i] = c.copy(miss = if (remembered) (c.miss - 1).coerceAtLeast(0) else (c.miss + 1).coerceAtMost(5))
-            saveCards()
-        }
-        cardLast = id; cardNow = null
+    /** 算数を解いたとき。答えの記録は残さず、質問を閉じる（5分は聞かない） */
+    fun solvedMath() {
+        mathNow = null
         markAnswered()
-    }
-
-    private fun saveCards() {
-        val a = JSONArray()
-        cards.forEach { a.put(JSONObject().put("id", it.id).put("f", it.front).put("b", it.back).put("m", it.miss)) }
-        prefs.edit().putString("vocab", a.toString()).apply()
     }
 
     private fun markAnswered() {
@@ -567,17 +545,6 @@ object Guard {
     }
     fun clearUseTimer() { if (useUntil == 0L) return; useUntil = 0; prefs.edit().putLong("useUntil", 0).apply() }
 
-    // ---- 未来の自分へのメッセージ（開くたびに1つ出す） ----
-    var futureOn by mutableStateOf(true)
-        private set
-    val futureMsgs = mutableStateListOf<String>()
-    fun updateFutureOn(v: Boolean) { futureOn = v; prefs.edit().putBoolean("futureOn", v).apply() }
-    fun addFutureMsg(text: String) { val t = text.trim(); if (t.isNotEmpty()) { futureMsgs.add(t); saveFuture() } }
-    fun removeFutureMsg(i: Int) { if (i in futureMsgs.indices) { futureMsgs.removeAt(i); saveFuture() } }
-    private fun saveFuture() { prefs.edit().putString("futureMsgs", JSONArray(futureMsgs.toList()).toString()).apply() }
-    /** 今回出すメッセージ（オフ・未登録なら null） */
-    fun futureMsg(): String? = if (futureOn && futureMsgs.isNotEmpty()) futureMsgs.random() else null
-
     // ---- 朝の「今日のタスク」（今日の目標のあとに入れる） ----
     var morningTasksOn by mutableStateOf(true)
         private set
@@ -592,7 +559,6 @@ object Guard {
     fun answer(doing: String, purpose: String) {
         val now = System.currentTimeMillis()
         lastAnswerAt = now
-        cardNow = null
         unlockLogs.add(UnlockLog(now, doing, purpose))
         // 古い答えは120日分だけ残す
         val keep = now - 120 * 86_400_000L
@@ -682,16 +648,18 @@ object Guard {
     }
 
     // ---- 集中タイム（終わるまで、電話と選んだアプリ以外は使えない） ----
-    /** 今の集中の始まりと終わり（ミリ秒）。終わりを過ぎたら集中していない */
+    /**
+     * 今の集中の始まりと終わり（ミリ秒）。終わりを過ぎたら集中していない。
+     * 2026-12-05 から時間を決めないカウントアップ式：始めると終わりは OPEN（ずっと先）で、やめた時刻が終わりになる
+     */
     var focusStart by mutableLongStateOf(0L)
         private set
     var focusUntil by mutableLongStateOf(0L)
         private set
     /** 「おつかれさまでした」を見た集中（focusUntil の値）。これと違えば、終わった後にお祝いを出す */
     private var focusSeen by mutableLongStateOf(0L)
-    /** 最後に選んだ長さ（分） */
-    var focusLastMin by mutableIntStateOf(50)
-        private set
+    /** 時間を決めずに始めた集中の「終わり」（やめるまで続く） */
+    private const val OPEN = Long.MAX_VALUE
     /** 集中タイム中も使えるアプリ（パッケージ名） */
     val focusApps = mutableStateListOf<String>()
     /** これまでの集中（開始, 終了）。途中でやめたら終了をその時刻に書き換える。AI の分析用 */
@@ -703,7 +671,6 @@ object Guard {
         focusStart = prefs.getLong("focusStart", 0)
         focusUntil = prefs.getLong("focusUntil", 0)
         focusSeen = prefs.getLong("focusSeen", 0)
-        focusLastMin = prefs.getInt("focusLastMin", 50)
         JSONArray(prefs.getString("focusApps", "[]")).let { a -> for (i in 0 until a.length()) focusApps.add(a.getString(i)) }
         JSONArray(prefs.getString("focusLog", "[]")).let { a ->
             for (i in 0 until a.length()) { val x = a.getJSONArray(i); focusLog.add(x.getLong(0) to x.getLong(1)) }
@@ -713,20 +680,19 @@ object Guard {
     private fun saveFocus() {
         val log = JSONArray(); focusLog.forEach { (a, b) -> log.put(JSONArray().put(a).put(b)) }
         prefs.edit().putLong("focusStart", focusStart).putLong("focusUntil", focusUntil).putLong("focusSeen", focusSeen)
-            .putInt("focusLastMin", focusLastMin).putString("focusApps", JSONArray(focusApps.toList()).toString())
+            .putString("focusApps", JSONArray(focusApps.toList()).toString())
             .putString("focusLog", log.toString()).apply()
     }
 
     fun focusActive(now: Long = System.currentTimeMillis()) = now < focusUntil
 
-    /** 終わったのに、まだ「おつかれさまでした」を見ていない（途中でやめたときは出さない） */
+    /** 終わったのに、まだ「おつかれさまでした」を見ていない */
     fun focusCelebrate(now: Long = System.currentTimeMillis()) = focusUntil in 1..now && focusSeen != focusUntil
 
-    fun startFocus(minutes: Int) {
+    fun startFocus() {
         val now = System.currentTimeMillis()
-        focusLastMin = minutes
         focusStart = now
-        focusUntil = now + minutes * 60_000L
+        focusUntil = OPEN
         focusLog.add(now to focusUntil)
         // 古い記録は400日分だけ残す
         val keep = now - 400 * 86_400_000L
@@ -735,14 +701,13 @@ object Guard {
         if (focusQuiet) FocusQuiet.on(appContext)
     }
 
-    /** 長押しで途中でやめる。集中した時間はやめた時刻までで記録する */
+    /** 長押しで終える。集中した時間は終えた時刻までで記録し、「おつかれさまでした」を出す */
     fun stopFocus() {
         val now = System.currentTimeMillis()
         if (!focusActive(now)) return
         val i = focusLog.indexOfLast { it.first == focusStart }
         if (i >= 0) focusLog[i] = focusStart to now
         focusUntil = now
-        focusSeen = now
         saveFocus()
         FocusQuiet.off(appContext)
     }

@@ -87,7 +87,7 @@ fun LifePage(store: Store, today: LocalDate, apps: List<AppInfo>, openSettings: 
                     RoundButton(Icons.Filled.Settings, stringResource(R.string.settings), CardBg, Ink) { openSettings() }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    LifeCards(store.birth, store.lifespan, today) { openSettings() }
+                    LifeCards(store.birth, store.lifespan, store.lifeEnd, today) { openSettings() }
                     TopWidgets(store, today, apps, openCondition)
                 }
                 Column(
@@ -172,7 +172,7 @@ fun LifePage(store: Store, today: LocalDate, apps: List<AppInfo>, openSettings: 
 }
 
 @Composable
-private fun LifeCards(birth: LocalDate?, lifespan: Int, today: LocalDate, onSetup: () -> Unit) {
+private fun LifeCards(birth: LocalDate?, lifespan: Int, lifeEnd: LocalDate?, today: LocalDate, onSetup: () -> Unit) {
     val pad = Modifier.padding(horizontal = 20.dp)
     if (birth == null) {
         Column(
@@ -186,7 +186,7 @@ private fun LifeCards(birth: LocalDate?, lifespan: Int, today: LocalDate, onSetu
         return
     }
 
-    val death = birth.plusYears(lifespan.toLong())
+    val death = lifeEnd ?: birth.plusYears(lifespan.toLong())
     val days = ChronoUnit.DAYS.between(today, death).coerceAtLeast(0)
     val rest = if (days > 0) Period.between(today, death) else Period.ZERO
     val age = Period.between(birth, today).years
@@ -211,7 +211,10 @@ private fun LifeCards(birth: LocalDate?, lifespan: Int, today: LocalDate, onSetu
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.age_now, age), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = SubInk)
-            Text(stringResource(R.string.lifespan_is, lifespan), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = SubInk)
+            Text(
+                if (lifeEnd != null) stringResource(R.string.life_until, lifeDateText(lifeEnd)) else stringResource(R.string.lifespan_is, lifespan),
+                fontSize = 13.sp, fontWeight = FontWeight.Bold, color = SubInk,
+            )
         }
     }
 }
@@ -238,3 +241,7 @@ private fun FavoriteActionSheet(
         }
     }
 }
+
+/** 寿命の日をスマホの言語の書き方で（日本語なら 2084/05/03 → 「2084年5月3日」） */
+fun lifeDateText(d: LocalDate): String =
+    d.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG))

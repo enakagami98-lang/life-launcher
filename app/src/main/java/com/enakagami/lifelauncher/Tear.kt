@@ -66,7 +66,7 @@ private val TornPaper = GenericShape { size, _ ->
 fun TearOverlay(store: Store, today: LocalDate, onEnd: () -> Unit) {
     val birth = store.birth
     val (label, before, after) = if (birth != null) {
-        val days = ChronoUnit.DAYS.between(today, birth.plusYears(store.lifespan.toLong())).coerceAtLeast(0)
+        val days = ChronoUnit.DAYS.between(today, store.deathDate() ?: birth.plusYears(store.lifespan.toLong())).coerceAtLeast(0)
         Triple(stringResource(R.string.days_left), "%,d".format(days + 1), "%,d".format(days))
     } else {
         Triple(today.month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault()), today.minusDays(1).dayOfMonth.toString(), today.dayOfMonth.toString())

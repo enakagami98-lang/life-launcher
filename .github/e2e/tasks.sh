@@ -1,5 +1,5 @@
 #!/bin/bash
-# タスク・スマホ使用時間・ロック解除時の確認（理由を書く／単語帳）・何分使うか・未来の自分へのメッセージの確認（簡易モード）
+# タスク・スマホ使用時間・ロック解除時の確認（理由を書く／算数 2桁×2桁）・何分使うかの確認（簡易モード）
 PKG=com.enakagami.lifelauncher
 OUT=e2e-out; mkdir -p $OUT; R=$OUT/result.txt; : > $R
 UI="python3 .github/e2e/ui.py"
@@ -105,59 +105,33 @@ log "== 7. 5分以内はもう一度聞かない"
 key KEYCODE_HOME; unlock; snap no_ask
 expect_no_text "5分以内は聞かない" "なぜ開きますか？"
 
-log "== 8. 単語帳（めくる）：問題が無い間は理由を書く"
-prev_page; $UI see "単語帳（めくる）" >/dev/null; $UI tap "単語帳（めくる）" >/dev/null; sleep 1; snap vocab_mode
-expect_text "問題が無いときの注意" "単語帳に問題が無い間は"
-expect_no_text "算数は無くなった" "算数を解く"
-log "== 8b. 単語帳に問題を作る・未来の自分へのメッセージ・何分使うか"
+log "== 8. 算数を解く（2桁×2桁）・何分使うか"
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-lang en-US; prev_page
-$UI see "Edit flashcards (0)" >/dev/null; $UI tap "Edit flashcards (0)" >/dev/null; sleep 2; snap vocab_dialog
-$UI tapp "Question (e.g." >/dev/null; sleep 4; softword cat; sleep 1
-$UI tapp "Answer (e.g." >/dev/null; sleep 3; softword neko; sleep 1; key KEYCODE_BACK
-$UI tap "Add" >/dev/null; sleep 2; snap vocab_added
-expect_text "問題が追加される" "cat"
-$UI tap "Close" >/dev/null; sleep 1
-$UI see "Edit messages (0)" >/dev/null; $UI tap "Edit messages (0)" >/dev/null; sleep 2
-$UI tapclass android.widget.EditText >/dev/null; sleep 4; softword stop; sleep 1; key KEYCODE_BACK
-$UI tap "Add" >/dev/null; sleep 2; expect_text "メッセージが追加される" "stop"
-$UI tap "Close" >/dev/null; sleep 1
-$UI see "Also choose how long you'll use it" >/dev/null; $UI tap "Also choose how long you'll use it" >/dev/null; sleep 1; snap timer_on
-lang ja-JP
+prev_page; $UI see "算数を解く" >/dev/null; $UI tap "算数を解く" >/dev/null; sleep 1; snap math_mode
+expect_no_text "単語帳は無い" "単語帳"
+expect_no_text "未来の自分へのメッセージは無い" "未来の自分"
+$UI see "開くときに、何分使うかも決める" >/dev/null; $UI tap "開くときに、何分使うかも決める" >/dev/null; sleep 1; snap timer_on
 key KEYCODE_HOME
 log "   (5分待ってから解除)"; sleep 300
-unlock; snap flip_shown
-expect_text "単語帳の画面" "1問答えたら使えます"
-expect_text "自分で作った問題" "cat"
-expect_text "未来の自分へのメッセージ" "未来の自分から"
-expect_text "登録したメッセージ" "stop"
+unlock; snap math_shown
+expect_text "算数の画面" "1問解いたら使えます"
+expect_no_text "未来の自分からは出ない" "未来の自分から"
+Q=$($UI texts | python3 -c "import sys; print(next((t[:-4] for t in sys.stdin.read().strip().split(' | ') if t.endswith(' = ?')), ''))")
+ANS=$(python3 -c "import sys; print(eval(sys.argv[1].replace('×','*')))" "$Q")
+log "   問題: $Q = $ANS"
+if python3 -c "import re,sys; m=re.fullmatch(r'(\d+) × (\d+)', sys.argv[1]); a,b=map(int,m.groups()); sys.exit(0 if all(21<=n<=99 and n%10 for n in (a,b)) else 1)" "$Q"; then ok "2桁×2桁（10台と1の位0は無し）"; else ng "問題の形: $Q"; fi
+enter() { n=$1; for ((i=0;i<${#n};i++)); do $UI tap "${n:$i:1}" >/dev/null; sleep 1; done; $UI tap "答える" >/dev/null; sleep 2; }
+enter $((ANS + 1)); snap math_wrong
+expect_text "まちがえると使えない" "ちがいます。もう一度"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
-expect_text "答えるまでは他のアプリに行けない" "1問答えたら使えます"
-$UI tap "答えを見る" >/dev/null; sleep 1; snap flip_answer
-expect_text "答えが出る" "neko"
-$UI tap "覚えてた" >/dev/null; sleep 2; snap minutes
-expect_text "何分使うかを聞く" "何分使いますか？"
+expect_text "解くまでは他のアプリに行けない" "1問解いたら使えます"
+enter $ANS; snap math_solved
+expect_text "解くと何分使うかを聞く" "何分使いますか？"
 $UI tap "5" >/dev/null; sleep 2
 expect_no_text "選ぶと閉じる" "何分使いますか？"
 expect_text "ホーム画面に戻る" "まずは誕生日と寿命を設定"
-
-log "== 8c. 単語帳（入力）"
-prev_page; $UI see "単語帳（入力）" >/dev/null; $UI tap "単語帳（入力）" >/dev/null; sleep 1
-$UI see "開くときに、何分使うかも決める" >/dev/null; $UI tap "開くときに、何分使うかも決める" >/dev/null; sleep 1
+prev_page; $UI see "開くときに、何分使うかも決める" >/dev/null; $UI tap "開くときに、何分使うかも決める" >/dev/null; sleep 1
 key KEYCODE_HOME
-log "   (5分待ってから解除)"; sleep 300
-unlock; snap type_shown
-expect_text "入力の画面" "答えを入力すると使えます"
-lang en-US
-$UI tapclass android.widget.EditText >/dev/null; sleep 4; softword dog; sleep 1; key KEYCODE_BACK
-$UI tap "Answer" >/dev/null; sleep 2; snap type_wrong
-expect_text "まちがえると使えない" "Not quite. Try again"
-$UI tapclass android.widget.EditText >/dev/null; sleep 4; softword neko; sleep 1; key KEYCODE_BACK
-$UI tap "Answer" >/dev/null; sleep 2; snap type_ok
-lang ja-JP
-expect_no_text "正解すると閉じる（何分使うかはオフ）" "答えを入力すると使えます"
-expect_no_text "オフなら何分かは聞かない" "何分使いますか？"
-expect_text "ホーム画面に戻る" "まずは誕生日と寿命を設定"
 
 log "== 9. オフにすると聞かない"
 prev_page; $UI tap "今何してるを聞く" >/dev/null; sleep 1

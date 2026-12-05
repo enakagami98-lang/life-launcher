@@ -107,7 +107,7 @@ fun TutorialScreen(store: Store, apps: List<AppInfo>, onFinish: () -> Unit) {
 
     fun next() {
         when (step) {
-            1 -> if (birthOk && lifeOk) store.saveProfile(birth!!, lifeNum!!)
+            1 -> if (birthOk && lifeOk) store.saveProfile(birth!!, lifeNum!!, store.lifeEnd.takeIf { lifeNum == store.lifespan })
             3 -> {
                 store.favorites.filter { it.key !in favKeys }.forEach { store.removeFavorite(it.key) }
                 favKeys.forEach { k -> apps.firstOrNull { it.key == k }?.let { store.addFavorite(it.key, it.label) } }
@@ -116,7 +116,7 @@ fun TutorialScreen(store: Store, apps: List<AppInfo>, onFinish: () -> Unit) {
                 Guard.limits.keys.filter { it !in limitPkgs }.forEach { Guard.removeLimit(it) }
                 limitPkgs.forEach { Guard.setLimit(it, limitMin) }
             }
-            5 -> store.saveWidgets(ALL_WIDGETS.keys.filter { it in widgetsOn })
+            5 -> store.saveWidgets(WIDGET_ORDER.filter { it in widgetsOn })
         }
         if (step == STEPS - 1) onFinish() else step++
     }
@@ -354,12 +354,21 @@ private fun PermRow(label: String, ok: Boolean, onClick: () -> Unit) {
 }
 
 // ---- 6 トップに出す情報 ----
+/** 選ぶ画面の並び：おすすめ（最初にオンのもの）を上に、そのあとにほかの部品 */
+private val WIDGET_ORDER = DEFAULT_WIDGETS + ALL_WIDGETS.keys.filter { it !in DEFAULT_WIDGETS }
+
 @Composable
 private fun ColumnScope.StepWidgets(on: MutableList<String>) {
     Title(R.string.tut6_title)
     Body(R.string.tut6_body)
+    // 前に選んだものが入っているので、おすすめの組み合わせにすぐ戻せるようにする
+    if (on.toSet() != DEFAULT_WIDGETS.toSet()) {
+        TextButton(onClick = { on.clear(); on.addAll(DEFAULT_WIDGETS) }) {
+            Text(stringResource(R.string.tut6_reset), fontWeight = FontWeight.Bold)
+        }
+    }
     LazyColumn(Modifier.weight(1f)) {
-        items(ALL_WIDGETS.keys.toList()) { id ->
+        items(WIDGET_ORDER) { id ->
             val name = stringResource(ALL_WIDGETS[id]!!)
             val desc = stringResource(R.string.w_show, name)
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {

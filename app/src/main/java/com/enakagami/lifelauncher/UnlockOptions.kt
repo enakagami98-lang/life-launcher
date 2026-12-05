@@ -48,21 +48,20 @@ import androidx.core.content.ContextCompat
 
 /**
  * スマホを開くとき（ロック解除時の確認）の設定。「身体の調子」の画面と設定（⚙）の両方から同じものを出す。
- * 開く前にすること（理由を書く／単語帳 めくる／単語帳 入力）、単語帳の編集、何分使うか、未来の自分へのメッセージ
+ * 開く前にすること（理由を書く／算数を解く）と、何分使うか。
+ * 単語帳と未来の自分へのメッセージは 2026-12-05 にいったん削除（コードは git の a118770 にある）
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun UnlockOptions(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    var editingVocab by remember { mutableStateOf(false) }
-    var editingFuture by remember { mutableStateOf(false) }
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     Column(modifier) {
         Text(stringResource(R.string.ul_mode), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Ink)
         Spacer(Modifier.height(6.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("write" to R.string.ul_mode_write, "flip" to R.string.ul_mode_flip, "type" to R.string.ul_mode_type).forEach { (mode, label) ->
+            listOf("write" to R.string.ul_mode_write, "math" to R.string.ul_mode_math).forEach { (mode, label) ->
                 val sel = Guard.askMode == mode
                 Text(
                     stringResource(label),
@@ -76,16 +75,6 @@ fun UnlockOptions(modifier: Modifier = Modifier) {
                 )
             }
         }
-        if (Guard.askMode != "write") {
-            Spacer(Modifier.height(4.dp))
-            MoreInfo(stringResource(R.string.vocab_desc))
-            TextButton(onClick = { editingVocab = true }) {
-                Text(stringResource(R.string.vocab_edit, Guard.cards.size), fontWeight = FontWeight.Bold)
-            }
-            if (Guard.cards.isEmpty()) {
-                Text(stringResource(R.string.vocab_empty_note), fontSize = 12.sp, color = Danger, lineHeight = 18.sp)
-            }
-        }
         Spacer(Modifier.height(6.dp))
         OptionSwitch(stringResource(R.string.ut_switch), Guard.useTimerOn) { on ->
             Guard.updateUseTimerOn(on)
@@ -95,15 +84,7 @@ fun UnlockOptions(modifier: Modifier = Modifier) {
             ) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         MoreInfo(stringResource(R.string.ut_desc))
-        Spacer(Modifier.height(6.dp))
-        OptionSwitch(stringResource(R.string.fm_switch), Guard.futureOn) { Guard.updateFutureOn(it) }
-        MoreInfo(stringResource(R.string.fm_desc))
-        TextButton(onClick = { editingFuture = true }) {
-            Text(stringResource(R.string.fm_edit, Guard.futureMsgs.size), fontWeight = FontWeight.Bold)
-        }
     }
-    if (editingVocab) VocabDialog { editingVocab = false }
-    if (editingFuture) FutureDialog { editingFuture = false }
 }
 
 @Composable
@@ -118,101 +99,4 @@ private fun OptionSwitch(label: String, checked: Boolean, onChange: (Boolean) ->
             colors = SwitchDefaults.colors(checkedTrackColor = Blue, checkedThumbColor = OnAccent),
         )
     }
-}
-
-/** 単語帳の問題の一覧・追加・削除。タップで書き直し */
-@Composable
-private fun VocabDialog(onDismiss: () -> Unit) {
-    var front by remember { mutableStateOf("") }
-    var back by remember { mutableStateOf("") }
-    var editingId by remember { mutableStateOf<Long?>(null) }
-    fun save() {
-        if (front.isBlank() || back.isBlank()) return
-        val id = editingId
-        if (id == null) Guard.addCard(front, back) else Guard.updateCard(id, front, back)
-        front = ""
-        back = ""
-        editingId = null
-    }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Bg,
-        title = { Text(stringResource(R.string.vocab_title_edit), fontWeight = FontWeight.Bold) },
-        text = {
-            Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState())) {
-                OutlinedTextField(
-                    textStyle = userTextStyle(), value = front, onValueChange = { front = it.take(100) },
-                    label = { Text(stringResource(R.string.vocab_front)) }, modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(6.dp))
-                OutlinedTextField(
-                    textStyle = userTextStyle(), value = back, onValueChange = { back = it.take(100) },
-                    label = { Text(stringResource(R.string.vocab_back)) }, modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(stringResource(R.string.vocab_back_note), fontSize = 12.sp, color = SubInk, lineHeight = 17.sp)
-                Row {
-                    TextButton(onClick = { save() }, enabled = front.isNotBlank() && back.isNotBlank()) {
-                        Text(stringResource(if (editingId == null) R.string.vocab_add else R.string.save), fontWeight = FontWeight.Bold)
-                    }
-                    if (editingId != null) {
-                        TextButton(onClick = {
-                            editingId?.let { Guard.deleteCard(it) }
-                            front = ""
-                            back = ""
-                            editingId = null
-                        }) {
-                            Text(stringResource(R.string.delete), color = Danger)
-                        }
-                    }
-                }
-                Spacer(Modifier.height(6.dp))
-                if (Guard.cards.isEmpty()) Text(stringResource(R.string.vocab_none), fontSize = 13.sp, color = SubInk)
-                Guard.cards.asReversed().forEach { c ->
-                    Column(
-                        Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp)).background(CardBg)
-                            .clickable { front = c.front; back = c.back; editingId = c.id }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                    ) {
-                        Text(c.front, style = userTextStyle(), color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Text(c.back, style = userTextStyle(), color = SubInk, fontSize = 13.sp)
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
-    )
-}
-
-/** 未来の自分へのメッセージの一覧・追加・削除 */
-@Composable
-private fun FutureDialog(onDismiss: () -> Unit) {
-    var text by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Bg,
-        title = { Text(stringResource(R.string.fm_title), fontWeight = FontWeight.Bold) },
-        text = {
-            Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState())) {
-                OutlinedTextField(
-                    textStyle = userTextStyle(), value = text, onValueChange = { text = it.replace("\n", "").take(80) },
-                    placeholder = { Text(stringResource(R.string.fm_hint), color = SubInk) }, modifier = Modifier.fillMaxWidth(),
-                )
-                TextButton(onClick = { Guard.addFutureMsg(text); text = "" }, enabled = text.isNotBlank()) {
-                    Text(stringResource(R.string.vocab_add), fontWeight = FontWeight.Bold)
-                }
-                Guard.futureMsgs.toList().forEachIndexed { i, m ->
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp)).background(CardBg)
-                            .padding(start = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(m, style = userTextStyle(), color = Ink, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-                        TextButton(onClick = { Guard.removeFutureMsg(i) }) { Text(stringResource(R.string.delete), color = Danger) }
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
-    )
 }

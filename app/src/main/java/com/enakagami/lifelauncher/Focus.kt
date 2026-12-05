@@ -81,7 +81,8 @@ import java.time.ZoneId
 /*
  * 集中タイム（2026-11-16）。始めると、終わるまでホーム画面の代わりに「集中タイム中」の画面を出し、
  * 電話と、自分で選んだ「使えるアプリ」以外は開けなくする（見守りサービスがホームに戻す）。
- * 夜のおやすみ時間と同じ仕組みで、こちらは好きなときに好きな長さで始められる。
+ * 夜のおやすみ時間と同じ仕組みで、こちらは好きなときに始められる。
+ * 2026-12-05 から時間を決めないカウントアップ式（ユーザーの依頼）：始めたら何分たったかを出し、長押しで終える。
  * 集中した時間は Guard.focusLog に残し、「AIに分析してもらう」の質問文にも入れる。
  */
 
@@ -89,9 +90,6 @@ private val FocusTop = Color(0xFF0D2620)
 private val FocusBottom = Color(0xFF1E4A3F)
 private val FocusText = Color(0xFFF3F7EE)
 private val Mint = Color(0xFF8FD3B6)
-
-/** 選べる長さ（分） */
-val FOCUS_LENGTHS = listOf(15, 25, 50, 90, 120, 180)
 
 /** 60 → 「1時間」、90 → 「1時間30分」、25 → 「25分」 */
 @Composable
@@ -103,9 +101,9 @@ private fun clockText(ms: Long): String {
     return "%d:%02d".format(t.hour, t.minute)
 }
 
-/** 残り時間 1:05:09 / 42:13 */
-private fun remainText(ms: Long): String {
-    val s = (ms + 999) / 1000
+/** たった時間 1:05:09 / 42:13 */
+private fun elapsedText(ms: Long): String {
+    val s = ms / 1000
     return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%02d:%02d".format(s / 60, s % 60)
 }
 
@@ -135,12 +133,14 @@ fun FocusScreen(apps: List<AppInfo>) {
     LaunchedEffect(until) {
         while (true) {
             now = System.currentTimeMillis()
+            // 前の版で時間を決めて始めた集中だけは、その時刻で終わる
             if (now >= until) { Guard.focusTimeUp(); break }
             delay(250)
         }
     }
-    val total = (until - start).coerceAtLeast(1)
-    val progress = ((now - start).toFloat() / total).coerceIn(0f, 1f)
+    val elapsed = (now - start).coerceAtLeast(0)
+    // 輪は1時間で1周する（2周目からはまた0から満ちていく）
+    val progress = (elapsed % 3_600_000L) / 3_600_000f
     val allowed = Guard.focusApps.mapNotNull { pkg -> apps.firstOrNull { it.pkg == pkg } }
 
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(FocusTop, FocusBottom)))) {
@@ -150,7 +150,7 @@ fun FocusScreen(apps: List<AppInfo>) {
         ) {
             Text(stringResource(R.string.focus_now), color = Mint, fontSize = 20.sp, fontWeight = FontWeight.Black)
             Spacer(Modifier.height(28.dp))
-            // 残り時間の輪：時間がたつほど輪が満ちていく
+            // たった時間の輪：1時間で1周
             Box(Modifier.size(260.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
                     val w = 10.dp.toPx()
@@ -160,8 +160,8 @@ fun FocusScreen(apps: List<AppInfo>) {
                     drawArc(Mint, -90f, 360f * progress, false, topLeft, Size(d, d), style = Stroke(w, cap = StrokeCap.Round))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(remainText((until - now).coerceAtLeast(0)), color = FocusText, fontSize = 56.sp, fontWeight = FontWeight.Black)
-                    Text(stringResource(R.string.focus_until, clockText(until)), color = FocusText.copy(alpha = 0.75f), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(elapsedText(elapsed), color = FocusText, fontSize = 56.sp, fontWeight = FontWeight.Black)
+                    Text(stringResource(R.string.focus_since, clockText(start)), color = FocusText.copy(alpha = 0.75f), fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(32.dp))
@@ -193,7 +193,7 @@ fun FocusScreen(apps: List<AppInfo>) {
     }
 }
 
-/** 長押し（2.5秒）でやめる。うっかりやめないよう、押している間だけ線が伸びる */
+/** 長押し（2.5秒）で終える。うっかり終えないよう、押している間だけ線が伸びる */
 @Composable
 private fun StopButton() {
     var hold by remember { mutableFloatStateOf(0f) }
@@ -225,7 +225,7 @@ private fun StopButton() {
     }
 }
 
-/** 集中タイムが最後まで終わったときの画面。閉じるとホーム画面に戻る */
+/** 集中タイムを終えたときの画面。閉じるとホーム画面に戻る */
 @Composable
 fun FocusDoneScreen() {
     LightStatusIcons()
@@ -251,11 +251,10 @@ fun FocusDoneScreen() {
     }
 }
 
-/** 集中タイムを始める画面：長さ・使えるアプリ・最近の記録 */
+/** 集中タイムを始める画面：使えるアプリ・最近の記録（長さは決めない。終えるまで続く） */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FocusDialog(apps: List<AppInfo>, onDismiss: () -> Unit) {
-    var minutes by remember { mutableIntStateOf(Guard.focusLastMin) }
     var picking by remember { mutableStateOf(false) }
     val today = LocalDate.now()
     AlertDialog(
@@ -266,12 +265,6 @@ fun FocusDialog(apps: List<AppInfo>, onDismiss: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 MoreInfo(stringResource(R.string.focus_desc), fontSize = 13.sp)
                 Spacer(Modifier.height(10.dp))
-                Text(stringResource(R.string.focus_how_long), color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FOCUS_LENGTHS.forEach { m -> FocusChip(focusLengthText(m), m == minutes) { minutes = m } }
-                }
-                Spacer(Modifier.height(18.dp))
                 Text(stringResource(R.string.focus_apps), color = Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 val allowed = Guard.focusApps.map { pkg -> pkg to (apps.firstOrNull { it.pkg == pkg }?.label ?: pkg) }
                 if (allowed.isEmpty()) Text(stringResource(R.string.focus_apps_none), color = SubInk, fontSize = 13.sp, modifier = Modifier.padding(vertical = 6.dp))
@@ -323,29 +316,13 @@ fun FocusDialog(apps: List<AppInfo>, onDismiss: () -> Unit) {
         },
         confirmButton = {
             Button(
-                onClick = { Guard.startFocus(minutes); onDismiss() },
+                onClick = { Guard.startFocus(); onDismiss() },
                 colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = OnAccent),
             ) { Text(stringResource(R.string.focus_start), fontWeight = FontWeight.Bold) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
     if (picking) FocusAppPicker(apps) { picking = false }
-}
-
-@Composable
-private fun FocusChip(text: String, selected: Boolean, onClick: () -> Unit) {
-    Text(
-        text,
-        color = if (selected) OnAccent else Ink,
-        fontSize = 14.sp,
-        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-        modifier = Modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) Blue else Color.Transparent)
-            .border(1.dp, if (selected) Blue else SubInk, RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-    )
 }
 
 /** 集中タイム中も使えるアプリを選ぶ（チェックを付け外しした時点で保存） */

@@ -101,12 +101,12 @@ notify pay7 "支払い完了" "PayPay ローソンで300円 PayPayポイント3�
 key KEYCODE_HOME; snap after_paypay
 expect_text "ポイントの数ではなく支払額を読む" "¥2,220"
 
-log "== 5. ロック解除時の確認は「理由を書く」「単語帳（めくる）」「単語帳（入力）」から選ぶ（算数は無くなった）"
-prev_page; $UI see "単語帳（入力）" >/dev/null; snap ask_modes
+log "== 5. ロック解除時の確認は「理由を書く」「算数を解く」から選ぶ（単語帳は 2026-12-05 にいったん削除）"
+prev_page; $UI see "算数を解く" >/dev/null; snap ask_modes
 expect_text "理由を書く" "理由を書く"
-expect_text "単語帳（めくる）" "単語帳（めくる）"
-expect_text "単語帳（入力）" "単語帳（入力）"
-expect_no_text "算数は無い" "算数を解く"
+expect_text "算数を解く" "算数を解く"
+expect_no_text "単語帳は無い" "単語帳"
+expect_no_text "未来の自分へのメッセージは無い" "未来の自分"
 expect_no_text "選択肢の編集は無い" "選択肢を編集"
 key KEYCODE_HOME
 

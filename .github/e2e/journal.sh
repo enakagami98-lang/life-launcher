@@ -84,6 +84,10 @@ $UI tap "“xyz”" >/dev/null; sleep 2
 $UI tap "abc" >/dev/null; sleep 2
 $UI tap "Show today" >/dev/null; sleep 2
 expect_text "もう一度選び直せる" "“abc”"
+log "== 2c. 「チェンジする」でほかの言葉に（2026-12-05）"
+$UI tap "⟳ Change" >/dev/null; sleep 2; snap quote_changed
+expect_text "チェンジするとほかの言葉に" "“xyz”"
+expect_no_text "前の言葉ではなくなる" "“abc”"
 key KEYCODE_BACK
 
 log "== 3. 振り返り日記を書く（キーボードと入力欄が重ならないか）"

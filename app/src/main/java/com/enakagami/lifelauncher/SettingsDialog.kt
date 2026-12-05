@@ -47,18 +47,29 @@ fun SettingsDialog(store: Store, apps: List<AppInfo>, onDismiss: () -> Unit, onT
     var month by remember { mutableStateOf(b?.monthValue?.toString() ?: "") }
     var day by remember { mutableStateOf(b?.dayOfMonth?.toString() ?: "") }
     var life by remember { mutableStateOf(store.lifespan.toString()) }
+    // 寿命を日付で決める（年齢ではなく、何年何月何日まで）
+    var byDate by remember { mutableStateOf(store.lifeEnd != null) }
+    val e0 = store.deathDate()
+    var eYear by remember { mutableStateOf(e0?.year?.toString() ?: "") }
+    var eMonth by remember { mutableStateOf(e0?.monthValue?.toString() ?: "") }
+    var eDay by remember { mutableStateOf(e0?.dayOfMonth?.toString() ?: "") }
 
     val parsed = runCatching { LocalDate.of(year.toInt(), month.toInt(), day.toInt()) }.getOrNull()
     val lifeNum = life.toIntOrNull()
+    val endParsed = runCatching { LocalDate.of(eYear.toInt(), eMonth.toInt(), eDay.toInt()) }.getOrNull()
     val birthOk = parsed != null && parsed.year >= 1900 && !parsed.isAfter(LocalDate.now())
-    val lifeOk = lifeNum != null && lifeNum in 1..150 && (parsed == null || parsed.plusYears(lifeNum.toLong()).isAfter(LocalDate.now()))
+    val lifeOk = if (byDate)
+        endParsed != null && endParsed.isAfter(LocalDate.now()) && (parsed == null || !endParsed.isAfter(parsed.plusYears(150)))
+    else lifeNum != null && lifeNum in 1..150 && (parsed == null || parsed.plusYears(lifeNum.toLong()).isAfter(LocalDate.now()))
     val valid = birthOk && lifeOk
     val errBirth = stringResource(R.string.err_birth)
     val errLife = stringResource(R.string.err_life)
+    val errEnd = stringResource(R.string.err_life_end)
     val error = when {
         year.isEmpty() || month.isEmpty() || day.isEmpty() -> null
         !birthOk -> errBirth
-        life.isNotEmpty() && !lifeOk -> errLife
+        !byDate && life.isNotEmpty() && !lifeOk -> errLife
+        byDate && eYear.isNotEmpty() && eMonth.isNotEmpty() && eDay.isNotEmpty() && !lifeOk -> errEnd
         else -> null
     }
 
@@ -77,14 +88,38 @@ fun SettingsDialog(store: Store, apps: List<AppInfo>, onDismiss: () -> Unit, onT
                         NumberField(stringResource(R.string.day), day, { day = it }, Modifier.weight(1f))
                     }
                     Spacer(Modifier.height(12.dp))
-                    NumberField(stringResource(R.string.s_lifespan), life, { life = it }, Modifier.fillMaxWidth())
+                    if (byDate) {
+                        Text(stringResource(R.string.s_life_end), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Ink)
+                        Spacer(Modifier.height(6.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            NumberField(stringResource(R.string.year), eYear, { eYear = it }, Modifier.weight(1.4f))
+                            NumberField(stringResource(R.string.month), eMonth, { eMonth = it }, Modifier.weight(1f))
+                            NumberField(stringResource(R.string.day), eDay, { eDay = it }, Modifier.weight(1f))
+                        }
+                    } else {
+                        NumberField(stringResource(R.string.s_lifespan), life, { life = it }, Modifier.fillMaxWidth())
+                    }
+                    // 年齢で決める ⇔ 日付で決める。日付に切り替えたときは、今の「◯歳まで」の日を最初に入れておく
+                    TextButton(onClick = {
+                        if (!byDate) {
+                            val d = parsed?.plusYears((lifeNum ?: store.lifespan).toLong())
+                            if (d != null) { eYear = d.year.toString(); eMonth = d.monthValue.toString(); eDay = d.dayOfMonth.toString() }
+                        }
+                        byDate = !byDate
+                    }) {
+                        Text(stringResource(if (byDate) R.string.s_life_by_age else R.string.s_life_by_date), fontWeight = FontWeight.Bold)
+                    }
                     if (error != null) {
                         Spacer(Modifier.height(8.dp))
                         Text(error, color = Danger, fontSize = 13.sp)
                     }
                     Spacer(Modifier.height(16.dp))
                     Button(
-                        onClick = { store.saveProfile(parsed!!, lifeNum!!); onDismiss() },
+                        onClick = {
+                            if (byDate) store.saveProfile(parsed!!, store.lifespan, endParsed!!)
+                            else store.saveProfile(parsed!!, lifeNum!!)
+                            onDismiss()
+                        },
                         enabled = valid,
                         modifier = Modifier.fillMaxWidth().height(50.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = OnAccent),

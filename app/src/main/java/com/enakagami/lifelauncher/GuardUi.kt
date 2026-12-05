@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,7 +77,6 @@ fun GuardDialog(req: GuardRequest, label: String, onLaunch: (Int) -> Unit, onClo
         }
     }
     val waited = progress >= 1f
-    val future = remember(req.id) { Guard.futureMsg() }
 
     Dialog(onDismissRequest = onClose, properties = DialogProperties(dismissOnClickOutside = false)) {
         Column(
@@ -86,11 +87,22 @@ fun GuardDialog(req: GuardRequest, label: String, onLaunch: (Int) -> Unit, onClo
         ) {
             Text(label, color = SubInk, fontSize = 15.sp)
             TodayGoalBanner(Modifier.padding(top = 10.dp))
-            future?.let { FutureMessage(it, Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(8.dp))
             when {
                 remainMin <= 0 -> {
                     Text(stringResource(R.string.guard_used_up, limit), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
+                    // 1日1回だけ、あと5分（2026-12-05 ユーザーの依頼）。どのアプリでも、その日に使えるのは1回
+                    if (Guard.canExtend()) {
+                        Spacer(Modifier.height(16.dp))
+                        Button(
+                            onClick = { Guard.useExtension(req.pkg); onLaunch(Guard.EXTRA_MIN) },
+                            modifier = Modifier.fillMaxWidth().height(52.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = OnAccent),
+                        ) { Text(stringResource(R.string.extra_btn, Guard.EXTRA_MIN), fontWeight = FontWeight.Bold, fontSize = 16.sp) }
+                        Spacer(Modifier.height(6.dp))
+                        Text(stringResource(R.string.extra_note), color = SubInk, fontSize = 13.sp, lineHeight = 19.sp)
+                    }
                     Spacer(Modifier.height(24.dp))
                 }
                 !waited -> {

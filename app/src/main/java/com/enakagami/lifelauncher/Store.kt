@@ -29,6 +29,12 @@ val ALL_WIDGETS = linkedMapOf(
     "focus" to R.string.w_focus,
 )
 
+/**
+ * 最初にトップに出す部品（2026-12-05 ユーザーの指定。この順で上から）：
+ * 人生のモットー・今日の目標・今日のスマホ・今月の支払額・今日の言葉・集中タイム
+ */
+val DEFAULT_WIDGETS = listOf("motto", "goal", "screen", "spend", "quote", "focus")
+
 /** 表示する・しないを選べるページ（左から順に。アプリ一覧の右隣が習慣） */
 val OPTIONAL_PAGES = linkedMapOf(
     "habits" to R.string.page_habits,
@@ -82,6 +88,17 @@ class Store(context: Context) {
         private set
     var lifespan by mutableIntStateOf(prefs.getInt("lifespan", 80))
         private set
+    /**
+     * 寿命を日付で決めたときのその日（2026-12-05 ユーザーの依頼：何年何月何日まで生きるかを細かく決めたい）。
+     * null なら今まで通り「誕生日 + lifespan 年」
+     */
+    var lifeEnd by mutableStateOf(
+        prefs.getString("lifeEnd", null)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+    )
+        private set
+
+    /** 寿命の日（残りの日数はこの日まで数える）。誕生日が未設定なら null */
+    fun deathDate(): LocalDate? = birth?.let { b -> lifeEnd ?: b.plusYears(lifespan.toLong()) }
 
     var bgColor by mutableIntStateOf(prefs.getInt("bg", 0xFFFFF7DA.toInt()))
         private set
@@ -111,10 +128,13 @@ class Store(context: Context) {
         prefs.edit().putBoolean("tutorialDone", true).apply()
     }
 
-    fun saveProfile(birth: LocalDate, lifespan: Int) {
+    /** end を渡すと寿命は日付で決める。null なら「lifespan 歳まで」 */
+    fun saveProfile(birth: LocalDate, lifespan: Int, end: LocalDate? = null) {
         this.birth = birth
         this.lifespan = lifespan
-        prefs.edit().putString("birth", birth.toString()).putInt("lifespan", lifespan).apply()
+        this.lifeEnd = end
+        prefs.edit().putString("birth", birth.toString()).putInt("lifespan", lifespan)
+            .putString("lifeEnd", end?.toString()).apply()
     }
 
     // ---- 目標・習慣 ----
@@ -219,9 +239,9 @@ class Store(context: Context) {
     }
 
     // ---- トップ画面の部品（残り日数の下に並べるもの） ----
-    /** 表示する部品の id を上から順に（ALL_WIDGETS のキー）。最初は モットー・今日のスマホ・支払額 */
+    /** 表示する部品の id を上から順に（ALL_WIDGETS のキー）。最初は DEFAULT_WIDGETS */
     val widgets = mutableStateListOf<String>().apply {
-        addAll((prefs.getString("widgets", null) ?: "motto,quote,screen,spend").split(',').filter { it in ALL_WIDGETS })
+        addAll((prefs.getString("widgets", null) ?: DEFAULT_WIDGETS.joinToString(",")).split(',').filter { it in ALL_WIDGETS })
         // 今日の言葉（2026-11 追加）は、前から使っている人にも1回だけ出す。振り返り日記は専用のページに移した
         if (!prefs.getBoolean("addedQuoteJournal", false)) {
             if ("quote" !in this) add(indexOf("motto") + 1, "quote")
@@ -424,6 +444,17 @@ class Store(context: Context) {
         // お気に入りはくじを FAV_WEIGHT 枚入れる（ほかの言葉より出やすい）
         val tickets = quotes.sortedBy { it.id }.flatMap { q -> List(if (q.fav) FAV_WEIGHT else 1) { q } }
         return tickets[kotlin.random.Random(date.toEpochDay()).nextInt(tickets.size)]
+    }
+
+    /**
+     * 「チェンジする」（2026-12-05）：今日の言葉を、今のもの以外からくじで選び直す（お気に入りは出やすいまま）。
+     * 選んだ言葉は「今日表示する」と同じく今日だけ。言葉が1つしか無ければ何もしない
+     */
+    fun changeQuoteToday(today: LocalDate = LocalDate.now()) {
+        val cur = quoteOf(today)?.id
+        val tickets = quotes.filter { it.id != cur }.flatMap { q -> List(if (q.fav) FAV_WEIGHT else 1) { q } }
+        if (tickets.isEmpty()) return
+        showQuoteToday(tickets.random().id, today)
     }
 
     /** 「今日表示する」：今日だけこの言葉を出す */
