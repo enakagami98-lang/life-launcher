@@ -130,6 +130,8 @@ key KEYCODE_HOME
 $UI tap "設定" >/dev/null; sleep 2
 $UI see "表示するページ" >/dev/null; snap pages_setting
 expect_exact "表示するページの設定" "表示するページ"
+# 設定の上が長くなった（2026-12-05 寿命を日付で）ので、目標のスイッチが見えるまで下げる
+adb shell input swipe 540 1700 540 1000 400; sleep 1
 $UI tap "目標" >/dev/null; sleep 2; snap goals_off
 key KEYCODE_HOME
 next_page; next_page; expect_exact "アプリ一覧の右は習慣" "習慣"

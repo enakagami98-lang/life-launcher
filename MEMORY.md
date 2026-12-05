@@ -263,3 +263,14 @@
 - 今日の言葉：QuoteWrap（Journal.kt）で18文字ごとに改行（全角1・半角0.5、英単語は空白で、自分の改行はそのまま）。文字の大きさは画面幅から18文字が入る大きさ（最大19sp）。カード・全画面・入力欄（VisualTransformation）で同じ。単体テスト QuoteWrapTest
 - 文字は i18n/unlock.py（build.py の extras の最後）。使い方に「使う時間の上限を変えるとき」のカード
 - e2e：tasks（単語帳・メッセージ・何分）、simple（予約）、goal（朝のタスク）、top（方式の選択肢・今日のタスク）、tutorial（有料化の案内なし）
+
+## 2026-12-05 集中のカウントアップ・算数（2桁×2桁）復活・言葉のチェンジ・1日1回の5分延長・寿命を日付で・使い方を短く（v1.0.86）
+- 集中タイム：startFocus() は長さなし、focusUntil = OPEN（Long.MAX_VALUE）でやめた時刻が終わり。stopFocus は focusSeen を書かない → 終えると FocusDoneScreen（おつかれさま）。メモがあれば先にメモ。FOCUS_LENGTHS・focusLastMin は削除。前の版の時間指定の集中は until で終わる処理を残した。輪は1時間で1周
+- 算数：MathQuiz.NUMBERS＝21〜99で1の位≠0、a≠b、答え441〜9801（入力は4桁まで）。askMode は "write"/"math"、"flip"/"type" の人は "math" に。単体テスト MathQuizTest
+- 単語帳・未来の自分へのメッセージは削除（Vocab.kt・VocabTest・UnlockOptions の Vocab/FutureDialog・AskScreen の Flip/TypeAsk/FutureMessage）。**prefs "vocab"/"futureMsgs" は残してある**。復活させるなら a118770 を参照。strings の vocab_*/fm_* も残っている
+- 言葉のチェンジ：Store.changeQuoteToday（今の言葉以外を FAV_WEIGHT 付きのくじ→showQuoteToday）。QuoteScreen の「編集」の左、言葉2つ以上のとき
+- 5分延長：Guard.EXTRA_MIN=5、prefs "extraDay"/"extraPkg"。remainingMs に足す。GuardDialog の使い切り表示に canExtend() のときボタン → useExtension → onLaunch(5)。1日1回（アプリ問わず）
+- 寿命の日付：Store.lifeEnd（prefs "lifeEnd"、null＝年齢）、deathDate()。設定の「日付で決める／年齢で決める」。LifePage は life_until＋lifeDateText（FormatStyle.LONG）。使い方は年齢のまま（lifespan が同じなら lifeEnd を保つ）
+- トップの最初の部品：DEFAULT_WIDGETS（motto, goal, screen, spend, quote, focus）。使い方の並び WIDGET_ORDER＝おすすめ→その他、保存もこの順。違うときだけ「おすすめに戻す」（tut6_reset）
+- 使い方の文章を全面的に短く（ユーザーの依頼「全体的にもっと分かりやすく簡潔に」）。i18n/dec05.py は言語ごとの辞書 D で書く形（KEYS/L に変換）。build.py の extras の最後
+- e2e：focus（長さなし・から集中しています・長押しで終える→メモ→おつかれさま）、tasks（算数2桁×2桁＋何分使う）、journal（2c チェンジ）、tutorial（ほかにもこんな機能）、top（方式は理由/算数）。5分延長は未テスト（実機確認待ち）
