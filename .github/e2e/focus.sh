@@ -137,7 +137,7 @@ key KEYCODE_HOME
 next_page; next_page; expect_exact "アプリ一覧の右は習慣" "習慣"
 next_page; snap after_habits; expect_exact "目標を飛ばして日記" "振り返り日記"
 key KEYCODE_HOME
-$UI tap "設定" >/dev/null; sleep 2; $UI see "表示するページ" >/dev/null; $UI tap "目標" >/dev/null; sleep 2
+$UI tap "設定" >/dev/null; sleep 2; $UI see "表示するページ" >/dev/null; adb shell input swipe 540 1700 540 1000 400; sleep 1; $UI tap "目標" >/dev/null; sleep 2
 key KEYCODE_HOME
 next_page; next_page; next_page; expect_exact "戻すと目標が出る" "目標"
 key KEYCODE_HOME
