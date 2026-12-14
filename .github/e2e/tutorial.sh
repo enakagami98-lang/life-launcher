@@ -22,6 +22,8 @@ adb install -r LifeLauncher.apk >/dev/null && log "インストール成功"
 adb shell cmd package set-home-activity $PKG/.MainActivity >/dev/null
 adb shell cmd locale set-app-locales $PKG --locales ja-JP >/dev/null 2>&1
 sleep 3; key KEYCODE_HOME; sleep 3
+# 日本語表示に切り替わるまで待つ（切り替わる前に進めると、英語のまま「はじめる」が見つからない）
+for i in $(seq 1 10); do $UI has "はじめる" >/dev/null && break; sleep 3; key KEYCODE_HOME; done
 
 log "== 1. ようこそ"
 snap welcome
