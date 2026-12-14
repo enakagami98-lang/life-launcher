@@ -276,3 +276,15 @@
 - e2e：focus（長さなし・から集中しています・長押しで終える→メモ→おつかれさま）、tasks（算数2桁×2桁＋何分使う）、journal（2c チェンジ）、tutorial（ほかにもこんな機能）、top（方式は理由/算数）。5分延長は未テスト（実機確認待ち）
 - 2026-12-05 loosen-site（紹介サイト）を v1.0.86 に合わせて更新：料金欄を「いまは全部無料」に、開く前は「30秒待つ→なぜ開くかを書く／算数」、5分延長、集中タイムの画面（data-st/data-step 6）を追加。プライバシーポリシーに「通知の送信」「マナーモードの変更」を追加（改定日 2026-12-05）。機能を変えたらサイトとポリシーも合わせる
 - 2026-12-05 紹介サイトを https://loosen-app.vercel.app/ に移した（GitHub Pages はユーザー名が見えるため）。更新は loosen-site で vercel deploy --prod --yes
+
+## 2026-12-14 おやすみ時間でも使えるアプリ・カメラはいつでも・使い方が途中で終わる不具合・使い方の文言（v1.0.89）
+- 不具合：使い方の「ホームアプリに設定する」→ アプリが作り直され、showTutorial（!tutorialDone && birth==null）が false になって使い方が終わっていた（寿命の画面で birth を保存済みのため）。直し方：Store.tutorialStep（prefs "tutorialStep"、-1＝見ていない）にページを保存し、MainActivity は tutorialStep>=0 なら続きから出す。設定の「もう一度見る」は 0 を保存してから開く
+- おやすみ時間でも使えるアプリ（ユーザーと相談して決めた案B）：Guard.nightApps（prefs guard "nightApps"）。**足すとすぐ使える／おやすみ中に足すときは理由（askMode=write）か算数（math）／ゲームは選べない（ApplicationInfo.category==GAME または FLAG_IS_GAME）／外すのはすぐ**。「翌日から」案は飲み会の当日に間に合わないので不採用。15分だけ全部解除する抜け道も不採用
+  - UI は NightApps.kt：夜の画面（NightLockScreen、全体をスクロール可に）にカメラ・使えるアプリ・「＋ アプリを足す」・電話。設定の「使えない時間帯」に NightAppsEditor
+  - GuardService：使用状況モードは nightAllows で通す。簡易モードは夜の画面から開いたとき Guard.focusOpened を立てて通す（onResume で null）
+- カメラはいつでも：cameraPackages()（STILL_IMAGE_CAMERA / IMAGE_CAPTURE に応えるアプリのうち、本体に最初から入っているものだけ。後から入れたアプリは抜け道になるので入れない）を isBlockable から外す → 夜・集中・アプリごとの使えない時間・開く前の質問のどれでも開ける。manifest の queries に2つの intent を追加。集中の画面にもカメラのボタン
+- 使い方：文言はユーザー指定（日本語の \n は指定の改行）。全角数字は半角にそろえた。「使いたいものだけ…」（tut_more_body）は表示しない。ほかの機能の並び：開く前→上限→アプリごとの使えない時間→おやすみに使えるアプリ→集中→メモ→習慣→タスク→日めくり→日記→言葉。「集中中」→「集中タイム」は日本語だけ（memo_title_focus・focus_quiet・tut_more_memo*）
+- 文字は i18n/dec14ja.py（日本語だけの言い換え）と i18n/dec14.py（20言語）。build.py の extras の最後
+- e2e：night.sh を新設（21項目）、focus.sh（カメラのボタン・集中タイムの文言）、tutorial.sh（force-stop しても同じページから続く・日本語に切り替わるまで待つ）
+- 実機で確認してほしいこと：ゲームが選べないか（仮想スマホにゲームが無い）、実機のカメラアプリ名がカメラ扱いになるか
+- 2026-12-14 loosen-site も v1.0.89 に合わせた：夜の画面の絵に「カメラ・地図・電話」、説明に「電話とカメラはいつでも／夜も使えるアプリを選べる（ゲーム不可）」（日英）。プライバシーポリシーは許可・集めるデータが変わらないので据え置き
