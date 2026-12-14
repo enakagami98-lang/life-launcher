@@ -84,7 +84,7 @@
     <string name="search">Buscar</string>
     <string name="page_goals">Metas</string>
     <string name="page_habits">Hábitos</string>
-    <string name="items_empty">Añade con + arriba a la derecha.\nToca para editar o eliminar. Mantén pulsado y arrastra para reordenar.</string>
+    <string name="items_empty">Toca para editar o eliminar. Mantén pulsado y arrastra para reordenar.</string>
     <string name="goal_add">Añadir meta</string>
     <string name="goal_edit">Editar meta</string>
     <string name="habit_add">Añadir hábito</string>
@@ -346,7 +346,7 @@
     <string name="page_tasks">Tareas de hoy</string>
     <string name="w_tasks">Tareas de hoy</string>
     <string name="task_add">Añadir tarea</string>
-    <string name="tasks_empty">Añade tareas con + arriba a la derecha.\nSi pones fecha y hora límite, se ordenan por lo que vence antes.\nToca el círculo al terminar. Las tareas hechas desaparecen al día siguiente.</string>
+    <string name="tasks_empty">Si pones fecha y hora límite, se ordenan por lo que vence antes.\nLas tareas hechas desaparecen al día siguiente.</string>
     <string name="task_due">Vence</string>
     <string name="task_due_none">Sin fecha límite</string>
     <string name="task_due_until">Vence %1$s</string>
@@ -377,7 +377,7 @@
     <string name="j_intro">No hace falta escribir cada día. Basta con los días intensos o cuando pasó algo bueno o malo.</string>
     <string name="j_past">Entradas anteriores</string>
     <string name="j_none">Aún no hay entradas</string>
-    <string name="j_autosave">Lo que escribes se guarda solo. Puedes dejar casillas vacías.</string>
+    <string name="j_autosave">Lo que escribes se guarda solo.</string>
     <string name="j_done">Listo</string>
     <string name="j_edit">Editar</string>
     <string name="j_delete">Borrar la entrada de este día</string>
@@ -401,9 +401,9 @@
     <string name="tut_more_quote">Guarda frases que te gusten y verás una cada día en la pantalla de inicio. Toca \"Cambiar\" para ver otra.</string>
     <string name="tut_more_tasks">Se ordenan por fecha límite.\nLo que no marques pasa a mañana.</string>
     <string name="tut_more_tear_title">Calendario diario</string>
-    <string name="tut_more_tear">Al escribir tu primer objetivo o tarea del día,\nel calendario pasa la hoja y te queda un día menos.</string>
+    <string name="tut_more_tear">Al escribir tu primer objetivo o tarea\ndel día, el calendario pasa la hoja\ny te queda un día menos.</string>
     <string name="goal_hint">p. ej., ir por un camino distinto al de siempre</string>
-    <string name="habits_reset">Las marcas se borran cada día a las 0:00. El número de la derecha es tu racha.</string>
+    <string name="habits_reset">Las marcas se borran cada día a las 0:00.</string>
     <string name="s_pages">Páginas visibles</string>
     <string name="s_pages_desc">Oculta las páginas que no uses. Ocultarlas no borra lo que escribiste.</string>
     <string name="ai_range">Periodo a enviar</string>
@@ -427,15 +427,15 @@
     <string name="focus_history">Concentración reciente</string>
     <string name="focus_desc">Al empezar, solo podrás abrir llamadas y tus apps permitidas hasta que termines. Muestra cuánto llevas concentrado y se guarda cada día.</string>
     <string name="dur_h">%1$d h</string>
-    <string name="tut_more_habits">Marca un hábito para ver tu racha.\nSi fijas una hora, te avisa si lo olvidas.</string>
-    <string name="tut_more_focus">Al empezar, solo se abren las apps que elegiste.\nTambién muestra cuántos minutos han pasado.\nPuedes terminar el tiempo de concentración cuando quieras.</string>
+    <string name="tut_more_habits">Marca un hábito para ver tu racha.\nSi fijas una hora, te avisa si lo olvidas.\nSi eliges días, solo cuentan esos días.</string>
+    <string name="tut_more_focus">Solo se abren las apps que elegiste.\nMuestra cuántos minutos han pasado.\nPuedes terminar el tiempo de concentración cuando quieras.</string>
     <string name="tut7_pages">Oculta las páginas que no uses en «Páginas visibles» de Ajustes (⚙).</string>
     <string name="ask_q1_hint">p. ej. En el tren</string>
     <string name="ask_q2_hint">p. ej. Ver a qué hora quedamos mañana</string>
     <string name="ask_vague">En vez de \"porque sí\", intenta poner tu motivo en palabras.</string>
     <string name="ask_vague_words">porque sí,sin motivo,nada,aburrido,ni idea</string>
     <string name="math_title">Resuelve una para desbloquear</string>
-    <string name="math_sub">Resuélvela para usar el teléfono. Tras 3 fallos aparece otra.</string>
+    <string name="math_sub">Tras 3 fallos aparece otra.</string>
     <string name="math_wrong">No es correcto. Inténtalo otra vez</string>
     <string name="math_ok">Responder</string>
     <string name="math_delete">Borrar un dígito</string>
@@ -513,7 +513,7 @@
     <string name="ut_body">¿Dejamos el móvil?</string>
     <string name="s_unlock">Al abrir el móvil</string>
     <string name="mt_switch">Después del objetivo de hoy, escribir también las tareas de hoy</string>
-    <string name="mt_sub">Anota lo que harás hoy. Las tareas sin terminar se mantienen.</string>
+    <string name="mt_sub">Las tareas sin terminar se mantienen.</string>
     <string name="mt_hint">Ej.: Escribir una página del informe</string>
     <string name="mt_start">Empezar el día</string>
     <string name="mt_skip">Hoy no hay tareas</string>
@@ -545,4 +545,12 @@
     <string name="na_why">¿Por qué necesitas esta app ahora?</string>
     <string name="na_why_hint">Ej.: pagar mi parte de la cena</string>
     <string name="na_confirm">Añadir y abrir</string>
+    <string name="habit_days">Días</string>
+    <string name="habit_days_note">Los días que no tocan no rompen tu racha.</string>
+    <string name="habits_none_today">Hoy no hay hábitos</string>
+    <string name="search_with">Buscar con %1$s</string>
+    <string name="search_go">Buscar</string>
+    <string name="s_search">Búsqueda (lupa de la pantalla de inicio)</string>
+    <string name="tut_more_search_title">Búsqueda</string>
+    <string name="tut_more_search">Toca la lupa de la pantalla de inicio\npara buscar al momento con el buscador elegido.</string>
 </resources>

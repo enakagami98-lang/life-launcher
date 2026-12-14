@@ -84,7 +84,7 @@
     <string name="search">Поиск</string>
     <string name="page_goals">Цели</string>
     <string name="page_habits">Привычки</string>
-    <string name="items_empty">Добавляй кнопкой + справа вверху.\nНажми, чтобы изменить или удалить. Удерживай и перетаскивай, чтобы менять порядок.</string>
+    <string name="items_empty">Нажмите, чтобы изменить или удалить. Удерживайте и перетаскивайте для сортировки.</string>
     <string name="goal_add">Добавить цель</string>
     <string name="goal_edit">Изменить цель</string>
     <string name="habit_add">Добавить привычку</string>
@@ -347,7 +347,7 @@
     <string name="page_tasks">Задачи на сегодня</string>
     <string name="w_tasks">Задачи на сегодня</string>
     <string name="task_add">Добавить задачу</string>
-    <string name="tasks_empty">Добавляйте задачи кнопкой + вверху справа.\nЕсли указать срок (день и время), задачи сортируются по ближайшему сроку.\nНажмите на кружок, когда закончите. Выполненные задачи исчезают на следующий день.</string>
+    <string name="tasks_empty">Если задать срок, задачи сортируются по нему.\nВыполненные задачи исчезают на следующий день.</string>
     <string name="task_due">Срок</string>
     <string name="task_due_none">Без срока</string>
     <string name="task_due_until">До %1$s</string>
@@ -378,7 +378,7 @@
     <string name="j_intro">Не нужно писать каждый день. Достаточно ярких дней или дней, когда случилось что-то хорошее или плохое.</string>
     <string name="j_past">Прошлые записи</string>
     <string name="j_none">Записей пока нет</string>
-    <string name="j_autosave">Написанное сохраняется автоматически. Пустые поля можно не заполнять.</string>
+    <string name="j_autosave">Написанное сохраняется автоматически.</string>
     <string name="j_done">Готово</string>
     <string name="j_edit">Изменить</string>
     <string name="j_delete">Удалить запись за этот день</string>
@@ -402,9 +402,9 @@
     <string name="tut_more_quote">Сохраняйте любимые слова — каждый день одно появится на главном экране. Нажмите «Сменить», чтобы увидеть другое.</string>
     <string name="tut_more_tasks">Сортируются по сроку.\nНеотмеченные переходят на завтра.</string>
     <string name="tut_more_tear_title">Отрывной календарь</string>
-    <string name="tut_more_tear">Когда вы вводите первую цель или задачу за день,\nкалендарь перелистывается и дней остаётся на один меньше.</string>
+    <string name="tut_more_tear">Когда вы вводите первую цель\nили задачу за день, календарь\nперелистывается и дней становится на один меньше.</string>
     <string name="goal_hint">например: пройти другой дорогой, чем обычно</string>
-    <string name="habits_reset">Отметки снимаются каждый день в 0:00. Число справа — сколько дней подряд.</string>
+    <string name="habits_reset">Отметки сбрасываются каждый день в 0:00.</string>
     <string name="s_pages">Показываемые страницы</string>
     <string name="s_pages_desc">Скройте страницы, которыми не пользуетесь. Написанное не удалится.</string>
     <string name="ai_range">Период</string>
@@ -428,15 +428,15 @@
     <string name="focus_history">Недавняя концентрация</string>
     <string name="focus_desc">После начала до завершения открываются только звонки и разрешённые приложения. Показывает, сколько вы уже в фокусе, и сохраняет каждый день.</string>
     <string name="dur_h">%1$d ч</string>
-    <string name="tut_more_habits">Отмечайте привычки, чтобы видеть серию дней.\nЗадайте время — и придёт уведомление, если забудете.</string>
-    <string name="tut_more_focus">После начала открываются только выбранные приложения.\nТакже видно, сколько минут прошло.\nЗавершить время фокуса можно в любой момент.</string>
+    <string name="tut_more_habits">Отмечайте, чтобы видеть серию.\nЗадайте время — придёт уведомление, если забудете.\nВыберите дни — считаются только они.</string>
+    <string name="tut_more_focus">Открываются только выбранные приложения.\nВидно, сколько минут прошло.\nВремя фокуса можно завершить в любой момент.</string>
     <string name="tut7_pages">Ненужные страницы можно скрыть в «Показываемых страницах» в настройках (⚙).</string>
     <string name="ask_q1_hint">напр. Еду в поезде</string>
     <string name="ask_q2_hint">напр. Проверить время встречи завтра</string>
     <string name="ask_vague">Вместо «просто так» попробуйте назвать причину словами.</string>
     <string name="ask_vague_words">просто так,без причины,ничего,скучно,не знаю</string>
     <string name="math_title">Решите пример, чтобы разблокировать</string>
-    <string name="math_sub">Решите его, чтобы пользоваться телефоном. После 3 ошибок появится другой.</string>
+    <string name="math_sub">После 3 ошибок появится другой пример.</string>
     <string name="math_wrong">Неверно. Попробуйте ещё раз</string>
     <string name="math_ok">Ответить</string>
     <string name="math_delete">Стереть цифру</string>
@@ -514,7 +514,7 @@
     <string name="ut_body">Может, пора отложить телефон?</string>
     <string name="s_unlock">При открытии телефона</string>
     <string name="mt_switch">После цели на сегодня вводить и задачи на сегодня</string>
-    <string name="mt_sub">Запишите, что сделаете сегодня. Невыполненные задачи переносятся.</string>
+    <string name="mt_sub">Невыполненные задачи переносятся.</string>
     <string name="mt_hint">Напр.: Написать одну страницу отчёта</string>
     <string name="mt_start">Начать день</string>
     <string name="mt_skip">Сегодня без задач</string>
@@ -546,4 +546,12 @@
     <string name="na_why">Зачем вам сейчас это приложение?</string>
     <string name="na_why_hint">Например: оплатить свою часть счёта</string>
     <string name="na_confirm">Добавить и открыть</string>
+    <string name="habit_days">Дни</string>
+    <string name="habit_days_note">Дни без привычки не прерывают серию.</string>
+    <string name="habits_none_today">Сегодня привычек нет</string>
+    <string name="search_with">Искать в %1$s</string>
+    <string name="search_go">Искать</string>
+    <string name="s_search">Поиск (лупа на главном экране)</string>
+    <string name="tut_more_search_title">Поиск</string>
+    <string name="tut_more_search">Нажмите лупу на главном экране,\nчтобы сразу искать в выбранном поисковике.</string>
 </resources>

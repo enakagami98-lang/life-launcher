@@ -84,7 +84,7 @@
     <string name="search">খুঁজুন</string>
     <string name="page_goals">লক্ষ্য</string>
     <string name="page_habits">অভ্যাস</string>
-    <string name="items_empty">উপরে ডানে + দিয়ে যোগ করুন।\nসম্পাদনা বা মুছতে চাপুন। ক্রম বদলাতে চেপে ধরে টানুন।</string>
+    <string name="items_empty">সম্পাদনা বা মুছতে ট্যাপ করুন। ক্রম বদলাতে চেপে ধরে টানুন।</string>
     <string name="goal_add">লক্ষ্য যোগ করুন</string>
     <string name="goal_edit">লক্ষ্য সম্পাদনা</string>
     <string name="habit_add">অভ্যাস যোগ করুন</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">আজকের কাজ</string>
     <string name="w_tasks">আজকের কাজ</string>
     <string name="task_add">কাজ যোগ করুন</string>
-    <string name="tasks_empty">উপরে ডান দিকের + দিয়ে কাজ যোগ করুন।\nসময়সীমা (দিন ও সময়) ঠিক করলে কাজগুলো সবচেয়ে কাছের সময়সীমা অনুযায়ী সাজানো হয়।\nশেষ হলে বাঁ দিকের বৃত্তে ট্যাপ করুন। শেষ হওয়া কাজ পরের দিন সরে যায়।</string>
+    <string name="tasks_empty">সময়সীমা দিলে কাজগুলো নিকটতম সময়সীমা অনুযায়ী সাজানো হয়।\nশেষ হওয়া কাজ পরের দিন মুছে যায়।</string>
     <string name="task_due">সময়সীমা</string>
     <string name="task_due_none">কোনো সময়সীমা নেই</string>
     <string name="task_due_until">%1$s পর্যন্ত</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">প্রতিদিন লিখতে হবে না। উত্তেজনার দিন, বা ভালো-মন্দ কিছু ঘটেছে এমন দিনই যথেষ্ট।</string>
     <string name="j_past">আগের ডায়েরি</string>
     <string name="j_none">এখনো কোনো ডায়েরি নেই</string>
-    <string name="j_autosave">যা লিখবেন তা নিজে থেকেই সংরক্ষিত হবে। খালি ঘর রাখতে পারেন।</string>
+    <string name="j_autosave">যা লেখেন তা নিজে থেকেই সেভ হয়।</string>
     <string name="j_done">শেষ</string>
     <string name="j_edit">আবার লিখুন</string>
     <string name="j_delete">এই দিনের ডায়েরি মুছুন</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">পছন্দের কথা সেভ করুন, প্রতিদিন একটি হোম স্ক্রিনে দেখাবে। অন্যটি দেখতে \"বদলান\" চাপুন।</string>
     <string name="tut_more_tasks">নিকটতম সময়সীমা অনুযায়ী সাজানো।\nযেগুলোতে টিক পড়েনি সেগুলো কালকে যাবে।</string>
     <string name="tut_more_tear_title">দৈনিক ক্যালেন্ডার</string>
-    <string name="tut_more_tear">দিনের প্রথম লক্ষ্য বা কাজ লিখলে\nক্যালেন্ডার উল্টে যাবে আর বাকি দিন এক কমবে।</string>
+    <string name="tut_more_tear">দিনের প্রথম লক্ষ্য বা কাজ\nলিখলে ক্যালেন্ডার উল্টে যাবে\nআর বাকি দিন এক কমবে।</string>
     <string name="goal_hint">যেমন: রোজকার থেকে আলাদা পথে হাঁটা</string>
-    <string name="habits_reset">টিক প্রতিদিন 0:00-তে মুছে যায়। ডানের সংখ্যাটি টানা কত দিন।</string>
+    <string name="habits_reset">প্রতিদিন 0:00-এ টিক মুছে যায়।</string>
     <string name="s_pages">যে পাতাগুলো দেখাবে</string>
     <string name="s_pages_desc">যে পাতা ব্যবহার করেন না তা লুকাতে পারেন। লেখা মুছে যাবে না।</string>
     <string name="ai_range">পাঠানোর সময়কাল</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">সাম্প্রতিক ফোকাস</string>
     <string name="focus_desc">শুরু করলে, শেষ না করা পর্যন্ত শুধু কল আর অনুমোদিত অ্যাপ খোলা যাবে। কতক্ষণ ফোকাস করেছেন দেখায় এবং প্রতিদিন রেকর্ড হয়।</string>
     <string name="dur_h">%1$d ঘণ্টা</string>
-    <string name="tut_more_habits">অভ্যাসে টিক দিলে টানা দিন দেখা যাবে।\nসময় ঠিক করলে ভুলে গেলে বিজ্ঞপ্তি পাঠাবে।</string>
-    <string name="tut_more_focus">শুরু করলে শুধু আপনার বাছাই করা অ্যাপ খুলবে।\nকত মিনিট পেরিয়েছে তাও দেখাবে।\nফোকাস সময় যেকোনো সময় থামাতে পারেন।</string>
+    <string name="tut_more_habits">টিক দিলে টানা দিন দেখা যাবে।\nসময় ঠিক করলে ভুলে গেলে বিজ্ঞপ্তি আসবে।\nদিন বাছলে শুধু সেই দিনগুলো গোনা হবে।</string>
+    <string name="tut_more_focus">শুধু বাছাই করা অ্যাপ খুলবে।\nকত মিনিট পেরিয়েছে দেখাবে।\nফোকাস সময় যেকোনো সময় থামানো যায়।</string>
     <string name="tut7_pages">যে পাতা ব্যবহার করেন না, সেটিংস (⚙)-এর \"যে পাতাগুলো দেখাবে\" থেকে লুকান।</string>
     <string name="ask_q1_hint">যেমন: ট্রেনে আছি</string>
     <string name="ask_q2_hint">যেমন: কালকের দেখা করার সময় দেখা</string>
     <string name="ask_vague">\"এমনিই\" না লিখে, খোলার কারণটা কথায় লিখে দেখুন।</string>
     <string name="ask_vague_words">এমনিই,কোনো কারণ নেই,কিছু না,বিরক্ত,জানি না</string>
     <string name="math_title">একটা অঙ্ক কষলে খুলবে</string>
-    <string name="math_sub">সমাধান করলে ফোন ব্যবহার করতে পারবেন। ৩ বার ভুল হলে নতুন অঙ্ক আসবে।</string>
+    <string name="math_sub">৩ বার ভুল হলে অন্য প্রশ্ন আসবে।</string>
     <string name="math_wrong">হয়নি। আবার চেষ্টা করুন</string>
     <string name="math_ok">উত্তর দিন</string>
     <string name="math_delete">একটি অঙ্ক মুছুন</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">এবার ফোনটা রেখে দেবেন?</string>
     <string name="s_unlock">ফোন খোলার সময়</string>
     <string name="mt_switch">আজকের লক্ষ্যের পরে \"আজকের কাজ\"ও লিখুন</string>
-    <string name="mt_sub">আজ কী করবেন লিখুন। অসমাপ্ত কাজ থেকে যায়।</string>
+    <string name="mt_sub">অসমাপ্ত কাজ এগিয়ে আনা হয়েছে।</string>
     <string name="mt_hint">যেমন: রিপোর্টের এক পাতা লেখা</string>
     <string name="mt_start">দিন শুরু করুন</string>
     <string name="mt_skip">আজ কোনো কাজ নেই</string>
@@ -547,4 +547,12 @@
     <string name="na_why">এখন এই অ্যাপ কেন দরকার?</string>
     <string name="na_why_hint">যেমন: বিলে নিজের ভাগ দেওয়া</string>
     <string name="na_confirm">যোগ করে খুলুন</string>
+    <string name="habit_days">দিন</string>
+    <string name="habit_days_note">যে দিনগুলোতে অভ্যাস নেই, সেগুলোতে ধারাবাহিকতা ভাঙে না।</string>
+    <string name="habits_none_today">আজ কোনো অভ্যাস নেই</string>
+    <string name="search_with">%1$s দিয়ে খুঁজুন</string>
+    <string name="search_go">খুঁজুন</string>
+    <string name="s_search">খোঁজ (হোম স্ক্রিনের ম্যাগনিফায়ার)</string>
+    <string name="tut_more_search_title">খোঁজ</string>
+    <string name="tut_more_search">হোম স্ক্রিনের ম্যাগনিফায়ারে চাপুন,\nবাছাই করা সার্চ ইঞ্জিনে সঙ্গে সঙ্গে খুঁজুন।</string>
 </resources>

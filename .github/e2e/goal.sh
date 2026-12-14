@@ -51,17 +51,17 @@ $UI tapclass android.widget.EditText >/dev/null; sleep 4; softword abc; sleep 1
 $UI tap "Set it and start the day" >/dev/null; sleep 2
 lang ja-JP; snap after_goal
 expect_no_text "決めると目標の画面が消える" "夜のおやすみ時間が終わりました"
-expect_text "続けて今日のタスクの画面" "今日やることを入れましょう"
+expect_text "続けて今日のタスクの画面" "そのまま持ち越しています"
 expect_text "決めた目標が帯で出る" "abc"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
-expect_text "タスクを入れるまでは戻される" "今日やることを入れましょう"
+expect_text "タスクを入れるまでは戻される" "そのまま持ち越しています"
 lang en-US
 $UI tapclass android.widget.EditText >/dev/null; sleep 4; softword xyz; sleep 1
 $UI tap "Add a task" >/dev/null; sleep 2; snap task_added
 expect_text "朝の画面でタスクを追加できる" "xyz"
 lang ja-JP
 if $UI has "これで1日を始める" >/dev/null; then $UI tap "これで1日を始める" >/dev/null; else $UI tap "今日はタスクなし" >/dev/null; fi; sleep 2; snap after_tasks
-expect_no_text "始めるとタスクの画面が消える" "今日やることを入れましょう"
+expect_no_text "始めるとタスクの画面が消える" "そのまま持ち越しています"
 expect_text "トップ画面に戻る" "まずは誕生日と寿命を設定"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
 expect_app "決めた後は他のアプリを使える" com.android.chrome

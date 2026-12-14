@@ -84,7 +84,7 @@
     <string name="search">Ara</string>
     <string name="page_goals">Hedefler</string>
     <string name="page_habits">Alışkanlıklar</string>
-    <string name="items_empty">Sağ üstteki + ile ekle.\nDüzenlemek veya silmek için dokun. Sıralamak için basılı tutup sürükle.</string>
+    <string name="items_empty">Düzenlemek veya silmek için dokun. Sıralamak için basılı tutup sürükle.</string>
     <string name="goal_add">Hedef ekle</string>
     <string name="goal_edit">Hedefi düzenle</string>
     <string name="habit_add">Alışkanlık ekle</string>
@@ -347,7 +347,7 @@
     <string name="page_tasks">Bugünün görevleri</string>
     <string name="w_tasks">Bugünün görevleri</string>
     <string name="task_add">Görev ekle</string>
-    <string name="tasks_empty">Sağ üstteki + ile görev ekleyin.\nSon tarih (gün ve saat) belirlerseniz görevler en yakın tarihe göre sıralanır.\nBitince soldaki daireye dokunun. Biten görevler ertesi gün kaybolur.</string>
+    <string name="tasks_empty">Teslim tarihi koyarsan görevler en yakına göre sıralanır.\nBiten görevler ertesi gün kaybolur.</string>
     <string name="task_due">Son tarih</string>
     <string name="task_due_none">Son tarih yok</string>
     <string name="task_due_until">%1$s tarihine kadar</string>
@@ -378,7 +378,7 @@
     <string name="j_intro">Her gün yazmana gerek yok. Heyecanlı günler ya da iyi veya kötü bir şey olan günler yeter.</string>
     <string name="j_past">Önceki günlükler</string>
     <string name="j_none">Henüz günlük yok</string>
-    <string name="j_autosave">Yazdıkların otomatik kaydedilir. Boş alanlar sorun değil.</string>
+    <string name="j_autosave">Yazdıkların otomatik kaydedilir.</string>
     <string name="j_done">Bitti</string>
     <string name="j_edit">Düzenle</string>
     <string name="j_delete">Bu günün günlüğünü sil</string>
@@ -402,9 +402,9 @@
     <string name="tut_more_quote">Sevdiğin sözleri kaydet, her gün biri ana ekranda çıksın. Başkasını görmek için \"Değiştir\"e dokun.</string>
     <string name="tut_more_tasks">Teslim tarihi yakın olandan sıralanır.\nİşaretlenmeyenler yarına aktarılır.</string>
     <string name="tut_more_tear_title">Günlük takvim</string>
-    <string name="tut_more_tear">Günün ilk hedefini veya görevini girince\ntakvim yaprağı döner ve kalan günün bir azalır.</string>
+    <string name="tut_more_tear">Günün ilk hedefini veya görevini\ngirince takvim yaprağı döner\nve kalan günün bir azalır.</string>
     <string name="goal_hint">ör. her zamankinden farklı bir yoldan yürümek</string>
-    <string name="habits_reset">İşaretler her gün 0:00\'da kalkar. Sağdaki sayı kaç gündür sürdürdüğündür.</string>
+    <string name="habits_reset">İşaretler her gün 0:00\'da kalkar.</string>
     <string name="s_pages">Gösterilen sayfalar</string>
     <string name="s_pages_desc">Kullanmadığın sayfaları gizleyebilirsin. Yazdıkların silinmez.</string>
     <string name="ai_range">Gönderilecek dönem</string>
@@ -428,15 +428,15 @@
     <string name="focus_history">Son odak süreleri</string>
     <string name="focus_desc">Başladıktan sonra, bitirene kadar yalnızca aramalar ve izin verilen uygulamalar açılır. Ne kadar süredir odaklandığını gösterir ve her gün kaydedilir.</string>
     <string name="dur_h">%1$d sa</string>
-    <string name="tut_more_habits">Alışkanlığı işaretle, seriyi gör.\nSaat belirlersen unuttuğunda bildirim gelir.</string>
-    <string name="tut_more_focus">Başlayınca yalnızca seçtiğin uygulamalar açılır.\nAyrıca kaç dakika geçtiği gösterilir.\nOdak zamanını istediğin an bitirebilirsin.</string>
+    <string name="tut_more_habits">İşaretleyince seri görünür.\nSaat belirlersen unuttuğunda bildirim gelir.\nGün seçersen yalnızca o günler sayılır.</string>
+    <string name="tut_more_focus">Yalnızca seçtiğin uygulamalar açılır.\nKaç dakika geçtiği gösterilir.\nOdak zamanını istediğin an bitirebilirsin.</string>
     <string name="tut7_pages">Kullanmadığın sayfaları Ayarlar\'daki (⚙) \"Gösterilen sayfalar\"dan gizle.</string>
     <string name="ask_q1_hint">ör. Trendeyim</string>
     <string name="ask_q2_hint">ör. Yarınki buluşma saatine bakmak</string>
     <string name="ask_vague">\"Öylesine\" yerine, açma sebebini kelimelerle yazmayı dene.</string>
     <string name="ask_vague_words">öylesine,sebepsiz,hiç,canım sıkıldı,bilmiyorum</string>
     <string name="math_title">Kilidi açmak için bir soru çöz</string>
-    <string name="math_sub">Çözünce telefonu kullanabilirsin. 3 yanlıştan sonra yeni soru gelir.</string>
+    <string name="math_sub">3 yanlıştan sonra başka bir soru gelir.</string>
     <string name="math_wrong">Olmadı. Tekrar dene</string>
     <string name="math_ok">Cevapla</string>
     <string name="math_delete">Bir rakamı sil</string>
@@ -514,7 +514,7 @@
     <string name="ut_body">Telefonu bırakma zamanı mı?</string>
     <string name="s_unlock">Telefonu açarken</string>
     <string name="mt_switch">Bugünün hedefinden sonra bugünün görevlerini de gir</string>
-    <string name="mt_sub">Bugün yapacaklarını yaz. Bitmemiş görevler aktarılır.</string>
+    <string name="mt_sub">Bitmeyen görevler aktarıldı.</string>
     <string name="mt_hint">Ör.: Raporun bir sayfasını yazmak</string>
     <string name="mt_start">Güne başla</string>
     <string name="mt_skip">Bugün görev yok</string>
@@ -546,4 +546,12 @@
     <string name="na_why">Bu uygulamaya şimdi neden ihtiyacın var?</string>
     <string name="na_why_hint">Örn.: hesaptaki payımı ödemek</string>
     <string name="na_confirm">Ekle ve aç</string>
+    <string name="habit_days">Günler</string>
+    <string name="habit_days_note">Yapılmayan günler seriyi bozmaz.</string>
+    <string name="habits_none_today">Bugün alışkanlık yok</string>
+    <string name="search_with">%1$s ile ara</string>
+    <string name="search_go">Ara</string>
+    <string name="s_search">Arama (ana ekrandaki büyüteç)</string>
+    <string name="tut_more_search_title">Arama</string>
+    <string name="tut_more_search">Ana ekrandaki büyütece dokun,\nseçtiğin arama motoruyla hemen ara.</string>
 </resources>

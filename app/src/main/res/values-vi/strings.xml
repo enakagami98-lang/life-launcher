@@ -84,7 +84,7 @@
     <string name="search">Tìm</string>
     <string name="page_goals">Mục tiêu</string>
     <string name="page_habits">Thói quen</string>
-    <string name="items_empty">Thêm bằng nút + ở góc trên bên phải.\nChạm để sửa hoặc xóa. Nhấn giữ rồi kéo để sắp xếp.</string>
+    <string name="items_empty">Nhấn để sửa hoặc xóa. Nhấn giữ rồi kéo để sắp xếp.</string>
     <string name="goal_add">Thêm mục tiêu</string>
     <string name="goal_edit">Sửa mục tiêu</string>
     <string name="habit_add">Thêm thói quen</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">Việc hôm nay</string>
     <string name="w_tasks">Việc hôm nay</string>
     <string name="task_add">Thêm việc</string>
-    <string name="tasks_empty">Thêm việc bằng nút + ở góc trên bên phải.\nNếu đặt hạn (ngày và giờ), việc sẽ được sắp theo hạn gần nhất.\nChạm vào vòng tròn khi xong. Việc đã xong sẽ biến mất vào hôm sau.</string>
+    <string name="tasks_empty">Khi đặt hạn, việc sẽ được sắp theo hạn gần nhất.\nViệc đã xong sẽ biến mất vào hôm sau.</string>
     <string name="task_due">Hạn</string>
     <string name="task_due_none">Không có hạn</string>
     <string name="task_due_until">Hạn %1$s</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">Không cần viết mỗi ngày. Chỉ những ngày đáng nhớ, hay có chuyện vui hoặc buồn là đủ.</string>
     <string name="j_past">Nhật ký trước đây</string>
     <string name="j_none">Chưa có nhật ký</string>
-    <string name="j_autosave">Nội dung tự động được lưu. Để trống ô nào cũng được.</string>
+    <string name="j_autosave">Nội dung bạn viết được lưu tự động.</string>
     <string name="j_done">Xong</string>
     <string name="j_edit">Sửa</string>
     <string name="j_delete">Xóa nhật ký ngày này</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">Lưu những câu bạn thích, mỗi ngày một câu hiện trên màn hình chính. Chạm \"Đổi\" để xem câu khác.</string>
     <string name="tut_more_tasks">Sắp xếp theo hạn gần nhất.\nViệc chưa đánh dấu sẽ chuyển sang ngày mai.</string>
     <string name="tut_more_tear_title">Lịch xé</string>
-    <string name="tut_more_tear">Khi bạn nhập mục tiêu hoặc việc đầu tiên trong ngày,\nlịch lật sang trang và số ngày còn lại giảm 1.</string>
+    <string name="tut_more_tear">Khi nhập mục tiêu hoặc việc\nđầu tiên trong ngày, lịch lật trang\nvà số ngày còn lại giảm 1.</string>
     <string name="goal_hint">vd: đi một con đường khác mọi ngày</string>
-    <string name="habits_reset">Dấu tích được xóa mỗi ngày lúc 0:00. Số bên phải là số ngày liên tiếp.</string>
+    <string name="habits_reset">Dấu tích được xóa mỗi ngày lúc 0:00.</string>
     <string name="s_pages">Trang hiển thị</string>
     <string name="s_pages_desc">Ẩn những trang bạn không dùng. Nội dung đã viết sẽ không bị xóa.</string>
     <string name="ai_range">Khoảng thời gian gửi</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">Tập trung gần đây</string>
     <string name="focus_desc">Khi bắt đầu, chỉ mở được cuộc gọi và các ứng dụng được phép cho đến khi kết thúc. Hiển thị bạn đã tập trung bao lâu và ghi lại mỗi ngày.</string>
     <string name="dur_h">%1$d giờ</string>
-    <string name="tut_more_habits">Đánh dấu thói quen để xem chuỗi ngày liên tiếp.\nĐặt giờ để nhận thông báo khi bạn quên.</string>
-    <string name="tut_more_focus">Khi bắt đầu, chỉ mở được các ứng dụng bạn đã chọn.\nCũng hiển thị đã trôi qua bao nhiêu phút.\nBạn có thể dừng giờ tập trung bất cứ lúc nào.</string>
+    <string name="tut_more_habits">Đánh dấu để xem chuỗi ngày liên tiếp.\nĐặt giờ để nhận thông báo khi quên.\nChọn ngày thì chỉ những ngày đó được tính.</string>
+    <string name="tut_more_focus">Chỉ mở được các ứng dụng bạn đã chọn.\nHiển thị đã trôi qua bao nhiêu phút.\nCó thể dừng giờ tập trung bất cứ lúc nào.</string>
     <string name="tut7_pages">Ẩn những trang không dùng trong \"Trang hiển thị\" ở Cài đặt (⚙).</string>
     <string name="ask_q1_hint">vd: Đang đi tàu</string>
     <string name="ask_q2_hint">vd: Xem giờ hẹn ngày mai</string>
     <string name="ask_vague">Thay vì \"không vì gì\", hãy thử nói lý do mở bằng lời.</string>
     <string name="ask_vague_words">không vì gì,không có lý do,chẳng có gì,chán,không biết</string>
     <string name="math_title">Giải một bài để mở khóa</string>
-    <string name="math_sub">Giải xong mới dùng được điện thoại. Sai 3 lần sẽ đổi bài khác.</string>
+    <string name="math_sub">Sai 3 lần sẽ có bài khác.</string>
     <string name="math_wrong">Chưa đúng. Thử lại</string>
     <string name="math_ok">Trả lời</string>
     <string name="math_delete">Xóa một chữ số</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">Đặt điện thoại xuống nhé?</string>
     <string name="s_unlock">Khi mở điện thoại</string>
     <string name="mt_switch">Sau mục tiêu hôm nay, nhập cả việc cần làm hôm nay</string>
-    <string name="mt_sub">Ghi lại việc sẽ làm hôm nay. Việc chưa xong được giữ lại.</string>
+    <string name="mt_sub">Việc chưa xong được chuyển sang.</string>
     <string name="mt_hint">Ví dụ: Viết một trang báo cáo</string>
     <string name="mt_start">Bắt đầu ngày mới</string>
     <string name="mt_skip">Hôm nay không có việc</string>
@@ -547,4 +547,12 @@
     <string name="na_why">Vì sao bây giờ bạn cần ứng dụng này?</string>
     <string name="na_why_hint">Ví dụ: trả phần tiền ăn của mình</string>
     <string name="na_confirm">Thêm và mở</string>
+    <string name="habit_days">Ngày thực hiện</string>
+    <string name="habit_days_note">Những ngày không làm sẽ không làm đứt chuỗi.</string>
+    <string name="habits_none_today">Hôm nay không có thói quen nào</string>
+    <string name="search_with">Tìm bằng %1$s</string>
+    <string name="search_go">Tìm</string>
+    <string name="s_search">Tìm kiếm (kính lúp trên màn hình chính)</string>
+    <string name="tut_more_search_title">Tìm kiếm</string>
+    <string name="tut_more_search">Nhấn kính lúp trên màn hình chính\nđể tìm ngay bằng công cụ đã chọn.</string>
 </resources>

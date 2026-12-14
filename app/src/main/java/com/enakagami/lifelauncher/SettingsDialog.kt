@@ -151,6 +151,8 @@ fun SettingsDialog(store: Store, apps: List<AppInfo>, onDismiss: () -> Unit, onT
                     ) { Text(stringResource(R.string.s_tutorial), fontWeight = FontWeight.Bold) }
                 }
 
+                SearchSection(store)
+
                 Section(stringResource(R.string.s_home))
                 Column(Modifier.padding(horizontal = 20.dp).fillMaxWidth().card().padding(20.dp)) {
                     MoreInfo(stringResource(R.string.s_home_desc), fontSize = 14.sp)

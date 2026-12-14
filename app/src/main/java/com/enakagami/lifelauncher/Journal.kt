@@ -247,7 +247,7 @@ private fun QuoteTextField(value: String, onChange: (String) -> Unit) {
     Column {
         Text(stringResource(R.string.q_text), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Ink)
         Spacer(Modifier.height(2.dp))
-        Text(stringResource(R.string.q_same_note), fontSize = 12.sp, color = SubInk, lineHeight = 17.sp)
+        // 「トップ画面に出るときと同じ大きさ・同じ改行で…」（q_same_note）は 2026-12-14 に消した
         Spacer(Modifier.height(6.dp))
         Box(
             Modifier.fillMaxWidth().card().border(1.5.dp, Blue.copy(alpha = 0.5f), CardShape)
@@ -293,11 +293,10 @@ fun JournalPage(store: Store, today: LocalDate) {
         ) {
             item(key = "top") {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        stringResource(if (writtenToday) R.string.j_card_done else R.string.j_intro),
-                        fontSize = 14.sp, lineHeight = 21.sp,
-                        color = if (writtenToday) Blue else SubInk,
-                        fontWeight = if (writtenToday) FontWeight.Bold else FontWeight.Normal,
+                    // まだ書いていない日の説明（「毎日書かなくて大丈夫…」j_intro）は 2026-12-14 にユーザーの指示で消した
+                    if (writtenToday) Text(
+                        stringResource(R.string.j_card_done),
+                        fontSize = 14.sp, lineHeight = 21.sp, color = Blue, fontWeight = FontWeight.Bold,
                     )
                     BigButton(stringResource(if (writtenToday) R.string.j_open else R.string.j_write)) { open(journalPanelKey(today, true)) }
                     if (!store.journal.containsKey(yesterday)) {

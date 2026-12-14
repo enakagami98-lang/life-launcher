@@ -84,7 +84,7 @@
     <string name="search">Rechercher</string>
     <string name="page_goals">Objectifs</string>
     <string name="page_habits">Habitudes</string>
-    <string name="items_empty">Ajoutez avec + en haut à droite.\nTouchez pour modifier ou supprimer. Maintenez puis glissez pour réordonner.</string>
+    <string name="items_empty">Touchez pour modifier ou supprimer. Appui long puis glisser pour réordonner.</string>
     <string name="goal_add">Ajouter un objectif</string>
     <string name="goal_edit">Modifier l\'objectif</string>
     <string name="habit_add">Ajouter une habitude</string>
@@ -346,7 +346,7 @@
     <string name="page_tasks">Tâches du jour</string>
     <string name="w_tasks">Tâches du jour</string>
     <string name="task_add">Ajouter une tâche</string>
-    <string name="tasks_empty">Ajoutez des tâches avec + en haut à droite.\nAvec une échéance (jour et heure), elles sont triées par ce qui arrive en premier.\nTouchez le cercle une fois terminé. Les tâches faites disparaissent le lendemain.</string>
+    <string name="tasks_empty">Avec une échéance, les tâches sont triées par date.\nLes tâches terminées disparaissent le lendemain.</string>
     <string name="task_due">Échéance</string>
     <string name="task_due_none">Sans échéance</string>
     <string name="task_due_until">Avant le %1$s</string>
@@ -377,7 +377,7 @@
     <string name="j_intro">Pas besoin d\'écrire tous les jours. Les journées marquantes, bonnes ou mauvaises, suffisent.</string>
     <string name="j_past">Entrées précédentes</string>
     <string name="j_none">Pas encore d\'entrée</string>
-    <string name="j_autosave">Ce que vous écrivez est enregistré automatiquement. Vous pouvez laisser des cases vides.</string>
+    <string name="j_autosave">Ce que vous écrivez est enregistré automatiquement.</string>
     <string name="j_done">Terminé</string>
     <string name="j_edit">Modifier</string>
     <string name="j_delete">Supprimer l\'entrée de ce jour</string>
@@ -401,9 +401,9 @@
     <string name="tut_more_quote">Enregistrez des phrases que vous aimez : une s\'affiche chaque jour sur l\'accueil. Touchez « Changer » pour en voir une autre.</string>
     <string name="tut_more_tasks">Triées par échéance.\nCe qui n\'est pas coché passe au lendemain.</string>
     <string name="tut_more_tear_title">Éphéméride</string>
-    <string name="tut_more_tear">Quand vous saisissez votre premier objectif ou tâche du jour,\nle calendrier tourne et il vous reste un jour de moins.</string>
+    <string name="tut_more_tear">Quand vous saisissez le premier objectif\nou tâche du jour, le calendrier tourne\net il vous reste un jour de moins.</string>
     <string name="goal_hint">ex. : prendre un autre chemin que d\'habitude</string>
-    <string name="habits_reset">Les coches s\'effacent chaque jour à 0:00. Le nombre à droite indique votre série.</string>
+    <string name="habits_reset">Les coches s\'effacent chaque jour à 0 h.</string>
     <string name="s_pages">Pages affichées</string>
     <string name="s_pages_desc">Masquez les pages que vous n\'utilisez pas. Ce que vous avez écrit n\'est pas supprimé.</string>
     <string name="ai_range">Période à envoyer</string>
@@ -427,15 +427,15 @@
     <string name="focus_history">Concentration récente</string>
     <string name="focus_desc">Une fois lancé, seuls les appels et vos applis autorisées s\'ouvrent jusqu\'à ce que vous terminiez. Le temps de concentration s\'affiche et chaque jour est enregistré.</string>
     <string name="dur_h">%1$d h</string>
-    <string name="tut_more_habits">Cochez une habitude pour voir votre série.\nFixez une heure pour recevoir un rappel si vous oubliez.</string>
-    <string name="tut_more_focus">Une fois lancé, seules les applis choisies s\'ouvrent.\nIl affiche aussi les minutes écoulées.\nVous pouvez arrêter le temps de concentration à tout moment.</string>
+    <string name="tut_more_habits">Cochez une habitude pour voir votre série.\nFixez une heure pour un rappel si vous oubliez.\nChoisissez des jours : seuls ceux-là comptent.</string>
+    <string name="tut_more_focus">Seules les applis choisies s\'ouvrent.\nIl affiche les minutes écoulées.\nVous pouvez arrêter le temps de concentration à tout moment.</string>
     <string name="tut7_pages">Masquez les pages inutiles avec « Pages affichées » dans les Réglages (⚙).</string>
     <string name="ask_q1_hint">ex. Dans le train</string>
     <string name="ask_q2_hint">ex. Vérifier l\'heure du rendez-vous de demain</string>
     <string name="ask_vague">Au lieu de « comme ça », essayez de mettre votre raison en mots.</string>
     <string name="ask_vague_words">comme ça,sans raison,rien,ennui,je sais pas</string>
     <string name="math_title">Résolvez-en un pour déverrouiller</string>
-    <string name="math_sub">Résolvez-le pour utiliser votre téléphone. Après 3 erreurs, un autre calcul apparaît.</string>
+    <string name="math_sub">Après 3 erreurs, un autre calcul apparaît.</string>
     <string name="math_wrong">Pas tout à fait. Réessayez</string>
     <string name="math_ok">Répondre</string>
     <string name="math_delete">Effacer un chiffre</string>
@@ -513,7 +513,7 @@
     <string name="ut_body">Et si vous posiez votre téléphone ?</string>
     <string name="s_unlock">À l\'ouverture du téléphone</string>
     <string name="mt_switch">Après l\'objectif du jour, saisir aussi les tâches du jour</string>
-    <string name="mt_sub">Notez ce que vous ferez aujourd\'hui. Les tâches non terminées sont reportées.</string>
+    <string name="mt_sub">Les tâches non terminées sont reportées.</string>
     <string name="mt_hint">Ex. : Écrire une page du rapport</string>
     <string name="mt_start">Commencer ma journée</string>
     <string name="mt_skip">Pas de tâche aujourd\'hui</string>
@@ -545,4 +545,12 @@
     <string name="na_why">Pourquoi avez-vous besoin de cette appli maintenant ?</string>
     <string name="na_why_hint">Ex. : payer ma part de l\'addition</string>
     <string name="na_confirm">Ajouter et ouvrir</string>
+    <string name="habit_days">Jours</string>
+    <string name="habit_days_note">Les jours sans l\'habitude ne cassent pas la série.</string>
+    <string name="habits_none_today">Aucune habitude aujourd\'hui</string>
+    <string name="search_with">Rechercher avec %1$s</string>
+    <string name="search_go">Rechercher</string>
+    <string name="s_search">Recherche (loupe de l\'écran d\'accueil)</string>
+    <string name="tut_more_search_title">Recherche</string>
+    <string name="tut_more_search">Touchez la loupe de l\'écran d\'accueil\npour chercher tout de suite avec le moteur choisi.</string>
 </resources>

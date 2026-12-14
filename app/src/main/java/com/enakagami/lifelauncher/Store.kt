@@ -12,7 +12,8 @@ import org.json.JSONObject
 import java.time.LocalDate
 
 /** 目標・習慣の1行。time は習慣をやる時刻（0:00 からの分）。決めていなければ null */
-data class Item(val id: Long, val text: String, val time: Int? = null)
+/** days：習慣をやる曜日（1＝月…7＝日、null＝毎日）。2026-12-14 追加。Habits.kt 参照 */
+data class Item(val id: Long, val text: String, val time: Int? = null, val days: Set<Int>? = null)
 
 /** トップ画面に置ける部品（id → 名前） */
 val ALL_WIDGETS = linkedMapOf(
@@ -154,17 +155,17 @@ class Store(context: Context) {
     // ---- 目標・習慣 ----
     fun listFor(kind: String) = if (kind == "goals") goals else habits
 
-    fun addItem(kind: String, text: String, time: Int? = null) {
-        val item = Item(System.currentTimeMillis(), text, time)
+    fun addItem(kind: String, text: String, time: Int? = null, days: Set<Int>? = null) {
+        val item = Item(System.currentTimeMillis(), text, time, days)
         listFor(kind).add(item)
         saveItems(kind)
         if (kind == "habits") HabitRemind.onTimeSet(appCtx, item.id, time)
     }
 
-    fun updateItem(kind: String, id: Long, text: String, time: Int? = null) {
+    fun updateItem(kind: String, id: Long, text: String, time: Int? = null, days: Set<Int>? = null) {
         val list = listFor(kind)
         val i = list.indexOfFirst { it.id == id }
-        if (i >= 0) list[i] = list[i].copy(text = text, time = time)
+        if (i >= 0) list[i] = list[i].copy(text = text, time = time, days = days)
         saveItems(kind)
         if (kind == "habits") HabitRemind.onTimeSet(appCtx, id, time)
     }
@@ -185,13 +186,18 @@ class Store(context: Context) {
         val arr = JSONArray(prefs.getString(kind, "[]"))
         return (0 until arr.length()).map {
             val o = arr.getJSONObject(it)
-            Item(o.getLong("id"), o.getString("text"), if (o.has("time")) o.getInt("time") else null)
+            val d = o.optJSONArray("days")
+            Item(o.getLong("id"), o.getString("text"), if (o.has("time")) o.getInt("time") else null,
+                d?.let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() })
         }
     }
 
     private fun saveItems(kind: String) {
         val arr = JSONArray()
-        listFor(kind).forEach { arr.put(JSONObject().put("id", it.id).put("text", it.text).apply { it.time?.let { t -> put("time", t) } }) }
+        listFor(kind).forEach { arr.put(JSONObject().put("id", it.id).put("text", it.text).apply {
+            it.time?.let { t -> put("time", t) }
+            it.days?.let { d -> put("days", JSONArray(d.sorted())) }
+        }) }
         prefs.edit().putString(kind, arr.toString()).apply()
     }
 
@@ -289,6 +295,15 @@ class Store(context: Context) {
 
     fun saveAiRange(days: Int) { aiRange = days; prefs.edit().putInt("aiRange", days).apply() }
 
+    /** トップの虫眼鏡で使う検索エンジン（Search.kt の SEARCH_ENGINES の id）。2026-12-14 追加 */
+    var searchEngine by mutableStateOf(prefs.getString("searchEngine", "google") ?: "google")
+        private set
+
+    fun updateSearchEngine(id: String) {
+        searchEngine = id
+        prefs.edit().putString("searchEngine", id).apply()
+    }
+
     fun saveWidgets(list: List<String>) {
         widgets.clear(); widgets.addAll(list)
         prefs.edit().putString("widgets", list.joinToString(",")).apply()
@@ -347,13 +362,10 @@ class Store(context: Context) {
         if (isHabitDone(id, date)) HabitRemind.cancel(appCtx, id)
     }
 
-    /** 何日連続でできているか（今日まだなら昨日から数える） */
+    /** 何回続けてできているか。曜日を決めた習慣は、やる日だけ数える（Habits.kt） */
     fun habitStreak(id: Long, today: LocalDate): Int {
         val set = habitDone[id] ?: return 0
-        var d = if (today.toString() in set) today else today.minusDays(1)
-        var n = 0
-        while (d.toString() in set) { n++; d = d.minusDays(1) }
-        return n
+        return habitStreakOf(set, habits.firstOrNull { it.id == id }?.days, today)
     }
 
     // ---- 今日のタスク ----

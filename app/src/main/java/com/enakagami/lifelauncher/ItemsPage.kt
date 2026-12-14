@@ -142,9 +142,12 @@ fun ItemsPage(store: Store, kind: String) {
                             Column(Modifier.weight(1f)) {
                                 Text(item.text, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = if (done) SubInk else Ink,
                                     style = userTextStyle())
-                                item.time?.let {
-                                    Text(stringResource(R.string.hr_at, HabitRemind.timeText(it)), fontSize = 12.sp, color = SubInk)
-                                }
+                                // やる曜日（毎日なら出さない）と時刻
+                                val sub = listOfNotNull(
+                                    habitDaysText(item.days),
+                                    item.time?.let { stringResource(R.string.hr_at, HabitRemind.timeText(it)) },
+                                ).joinToString("・")
+                                if (sub.isNotEmpty()) Text(sub, fontSize = 12.sp, color = SubInk)
                             }
                             if (streak > 0) {
                                 Spacer(Modifier.width(8.dp))
@@ -166,7 +169,7 @@ fun ItemsPage(store: Store, kind: String) {
         ) else HabitDialog(
             title = stringResource(R.string.habit_add),
             initial = null,
-            onSave = { text, time -> store.addItem(kind, text, time); adding = false },
+            onSave = { text, time, days -> store.addItem(kind, text, time, days); adding = false },
             onDismiss = { adding = false },
         )
     }
@@ -180,7 +183,7 @@ fun ItemsPage(store: Store, kind: String) {
         ) else HabitDialog(
             title = stringResource(R.string.habit_edit),
             initial = item,
-            onSave = { text, time -> store.updateItem(kind, item.id, text, time); editing = null },
+            onSave = { text, time, days -> store.updateItem(kind, item.id, text, time, days); editing = null },
             onDismiss = { editing = null },
             onDelete = { store.deleteItem(kind, item.id); HabitRemind.cancel(context, item.id); editing = null },
         )
@@ -195,13 +198,15 @@ fun ItemsPage(store: Store, kind: String) {
 private fun HabitDialog(
     title: String,
     initial: Item?,
-    onSave: (String, Int?) -> Unit,
+    onSave: (String, Int?, Set<Int>?) -> Unit,
     onDismiss: () -> Unit,
     onDelete: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var text by remember { mutableStateOf(initial?.text ?: "") }
     var time by remember { mutableStateOf(initial?.time) }
+    // やる曜日（1＝月…7＝日）。最初は毎日。7つ全部なら「毎日」として保存する
+    var days by remember { mutableStateOf(initial?.days ?: (1..7).toSet()) }
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     fun pick() {
         val start = time ?: (7 * 60)
@@ -216,6 +221,23 @@ private fun HabitDialog(
             Column {
                 OutlinedTextField(textStyle = userTextStyle(), value = text, onValueChange = { text = it }, maxLines = 3, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(14.dp))
+                Text(stringResource(R.string.habit_days), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Ink)
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    (1..7).forEach { day ->
+                        val on = day in days
+                        val name = java.time.DayOfWeek.of(day).getDisplayName(java.time.format.TextStyle.NARROW, java.util.Locale.getDefault())
+                        Box(
+                            Modifier.size(34.dp).clip(CircleShape)
+                                .background(if (on) Blue else androidx.compose.ui.graphics.Color.Transparent)
+                                .border(1.dp, if (on) Blue else SubInk, CircleShape)
+                                .clickable { days = if (on) days - day else days + day },
+                            contentAlignment = Alignment.Center,
+                        ) { Text(name, color = if (on) OnAccent else Ink, fontSize = 14.sp) }
+                    }
+                }
+                Text(stringResource(R.string.habit_days_note), fontSize = 12.sp, color = SubInk, lineHeight = 17.sp, modifier = Modifier.padding(top = 4.dp))
+                Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.hr_time), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Ink, modifier = Modifier.weight(1f))
                     Text(
@@ -236,9 +258,9 @@ private fun HabitDialog(
                     if (time != null && Build.VERSION.SDK_INT >= 33 &&
                         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                     ) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    onSave(text.trim(), time)
+                    onSave(text.trim(), time, days.takeIf { it.size < 7 })
                 },
-                enabled = text.isNotBlank(),
+                enabled = text.isNotBlank() && days.isNotEmpty(),
             ) { Text(stringResource(R.string.save), fontWeight = FontWeight.Bold) }
         },
         dismissButton = {

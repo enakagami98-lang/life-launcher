@@ -84,7 +84,7 @@
     <string name="search">Buscar</string>
     <string name="page_goals">Metas</string>
     <string name="page_habits">Hábitos</string>
-    <string name="items_empty">Adicione com + no canto superior direito.\nToque para editar ou excluir. Mantenha pressionado e arraste para reordenar.</string>
+    <string name="items_empty">Toque para editar ou excluir. Segure e arraste para reordenar.</string>
     <string name="goal_add">Adicionar meta</string>
     <string name="goal_edit">Editar meta</string>
     <string name="habit_add">Adicionar hábito</string>
@@ -346,7 +346,7 @@
     <string name="page_tasks">Tarefas de hoje</string>
     <string name="w_tasks">Tarefas de hoje</string>
     <string name="task_add">Adicionar tarefa</string>
-    <string name="tasks_empty">Adicione tarefas com + no canto superior direito.\nCom prazo (dia e hora), elas ficam ordenadas pelo que vence primeiro.\nToque no círculo ao terminar. Tarefas concluídas somem no dia seguinte.</string>
+    <string name="tasks_empty">Com prazo, as tarefas ficam ordenadas pelo que vence primeiro.\nTarefas concluídas somem no dia seguinte.</string>
     <string name="task_due">Prazo</string>
     <string name="task_due_none">Sem prazo</string>
     <string name="task_due_until">Até %1$s</string>
@@ -377,7 +377,7 @@
     <string name="j_intro">Não precisa escrever todo dia. Só os dias marcantes, ou quando algo bom ou ruim aconteceu.</string>
     <string name="j_past">Entradas anteriores</string>
     <string name="j_none">Ainda não há entradas</string>
-    <string name="j_autosave">O que você escreve é salvo automaticamente. Pode deixar campos vazios.</string>
+    <string name="j_autosave">O que você escreve é salvo automaticamente.</string>
     <string name="j_done">Concluir</string>
     <string name="j_edit">Editar</string>
     <string name="j_delete">Apagar a entrada deste dia</string>
@@ -401,9 +401,9 @@
     <string name="tut_more_quote">Salve frases que você ama e uma aparece na tela inicial todo dia. Toque em \"Trocar\" para ver outra.</string>
     <string name="tut_more_tasks">Ordenadas pelo prazo.\nO que não for marcado passa para amanhã.</string>
     <string name="tut_more_tear_title">Calendário diário</string>
-    <string name="tut_more_tear">Ao inserir a primeira meta ou tarefa do dia,\no calendário vira e resta um dia a menos.</string>
+    <string name="tut_more_tear">Ao inserir a primeira meta ou tarefa\ndo dia, o calendário vira\ne resta um dia a menos.</string>
     <string name="goal_hint">ex.: ir por um caminho diferente do habitual</string>
-    <string name="habits_reset">As marcações somem todo dia às 0:00. O número à direita é sua sequência.</string>
+    <string name="habits_reset">As marcas somem todo dia às 0:00.</string>
     <string name="s_pages">Páginas exibidas</string>
     <string name="s_pages_desc">Oculte as páginas que você não usa. O que você escreveu não é apagado.</string>
     <string name="ai_range">Período a enviar</string>
@@ -427,15 +427,15 @@
     <string name="focus_history">Foco recente</string>
     <string name="focus_desc">Ao começar, só chamadas e seus apps permitidos abrem até você terminar. Mostra há quanto tempo você está focado e registra cada dia.</string>
     <string name="dur_h">%1$d h</string>
-    <string name="tut_more_habits">Marque um hábito para ver sua sequência.\nDefina um horário para ser avisado se esquecer.</string>
-    <string name="tut_more_focus">Ao começar, só os apps que você escolheu abrem.\nTambém mostra quantos minutos se passaram.\nVocê pode parar o tempo de foco quando quiser.</string>
+    <string name="tut_more_habits">Marque para ver sua sequência.\nDefina um horário para ser avisado se esquecer.\nEscolha dias e só eles contam.</string>
+    <string name="tut_more_focus">Só os apps que você escolheu abrem.\nMostra quantos minutos se passaram.\nVocê pode parar o tempo de foco quando quiser.</string>
     <string name="tut7_pages">Oculte as páginas que não usa em \"Páginas exibidas\" nas Configurações (⚙).</string>
     <string name="ask_q1_hint">ex.: No trem</string>
     <string name="ask_q2_hint">ex.: Ver o horário de amanhã</string>
     <string name="ask_vague">Em vez de \"por nada\", tente colocar seu motivo em palavras.</string>
     <string name="ask_vague_words">por nada,sem motivo,nada,tédio,sei lá</string>
     <string name="math_title">Resolva uma para desbloquear</string>
-    <string name="math_sub">Resolva para usar o celular. Depois de 3 erros aparece outra.</string>
+    <string name="math_sub">Depois de 3 erros, aparece outra conta.</string>
     <string name="math_wrong">Não é isso. Tente de novo</string>
     <string name="math_ok">Responder</string>
     <string name="math_delete">Apagar um dígito</string>
@@ -513,7 +513,7 @@
     <string name="ut_body">Que tal largar o celular?</string>
     <string name="s_unlock">Ao abrir o celular</string>
     <string name="mt_switch">Depois da meta de hoje, inserir também as tarefas de hoje</string>
-    <string name="mt_sub">Anote o que vai fazer hoje. Tarefas não concluídas continuam na lista.</string>
+    <string name="mt_sub">Tarefas não concluídas continuam.</string>
     <string name="mt_hint">Ex.: Escrever uma página do relatório</string>
     <string name="mt_start">Começar o dia</string>
     <string name="mt_skip">Sem tarefas hoje</string>
@@ -545,4 +545,12 @@
     <string name="na_why">Por que você precisa deste app agora?</string>
     <string name="na_why_hint">Ex.: pagar minha parte da conta</string>
     <string name="na_confirm">Adicionar e abrir</string>
+    <string name="habit_days">Dias</string>
+    <string name="habit_days_note">Dias de folga não quebram sua sequência.</string>
+    <string name="habits_none_today">Nenhum hábito hoje</string>
+    <string name="search_with">Pesquisar com %1$s</string>
+    <string name="search_go">Pesquisar</string>
+    <string name="s_search">Pesquisa (lupa da tela inicial)</string>
+    <string name="tut_more_search_title">Pesquisa</string>
+    <string name="tut_more_search">Toque na lupa da tela inicial\npara pesquisar na hora com o buscador escolhido.</string>
 </resources>

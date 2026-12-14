@@ -632,14 +632,17 @@ private fun NumField(label: String, value: String, max: Int, modifier: Modifier,
 @Composable
 private fun HabitsCard(store: Store, today: LocalDate) {
     CardColumn {
-        val done = store.habits.count { store.isHabitDone(it.id, today) }
+        // トップには今日やる習慣だけ（曜日を決めた習慣は、その曜日だけ出る）
+        val todays = store.habits.filter { habitScheduled(it.days, today) }
+        val done = todays.count { store.isHabitDone(it.id, today) }
         Row(verticalAlignment = Alignment.CenterVertically) {
             SmallLabel(stringResource(R.string.w_habits), Modifier.weight(1f))
-            if (store.habits.isNotEmpty()) Text("$done / ${store.habits.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Blue)
+            if (todays.isNotEmpty()) Text("$done / ${todays.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Blue)
         }
         Spacer(Modifier.height(4.dp))
         if (store.habits.isEmpty()) Text(stringResource(R.string.habits_none), fontSize = 14.sp, color = SubInk)
-        store.habits.forEach { h ->
+        else if (todays.isEmpty()) Text(stringResource(R.string.habits_none_today), fontSize = 14.sp, color = SubInk)
+        todays.forEach { h ->
             val isDone = store.isHabitDone(h.id, today)
             val streak = store.habitStreak(h.id, today)
             CheckRow(

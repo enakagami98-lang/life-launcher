@@ -84,7 +84,7 @@
     <string name="search">தேடு</string>
     <string name="page_goals">இலக்குகள்</string>
     <string name="page_habits">பழக்கங்கள்</string>
-    <string name="items_empty">மேலே வலதுபுறம் உள்ள + மூலம் சேர்க்கவும்.\nதிருத்த அல்லது நீக்க தொடவும். வரிசை மாற்ற அழுத்திப் பிடித்து இழுக்கவும்.</string>
+    <string name="items_empty">திருத்த அல்லது நீக்க தட்டுங்கள். வரிசை மாற்ற அழுத்திப் பிடித்து இழுங்கள்.</string>
     <string name="goal_add">இலக்கைச் சேர்</string>
     <string name="goal_edit">இலக்கைத் திருத்து</string>
     <string name="habit_add">பழக்கத்தைச் சேர்</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">இன்றைய பணிகள்</string>
     <string name="w_tasks">இன்றைய பணிகள்</string>
     <string name="task_add">பணியைச் சேர்</string>
-    <string name="tasks_empty">மேலே வலதுபுறம் உள்ள + மூலம் பணிகளைச் சேர்க்கவும்.\nகெடுவை (நாள், நேரம்) அமைத்தால், அருகிலுள்ள கெடுவின்படி பணிகள் வரிசைப்படுத்தப்படும்.\nமுடிந்ததும் இடதுபுற வட்டத்தைத் தட்டவும். முடிந்த பணிகள் மறுநாள் மறைந்துவிடும்.</string>
+    <string name="tasks_empty">காலக்கெடு வைத்தால் பணிகள் நெருங்கிய காலக்கெடு வரிசையில் இருக்கும்.\nமுடிந்த பணிகள் மறுநாள் மறையும்.</string>
     <string name="task_due">கெடு</string>
     <string name="task_due_none">கெடு இல்லை</string>
     <string name="task_due_until">%1$s வரை</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">தினமும் எழுத வேண்டியதில்லை. சுவாரஸ்யமான நாட்கள், நல்லதோ கெட்டதோ நடந்த நாட்கள் போதும்.</string>
     <string name="j_past">முந்தைய நாட்குறிப்புகள்</string>
     <string name="j_none">இன்னும் நாட்குறிப்பு இல்லை</string>
-    <string name="j_autosave">எழுதியது தானாகச் சேமிக்கப்படும். காலி கட்டங்களை அப்படியே விடலாம்.</string>
+    <string name="j_autosave">நீங்கள் எழுதுவது தானாகச் சேமிக்கப்படும்.</string>
     <string name="j_done">முடிந்தது</string>
     <string name="j_edit">மீண்டும் எழுது</string>
     <string name="j_delete">இந்த நாளின் நாட்குறிப்பை நீக்கு</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">பிடித்த வார்த்தைகளைச் சேமித்தால், தினமும் ஒன்று முகப்புத் திரையில் வரும். வேறொன்றைப் பார்க்க \"மாற்று\" அழுத்துங்கள்.</string>
     <string name="tut_more_tasks">நெருங்கிய காலக்கெடு வரிசையில்.\nடிக் இடாதவை நாளைக்குச் செல்லும்.</string>
     <string name="tut_more_tear_title">தினசரி நாட்காட்டி</string>
-    <string name="tut_more_tear">அன்றைய முதல் இலக்கு அல்லது பணியை உள்ளிட்டதும்\nநாட்காட்டி புரண்டு மீதமுள்ள நாட்கள் ஒன்று குறையும்.</string>
+    <string name="tut_more_tear">அன்றைய முதல் இலக்கு அல்லது பணியை\nஉள்ளிட்டதும் நாட்காட்டி புரண்டு\nமீதமுள்ள நாட்கள் ஒன்று குறையும்.</string>
     <string name="goal_hint">எ.கா.: வழக்கத்தை விட வேறு வழியில் நடப்பது</string>
-    <string name="habits_reset">டிக் குறிகள் தினமும் 0:00 மணிக்கு நீங்கும். வலதுபுற எண் தொடர்ச்சியான நாட்கள்.</string>
+    <string name="habits_reset">டிக்குகள் தினமும் 0:00க்கு நீங்கும்.</string>
     <string name="s_pages">காட்டும் பக்கங்கள்</string>
     <string name="s_pages_desc">பயன்படுத்தாத பக்கங்களை மறைக்கலாம். எழுதியவை அழியாது.</string>
     <string name="ai_range">அனுப்பும் காலம்</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">சமீபத்திய கவனம்</string>
     <string name="focus_desc">தொடங்கிய பின், முடிக்கும் வரை அழைப்புகளும் அனுமதித்த ஆப்களும் மட்டுமே திறக்கும். எவ்வளவு நேரம் கவனம் செலுத்தினீர்கள் என்று காட்டும், ஒவ்வொரு நாளும் பதிவாகும்.</string>
     <string name="dur_h">%1$d மணி</string>
-    <string name="tut_more_habits">பழக்கத்துக்கு டிக் இட்டால் தொடர் நாட்கள் தெரியும்.\nநேரம் அமைத்தால் மறந்தபோது அறிவிப்பு வரும்.</string>
-    <string name="tut_more_focus">தொடங்கியதும் நீங்கள் தேர்ந்த ஆப்கள் மட்டுமே திறக்கும்.\nஎத்தனை நிமிடம் ஆனது என்றும் காட்டும்.\nகவன நேரத்தை எப்போது வேண்டுமானாலும் நிறுத்தலாம்.</string>
+    <string name="tut_more_habits">டிக் இட்டால் தொடர் நாட்கள் தெரியும்.\nநேரம் அமைத்தால் மறந்தபோது அறிவிப்பு வரும்.\nநாட்களைத் தேர்ந்தால் அவை மட்டுமே கணக்கில்.</string>
+    <string name="tut_more_focus">தேர்ந்த ஆப்கள் மட்டுமே திறக்கும்.\nஎத்தனை நிமிடம் ஆனது என்று காட்டும்.\nகவன நேரத்தை எப்போது வேண்டுமானாலும் நிறுத்தலாம்.</string>
     <string name="tut7_pages">பயன்படுத்தாத பக்கங்களை அமைப்புகள் (⚙) இல் \"காட்டும் பக்கங்கள்\" மூலம் மறைக்கலாம்.</string>
     <string name="ask_q1_hint">எ.கா. ரயிலில் இருக்கிறேன்</string>
     <string name="ask_q2_hint">எ.கா. நாளைய சந்திப்பு நேரம் பார்க்க</string>
     <string name="ask_vague">\"சும்மா\" என்று இல்லாமல், திறக்கும் காரணத்தை வார்த்தைகளில் எழுதிப் பாருங்கள்.</string>
     <string name="ask_vague_words">சும்மா,காரணம் இல்லை,ஒன்றுமில்லை,போர்,தெரியாது</string>
     <string name="math_title">ஒரு கணக்கு போட்டால் திறக்கும்</string>
-    <string name="math_sub">சரியாகப் போட்டால் போனைப் பயன்படுத்தலாம். 3 முறை தவறினால் புதிய கணக்கு வரும்.</string>
+    <string name="math_sub">3 முறை தவறினால் வேறு கணக்கு வரும்.</string>
     <string name="math_wrong">சரியில்லை. மீண்டும் முயலுங்கள்</string>
     <string name="math_ok">பதில்</string>
     <string name="math_delete">ஒரு இலக்கத்தை அழி</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">இனி போனை வைத்துவிடலாமா?</string>
     <string name="s_unlock">போனைத் திறக்கும்போது</string>
     <string name="mt_switch">இன்றைய இலக்குக்குப் பிறகு \"இன்றைய பணிகள்\" உள்ளிடவும்</string>
-    <string name="mt_sub">இன்று என்ன செய்வீர்கள் என்று எழுதுங்கள். முடியாத பணிகள் அப்படியே தொடரும்.</string>
+    <string name="mt_sub">முடியாத பணிகள் கொண்டுவரப்பட்டுள்ளன.</string>
     <string name="mt_hint">எ.கா.: அறிக்கையின் ஒரு பக்கம் எழுதுவது</string>
     <string name="mt_start">நாளைத் தொடங்கு</string>
     <string name="mt_skip">இன்று பணிகள் இல்லை</string>
@@ -547,4 +547,12 @@
     <string name="na_why">இப்போது இந்த ஆப் ஏன் தேவை?</string>
     <string name="na_why_hint">எ.கா.: பில்லில் என் பங்கைச் செலுத்துதல்</string>
     <string name="na_confirm">சேர்த்துத் திற</string>
+    <string name="habit_days">நாட்கள்</string>
+    <string name="habit_days_note">செய்யாத நாட்களால் தொடர் உடையாது.</string>
+    <string name="habits_none_today">இன்று பழக்கம் இல்லை</string>
+    <string name="search_with">%1$s இல் தேடு</string>
+    <string name="search_go">தேடு</string>
+    <string name="s_search">தேடல் (முகப்புத் திரையின் பூதக்கண்ணாடி)</string>
+    <string name="tut_more_search_title">தேடல்</string>
+    <string name="tut_more_search">முகப்புத் திரையின் பூதக்கண்ணாடியைத் தட்டி,\nதேர்ந்த தேடுபொறியில் உடனே தேடுங்கள்.</string>
 </resources>

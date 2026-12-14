@@ -84,7 +84,7 @@
     <string name="search">بحث</string>
     <string name="page_goals">الأهداف</string>
     <string name="page_habits">العادات</string>
-    <string name="items_empty">أضف بالزر + في الأعلى.\nاضغط للتعديل أو الحذف. اضغط مطولًا واسحب لإعادة الترتيب.</string>
+    <string name="items_empty">اضغط للتعديل أو الحذف. اضغط مطولًا واسحب لإعادة الترتيب.</string>
     <string name="goal_add">إضافة هدف</string>
     <string name="goal_edit">تعديل الهدف</string>
     <string name="habit_add">إضافة عادة</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">مهام اليوم</string>
     <string name="w_tasks">مهام اليوم</string>
     <string name="task_add">إضافة مهمة</string>
-    <string name="tasks_empty">أضف المهام بزر + أعلى اليمين.\nإذا حددت موعدًا نهائيًا (اليوم والساعة)، تُرتب المهام حسب الأقرب موعدًا.\nاضغط على الدائرة عند الانتهاء. تختفي المهام المنجزة في اليوم التالي.</string>
+    <string name="tasks_empty">عند تحديد موعد، تُرتب المهام حسب الأقرب.\nتختفي المهام المنجزة في اليوم التالي.</string>
     <string name="task_due">الموعد النهائي</string>
     <string name="task_due_none">بلا موعد نهائي</string>
     <string name="task_due_until">قبل %1$s</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">لا داعي للكتابة كل يوم. تكفي الأيام المثيرة، أو التي حدث فيها شيء جيد أو سيئ.</string>
     <string name="j_past">اليوميات السابقة</string>
     <string name="j_none">لا توجد يوميات بعد</string>
-    <string name="j_autosave">ما تكتبه يُحفظ تلقائيًا. لا بأس بترك خانات فارغة.</string>
+    <string name="j_autosave">يُحفظ ما تكتبه تلقائيًا.</string>
     <string name="j_done">تم</string>
     <string name="j_edit">تعديل</string>
     <string name="j_delete">حذف يوميات هذا اليوم</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">احفظ كلمات تحبها، وستظهر واحدة على الشاشة الرئيسية كل يوم. اضغط \"تغيير\" لرؤية غيرها.</string>
     <string name="tut_more_tasks">مرتبة حسب أقرب موعد.\nما لم تضع عليه علامة ينتقل إلى الغد.</string>
     <string name="tut_more_tear_title">التقويم اليومي</string>
-    <string name="tut_more_tear">عند إدخال أول هدف أو مهمة في اليوم\nيُقلب التقويم وتنقص الأيام المتبقية يومًا.</string>
+    <string name="tut_more_tear">عند إدخال أول هدف أو مهمة\nفي اليوم يُقلب التقويم\nوتنقص الأيام المتبقية يومًا.</string>
     <string name="goal_hint">مثل: المشي في طريق مختلف عن المعتاد</string>
-    <string name="habits_reset">تُزال العلامات كل يوم عند 0:00. الرقم على اليمين هو عدد الأيام المتتالية.</string>
+    <string name="habits_reset">تُزال العلامات كل يوم عند 0:00.</string>
     <string name="s_pages">الصفحات المعروضة</string>
     <string name="s_pages_desc">أخفِ الصفحات التي لا تستخدمها. لن يُحذف ما كتبته.</string>
     <string name="ai_range">الفترة المرسلة</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">التركيز مؤخرًا</string>
     <string name="focus_desc">بعد البدء، لا يمكن فتح سوى المكالمات والتطبيقات المسموح بها حتى تنهي. يعرض مدة تركيزك ويُسجَّل كل يوم.</string>
     <string name="dur_h">%1$d س</string>
-    <string name="tut_more_habits">ضع علامة على العادة لترى عدد الأيام المتتالية.\nحدّد وقتًا لتصلك تنبيهات إذا نسيت.</string>
-    <string name="tut_more_focus">بعد البدء، لا تُفتح إلا التطبيقات التي اخترتها.\nويظهر أيضًا كم دقيقة مضت.\nيمكنك إنهاء وقت التركيز في أي وقت.</string>
+    <string name="tut_more_habits">ضع علامة لترى الأيام المتتالية.\nحدد وقتًا لتصلك تنبيهات إذا نسيت.\nاختر الأيام لتُحسب تلك الأيام فقط.</string>
+    <string name="tut_more_focus">لا تُفتح إلا التطبيقات التي حددتها.\nويظهر كم دقيقة مضت.\nيمكنك إنهاء وقت التركيز في أي وقت.</string>
     <string name="tut7_pages">أخفِ الصفحات التي لا تستخدمها من «الصفحات المعروضة» في الإعدادات (⚙).</string>
     <string name="ask_q1_hint">مثال: في القطار</string>
     <string name="ask_q2_hint">مثال: التحقق من موعد الغد</string>
     <string name="ask_vague">بدلًا من \"بلا سبب\"، حاول أن تكتب سبب الفتح بكلمات.</string>
     <string name="ask_vague_words">بلا سبب,لا شيء,ملل,لا أعرف,هكذا</string>
     <string name="math_title">حل مسألة واحدة لفتح الهاتف</string>
-    <string name="math_sub">حلّها لتستخدم هاتفك. بعد 3 إجابات خاطئة تظهر مسألة أخرى.</string>
+    <string name="math_sub">بعد 3 إجابات خاطئة تظهر مسألة أخرى.</string>
     <string name="math_wrong">ليست صحيحة. حاول مرة أخرى</string>
     <string name="math_ok">أجب</string>
     <string name="math_delete">حذف رقم</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">هل حان وقت وضع الهاتف جانبًا؟</string>
     <string name="s_unlock">عند فتح الهاتف</string>
     <string name="mt_switch">بعد هدف اليوم، أدخل أيضًا مهام اليوم</string>
-    <string name="mt_sub">اكتب ما ستفعله اليوم. المهام غير المنتهية تبقى كما هي.</string>
+    <string name="mt_sub">المهام غير المنجزة تُرحّل.</string>
     <string name="mt_hint">مثال: كتابة صفحة من التقرير</string>
     <string name="mt_start">ابدأ يومي</string>
     <string name="mt_skip">لا مهام اليوم</string>
@@ -547,4 +547,12 @@
     <string name="na_why">لماذا تحتاج هذا التطبيق الآن؟</string>
     <string name="na_why_hint">مثال: دفع حصتي من الفاتورة</string>
     <string name="na_confirm">إضافة وفتح</string>
+    <string name="habit_days">الأيام</string>
+    <string name="habit_days_note">الأيام غير المحددة لا تقطع سلسلتك.</string>
+    <string name="habits_none_today">لا عادات اليوم</string>
+    <string name="search_with">ابحث عبر %1$s</string>
+    <string name="search_go">بحث</string>
+    <string name="s_search">البحث (العدسة في الشاشة الرئيسية)</string>
+    <string name="tut_more_search_title">البحث</string>
+    <string name="tut_more_search">اضغط العدسة في الشاشة الرئيسية\nللبحث فورًا بمحرك البحث الذي اخترته.</string>
 </resources>

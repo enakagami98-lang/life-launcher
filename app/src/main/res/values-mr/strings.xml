@@ -84,7 +84,7 @@
     <string name="search">शोधा</string>
     <string name="page_goals">ध्येये</string>
     <string name="page_habits">सवयी</string>
-    <string name="items_empty">वर उजवीकडील + ने जोडा.\nसंपादित किंवा हटवण्यासाठी टॅप करा. क्रम बदलण्यासाठी दाबून ओढा.</string>
+    <string name="items_empty">बदलण्यासाठी किंवा काढण्यासाठी टॅप करा. क्रम बदलण्यासाठी दाबून ओढा.</string>
     <string name="goal_add">ध्येय जोडा</string>
     <string name="goal_edit">ध्येय संपादित करा</string>
     <string name="habit_add">सवय जोडा</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">आजची कामे</string>
     <string name="w_tasks">आजची कामे</string>
     <string name="task_add">काम जोडा</string>
-    <string name="tasks_empty">वर उजवीकडील + ने काम जोडा.\nअंतिम मुदत (दिवस आणि वेळ) ठरवल्यास कामे सर्वात जवळच्या मुदतीनुसार लावली जातात.\nपूर्ण झाल्यावर डावीकडील वर्तुळावर टॅप करा. पूर्ण झालेली कामे दुसऱ्या दिवशी निघून जातात.</string>
+    <string name="tasks_empty">अंतिम मुदत दिल्यास कामे जवळच्या मुदतीनुसार लावली जातात.\nपूर्ण झालेली कामे दुसऱ्या दिवशी जातात.</string>
     <string name="task_due">अंतिम मुदत</string>
     <string name="task_due_none">मुदत नाही</string>
     <string name="task_due_until">%1$s पर्यंत</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">रोज लिहायची गरज नाही. रोमांचक दिवस, किंवा काही चांगले-वाईट घडले तेच दिवस पुरेसे.</string>
     <string name="j_past">मागील डायरी</string>
     <string name="j_none">अजून डायरी नाही</string>
-    <string name="j_autosave">लिहिलेले आपोआप जतन होते. रिकामे रकाने तसेच ठेवू शकता.</string>
+    <string name="j_autosave">तुम्ही लिहिलेले आपोआप सेव्ह होते.</string>
     <string name="j_done">झाले</string>
     <string name="j_edit">पुन्हा लिहा</string>
     <string name="j_delete">या दिवसाची डायरी हटवा</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">आवडते शब्द जतन करा, रोज एक होम स्क्रीनवर दिसेल. दुसरा पाहण्यासाठी \"बदला\" दाबा.</string>
     <string name="tut_more_tasks">जवळच्या अंतिम मुदतीनुसार क्रम.\nखूण न केलेली कामे उद्यावर जातील.</string>
     <string name="tut_more_tear_title">दैनिक कॅलेंडर</string>
-    <string name="tut_more_tear">दिवसाचे पहिले ध्येय किंवा काम लिहिल्यावर\nकॅलेंडरचे पान उलटेल आणि उरलेले दिवस एकने कमी होतील.</string>
+    <string name="tut_more_tear">दिवसाचे पहिले ध्येय किंवा काम\nलिहिल्यावर कॅलेंडरचे पान उलटेल\nआणि उरलेले दिवस एकने कमी होतील.</string>
     <string name="goal_hint">उदा. नेहमीपेक्षा वेगळ्या रस्त्याने चालणे</string>
-    <string name="habits_reset">खुणा दररोज 0:00 वाजता निघतात. उजवीकडील आकडा सलग दिवसांची संख्या आहे.</string>
+    <string name="habits_reset">खुणा दररोज 0:00 वाजता काढल्या जातात.</string>
     <string name="s_pages">दाखवायची पाने</string>
     <string name="s_pages_desc">वापरत नसलेली पाने लपवू शकता. लिहिलेले पुसले जात नाही.</string>
     <string name="ai_range">पाठवायचा कालावधी</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">अलीकडील फोकस</string>
     <string name="focus_desc">सुरू केल्यावर, संपवेपर्यंत फक्त कॉल आणि परवानगी असलेली अ‍ॅप्स उघडतील. किती वेळ फोकस केला ते दिसते आणि रोज नोंद होते.</string>
     <string name="dur_h">%1$d तास</string>
-    <string name="tut_more_habits">सवयीवर खूण केल्यास सलग दिवस दिसतील.\nवेळ ठरवल्यास विसरल्यावर सूचना येईल.</string>
-    <string name="tut_more_focus">सुरू केल्यावर फक्त तुम्ही निवडलेली अ‍ॅप्स उघडतील.\nकिती मिनिटे झाली तेही दिसेल.\nलक्ष केंद्रित वेळ कधीही थांबवता येते.</string>
+    <string name="tut_more_habits">खूण केल्यावर सलग दिवस दिसतील.\nवेळ ठरवल्यास विसरल्यावर सूचना येईल.\nदिवस निवडल्यास फक्त तेच दिवस मोजले जातील.</string>
+    <string name="tut_more_focus">फक्त निवडलेली अ‍ॅप्स उघडतील.\nकिती मिनिटे झाली ते दिसेल.\nलक्ष केंद्रित वेळ कधीही थांबवता येते.</string>
     <string name="tut7_pages">वापरत नसलेली पाने सेटिंग्ज (⚙) मधील \"दाखवायची पाने\" मध्ये लपवा.</string>
     <string name="ask_q1_hint">उदा. ट्रेनमध्ये आहे</string>
     <string name="ask_q2_hint">उदा. उद्याची भेटण्याची वेळ पाहणे</string>
     <string name="ask_vague">\"असंच\" ऐवजी, उघडण्याचं कारण शब्दांत लिहून पाहा.</string>
     <string name="ask_vague_words">असंच,काही कारण नाही,काही नाही,कंटाळा,माहीत नाही</string>
     <string name="math_title">एक प्रश्न सोडवा, मग उघडेल</string>
-    <string name="math_sub">सोडवल्यावर फोन वापरता येईल. ३ वेळा चुकल्यास नवा प्रश्न येईल.</string>
+    <string name="math_sub">3 वेळा चुकल्यास दुसरा प्रश्न येईल.</string>
     <string name="math_wrong">बरोबर नाही. पुन्हा प्रयत्न करा</string>
     <string name="math_ok">उत्तर द्या</string>
     <string name="math_delete">एक अंक पुसा</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">आता फोन ठेवूया का?</string>
     <string name="s_unlock">फोन उघडताना</string>
     <string name="mt_switch">आजच्या ध्येयानंतर \"आजची कामे\" पण लिहा</string>
-    <string name="mt_sub">आज काय करणार ते लिहा. अपूर्ण कामे पुढे राहतात.</string>
+    <string name="mt_sub">अपूर्ण कामे पुढे आणली आहेत.</string>
     <string name="mt_hint">उदा.: अहवालाचे एक पान लिहिणे</string>
     <string name="mt_start">दिवस सुरू करा</string>
     <string name="mt_skip">आज कामे नाहीत</string>
@@ -547,4 +547,12 @@
     <string name="na_why">आत्ता हे अ‍ॅप का हवे आहे?</string>
     <string name="na_why_hint">उदा.: बिलातील माझा वाटा भरणे</string>
     <string name="na_confirm">जोडा आणि उघडा</string>
+    <string name="habit_days">दिवस</string>
+    <string name="habit_days_note">सवय नसलेल्या दिवसांमुळे सलग दिवस तुटत नाहीत.</string>
+    <string name="habits_none_today">आज कोणतीही सवय नाही</string>
+    <string name="search_with">%1$s वर शोधा</string>
+    <string name="search_go">शोधा</string>
+    <string name="s_search">शोध (होम स्क्रीनवरील भिंग)</string>
+    <string name="tut_more_search_title">शोध</string>
+    <string name="tut_more_search">होम स्क्रीनवरील भिंगावर टॅप करा,\nनिवडलेल्या सर्च इंजिनने लगेच शोधा.</string>
 </resources>

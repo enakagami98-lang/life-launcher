@@ -84,7 +84,7 @@
     <string name="search">Suchen</string>
     <string name="page_goals">Ziele</string>
     <string name="page_habits">Gewohnheiten</string>
-    <string name="items_empty">Oben rechts mit + hinzufügen.\nTippen zum Bearbeiten oder Löschen. Gedrückt halten und ziehen zum Sortieren.</string>
+    <string name="items_empty">Tippen zum Bearbeiten oder Löschen. Gedrückt halten und ziehen zum Sortieren.</string>
     <string name="goal_add">Ziel hinzufügen</string>
     <string name="goal_edit">Ziel bearbeiten</string>
     <string name="habit_add">Gewohnheit hinzufügen</string>
@@ -347,7 +347,7 @@
     <string name="page_tasks">Heutige Aufgaben</string>
     <string name="w_tasks">Heutige Aufgaben</string>
     <string name="task_add">Aufgabe hinzufügen</string>
-    <string name="tasks_empty">Füge Aufgaben mit + oben rechts hinzu.\nMit Fälligkeit (Tag und Uhrzeit) werden sie nach dem nächsten Termin sortiert.\nTippe auf den Kreis, wenn du fertig bist. Erledigte Aufgaben verschwinden am nächsten Tag.</string>
+    <string name="tasks_empty">Mit Fälligkeit werden Aufgaben nach Datum sortiert.\nErledigte Aufgaben verschwinden am nächsten Tag.</string>
     <string name="task_due">Fällig</string>
     <string name="task_due_none">Ohne Fälligkeit</string>
     <string name="task_due_until">Fällig %1$s</string>
@@ -378,7 +378,7 @@
     <string name="j_intro">Du musst nicht jeden Tag schreiben. Aufregende Tage oder Tage mit Gutem oder Schlechtem reichen.</string>
     <string name="j_past">Frühere Einträge</string>
     <string name="j_none">Noch keine Einträge</string>
-    <string name="j_autosave">Was du schreibst, wird automatisch gespeichert. Leere Felder sind in Ordnung.</string>
+    <string name="j_autosave">Was du schreibst, wird automatisch gespeichert.</string>
     <string name="j_done">Fertig</string>
     <string name="j_edit">Bearbeiten</string>
     <string name="j_delete">Eintrag dieses Tages löschen</string>
@@ -402,9 +402,9 @@
     <string name="tut_more_quote">Speichere Worte, die du magst, und täglich erscheint eins auf dem Startbildschirm. Tippe auf „Wechseln“ für ein anderes.</string>
     <string name="tut_more_tasks">Sortiert nach Fälligkeit.\nNicht abgehakte Aufgaben wandern auf morgen.</string>
     <string name="tut_more_tear_title">Abreißkalender</string>
-    <string name="tut_more_tear">Wenn du das erste Ziel oder die erste Aufgabe des Tages eingibst,\nblättert der Kalender um und dir bleibt ein Tag weniger.</string>
+    <string name="tut_more_tear">Gibst du das erste Ziel oder die erste\nAufgabe des Tages ein, blättert der Kalender\num und dir bleibt ein Tag weniger.</string>
     <string name="goal_hint">z. B. einen anderen Weg als sonst gehen</string>
-    <string name="habits_reset">Häkchen werden jeden Tag um 0:00 entfernt. Die Zahl rechts ist deine Serie.</string>
+    <string name="habits_reset">Häkchen werden täglich um 0:00 zurückgesetzt.</string>
     <string name="s_pages">Angezeigte Seiten</string>
     <string name="s_pages_desc">Blende Seiten aus, die du nicht nutzt. Was du geschrieben hast, bleibt erhalten.</string>
     <string name="ai_range">Zeitraum</string>
@@ -428,15 +428,15 @@
     <string name="focus_history">Letzte Fokuszeiten</string>
     <string name="focus_desc">Nach dem Start lassen sich bis zum Beenden nur Anrufe und deine erlaubten Apps öffnen. Es zeigt, wie lange du fokussiert bist, und wird täglich gespeichert.</string>
     <string name="dur_h">%1$d Std.</string>
-    <string name="tut_more_habits">Hake Gewohnheiten ab, um deine Serie zu sehen.\nMit einer Uhrzeit wirst du erinnert, wenn du sie vergisst.</string>
-    <string name="tut_more_focus">Nach dem Start lassen sich nur deine gewählten Apps öffnen.\nAußerdem siehst du, wie viele Minuten vergangen sind.\nDie Fokuszeit kannst du jederzeit beenden.</string>
+    <string name="tut_more_habits">Hake ab, um deine Serie zu sehen.\nMit einer Uhrzeit wirst du erinnert, wenn du es vergisst.\nMit Wochentagen zählen nur diese Tage.</string>
+    <string name="tut_more_focus">Nur die gewählten Apps lassen sich öffnen.\nEs zeigt, wie viele Minuten vergangen sind.\nDie Fokuszeit kannst du jederzeit beenden.</string>
     <string name="tut7_pages">Nicht genutzte Seiten blendest du unter „Angezeigte Seiten“ in den Einstellungen (⚙) aus.</string>
     <string name="ask_q1_hint">z. B. Im Zug</string>
     <string name="ask_q2_hint">z. B. Uhrzeit für morgen nachsehen</string>
     <string name="ask_vague">Statt „einfach so“ versuch, deinen Grund in Worte zu fassen.</string>
     <string name="ask_vague_words">einfach so,kein grund,nichts,langeweile,keine ahnung</string>
     <string name="math_title">Eine Aufgabe lösen zum Entsperren</string>
-    <string name="math_sub">Löse sie, um dein Handy zu nutzen. Nach 3 falschen Antworten kommt eine neue.</string>
+    <string name="math_sub">Nach 3 falschen Antworten kommt eine neue Aufgabe.</string>
     <string name="math_wrong">Nicht ganz. Noch einmal</string>
     <string name="math_ok">Antworten</string>
     <string name="math_delete">Eine Ziffer löschen</string>
@@ -514,7 +514,7 @@
     <string name="ut_body">Zeit, das Handy wegzulegen?</string>
     <string name="s_unlock">Beim Öffnen des Handys</string>
     <string name="mt_switch">Nach dem Tagesziel auch die heutigen Aufgaben eintragen</string>
-    <string name="mt_sub">Trage ein, was du heute erledigst. Unerledigte Aufgaben werden übernommen.</string>
+    <string name="mt_sub">Unerledigte Aufgaben werden übernommen.</string>
     <string name="mt_hint">z. B. Eine Seite des Berichts schreiben</string>
     <string name="mt_start">Den Tag beginnen</string>
     <string name="mt_skip">Heute keine Aufgaben</string>
@@ -546,4 +546,12 @@
     <string name="na_why">Warum brauchst du diese App gerade?</string>
     <string name="na_why_hint">Z. B. meinen Anteil der Rechnung zahlen</string>
     <string name="na_confirm">Hinzufügen und öffnen</string>
+    <string name="habit_days">Tage</string>
+    <string name="habit_days_note">Freie Tage unterbrechen deine Serie nicht.</string>
+    <string name="habits_none_today">Heute keine Gewohnheiten</string>
+    <string name="search_with">Mit %1$s suchen</string>
+    <string name="search_go">Suchen</string>
+    <string name="s_search">Suche (Lupe auf dem Startbildschirm)</string>
+    <string name="tut_more_search_title">Suche</string>
+    <string name="tut_more_search">Tippe auf die Lupe auf dem Startbildschirm,\num sofort mit deiner Suchmaschine zu suchen.</string>
 </resources>

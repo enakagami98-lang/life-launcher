@@ -84,7 +84,7 @@
     <string name="search">تلاش</string>
     <string name="page_goals">اہداف</string>
     <string name="page_habits">عادات</string>
-    <string name="items_empty">اوپر + سے شامل کریں۔\nترمیم یا حذف کے لیے دبائیں۔ ترتیب بدلنے کے لیے دبا کر گھسیٹیں۔</string>
+    <string name="items_empty">ترمیم یا حذف کے لیے ٹیپ کریں۔ ترتیب بدلنے کے لیے دبا کر کھینچیں۔</string>
     <string name="goal_add">ہدف شامل کریں</string>
     <string name="goal_edit">ہدف میں ترمیم</string>
     <string name="habit_add">عادت شامل کریں</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">آج کے کام</string>
     <string name="w_tasks">آج کے کام</string>
     <string name="task_add">کام شامل کریں</string>
-    <string name="tasks_empty">اوپر دائیں جانب + سے کام شامل کریں۔\nآخری تاریخ (دن اور وقت) رکھنے پر کام سب سے قریب آخری تاریخ کے حساب سے ترتیب پاتے ہیں۔\nمکمل ہونے پر بائیں طرف کا دائرہ ٹیپ کریں۔ مکمل کام اگلے دن ہٹ جاتے ہیں۔</string>
+    <string name="tasks_empty">آخری تاریخ مقرر کرنے پر کام قریب ترین تاریخ کی ترتیب سے دکھیں گے۔\nمکمل کام اگلے دن ہٹ جاتے ہیں۔</string>
     <string name="task_due">آخری تاریخ</string>
     <string name="task_due_none">کوئی آخری تاریخ نہیں</string>
     <string name="task_due_until">%1$s تک</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">ہر روز لکھنا ضروری نہیں۔ دلچسپ دن، یا جب کچھ اچھا یا برا ہوا ہو، بس وہی کافی ہے۔</string>
     <string name="j_past">پچھلی ڈائری</string>
     <string name="j_none">ابھی کوئی ڈائری نہیں</string>
-    <string name="j_autosave">جو لکھیں گے خود بخود محفوظ ہو جائے گا۔ خالی خانے چھوڑ سکتے ہیں۔</string>
+    <string name="j_autosave">جو آپ لکھتے ہیں وہ خود بخود محفوظ ہو جاتا ہے۔</string>
     <string name="j_done">ہو گیا</string>
     <string name="j_edit">دوبارہ لکھیں</string>
     <string name="j_delete">اس دن کی ڈائری حذف کریں</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">پسندیدہ الفاظ محفوظ کریں، ہر دن ایک ہوم اسکرین پر دکھے گا۔ دوسرا دیکھنے کے لیے \"بدلیں\" دبائیں۔</string>
     <string name="tut_more_tasks">قریب ترین آخری تاریخ کی ترتیب سے۔\nجن پر نشان نہیں لگا وہ کل پر چلی جائیں گی۔</string>
     <string name="tut_more_tear_title">روزانہ کیلنڈر</string>
-    <string name="tut_more_tear">دن کا پہلا ہدف یا کام لکھتے ہی\nکیلنڈر پلٹے گا اور باقی دن ایک کم ہو جائیں گے۔</string>
+    <string name="tut_more_tear">دن کا پہلا ہدف یا کام\nلکھتے ہی کیلنڈر پلٹے گا\nاور باقی دن ایک کم ہوں گے۔</string>
     <string name="goal_hint">مثلاً: معمول سے مختلف راستے پر چلنا</string>
-    <string name="habits_reset">نشان ہر روز 0:00 بجے ہٹ جاتے ہیں۔ دائیں طرف کا عدد مسلسل دنوں کی تعداد ہے۔</string>
+    <string name="habits_reset">نشان ہر دن 0:00 بجے ہٹ جاتے ہیں۔</string>
     <string name="s_pages">دکھائے جانے والے صفحات</string>
     <string name="s_pages_desc">جو صفحات استعمال نہیں کرتے انہیں چھپا سکتے ہیں۔ لکھا ہوا نہیں مٹتا۔</string>
     <string name="ai_range">بھیجنے کی مدت</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">حالیہ فوکس</string>
     <string name="focus_desc">شروع کرنے کے بعد، ختم کرنے تک صرف کالز اور اجازت والی ایپس کھلیں گی۔ کتنی دیر فوکس کیا یہ دکھتا ہے اور ہر دن ریکارڈ ہوتا ہے۔</string>
     <string name="dur_h">%1$d گھنٹے</string>
-    <string name="tut_more_habits">عادت پر نشان لگائیں تو مسلسل دن نظر آئیں گے۔\nوقت مقرر کریں تو بھولنے پر اطلاع ملے گی۔</string>
-    <string name="tut_more_focus">شروع کرنے کے بعد صرف آپ کی چنی ہوئی ایپس کھلیں گی۔\nیہ بھی دکھے گا کہ کتنے منٹ گزر گئے۔\nفوکس کا وقت کسی بھی وقت ختم کر سکتے ہیں۔</string>
+    <string name="tut_more_habits">نشان لگانے پر مسلسل دن دکھیں گے۔\nوقت مقرر کریں تو بھولنے پر اطلاع ملے گی۔\nدن چنیں تو صرف وہی دن گنے جائیں گے۔</string>
+    <string name="tut_more_focus">صرف منتخب ایپس کھلیں گی۔\nدکھے گا کہ کتنے منٹ گزر گئے۔\nفوکس کا وقت کسی بھی وقت ختم کر سکتے ہیں۔</string>
     <string name="tut7_pages">جو صفحات استعمال نہیں کرتے انہیں سیٹنگز (⚙) کے \"دکھائے جانے والے صفحات\" میں چھپائیں۔</string>
     <string name="ask_q1_hint">مثلاً: ٹرین میں</string>
     <string name="ask_q2_hint">مثلاً: کل ملنے کا وقت دیکھنا</string>
     <string name="ask_vague">\"بس ایسے ہی\" کے بجائے، کھولنے کی وجہ لفظوں میں لکھ کر دیکھیں۔</string>
     <string name="ask_vague_words">بس ایسے ہی,کوئی وجہ نہیں,کچھ نہیں,بور,پتا نہیں</string>
     <string name="math_title">ایک سوال حل کریں، پھر کھلے گا</string>
-    <string name="math_sub">حل کرنے پر فون استعمال کر سکتے ہیں۔ 3 بار غلط ہونے پر نیا سوال آئے گا۔</string>
+    <string name="math_sub">3 بار غلط ہونے پر دوسرا سوال آئے گا۔</string>
     <string name="math_wrong">درست نہیں۔ دوبارہ کوشش کریں</string>
     <string name="math_ok">جواب دیں</string>
     <string name="math_delete">ایک عدد مٹائیں</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">اب فون رکھ دیں؟</string>
     <string name="s_unlock">فون کھولتے وقت</string>
     <string name="mt_switch">آج کے ہدف کے بعد \"آج کے کام\" بھی لکھیں</string>
-    <string name="mt_sub">آج کیا کریں گے لکھیں۔ ادھورے کام آگے منتقل ہو جاتے ہیں۔</string>
+    <string name="mt_sub">نامکمل کام آگے لائے گئے ہیں۔</string>
     <string name="mt_hint">مثال: رپورٹ کا ایک صفحہ لکھنا</string>
     <string name="mt_start">دن شروع کریں</string>
     <string name="mt_skip">آج کوئی کام نہیں</string>
@@ -547,4 +547,12 @@
     <string name="na_why">ابھی یہ ایپ کیوں چاہیے؟</string>
     <string name="na_why_hint">مثال: بل میں اپنا حصہ دینا</string>
     <string name="na_confirm">شامل کریں اور کھولیں</string>
+    <string name="habit_days">دن</string>
+    <string name="habit_days_note">جن دنوں عادت نہیں کرنی، ان سے سلسلہ نہیں ٹوٹتا۔</string>
+    <string name="habits_none_today">آج کوئی عادت نہیں</string>
+    <string name="search_with">%1$s سے تلاش کریں</string>
+    <string name="search_go">تلاش</string>
+    <string name="s_search">تلاش (ہوم اسکرین کا محدب عدسہ)</string>
+    <string name="tut_more_search_title">تلاش</string>
+    <string name="tut_more_search">ہوم اسکرین کے محدب عدسے سے\nمنتخب سرچ انجن میں فوراً تلاش کریں۔</string>
 </resources>

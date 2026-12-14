@@ -68,6 +68,9 @@ object HabitRemind {
         for (i in 0 until habits.length()) {
             val o = habits.getJSONObject(i)
             if (!o.has("time")) continue
+            // 曜日を決めた習慣は、やる日だけお知らせする
+            val dayArr = o.optJSONArray("days")
+            if (dayArr != null && (0 until dayArr.length()).none { dayArr.getInt(it) == LocalDate.now().dayOfWeek.value }) continue
             val id = o.getLong("id")
             val time = o.getInt("time")
             if (now < time || id in sent) continue

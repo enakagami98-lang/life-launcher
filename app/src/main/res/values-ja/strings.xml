@@ -84,7 +84,7 @@
     <string name="search">検索</string>
     <string name="page_goals">目標</string>
     <string name="page_habits">習慣</string>
-    <string name="items_empty">右上の＋から追加できます。\nタップで編集・削除、長押ししたまま上下に動かすと並べ替えできます。</string>
+    <string name="items_empty">タップで編集・削除、長押ししたまま上下に動かすと並べ替えできます。</string>
     <string name="goal_add">目標を追加</string>
     <string name="goal_edit">目標を編集</string>
     <string name="habit_add">習慣を追加</string>
@@ -351,7 +351,7 @@
     <string name="page_tasks">今日のタスク</string>
     <string name="w_tasks">今日のタスク</string>
     <string name="task_add">タスクを追加</string>
-    <string name="tasks_empty">右上の＋でタスクを追加できます。\n期限（何日の何時までに）を決めると、期限が近い順に並びます。\n終わったら左の丸をタップ。終わったタスクは次の日に消えます。</string>
+    <string name="tasks_empty">期限（何日の何時までに）を決めると、期限が近い順に並びます。\n終わったタスクは次の日に消えます。</string>
     <string name="task_due">期限</string>
     <string name="task_due_none">期限なし</string>
     <string name="task_due_until">%1$s まで</string>
@@ -382,7 +382,7 @@
     <string name="j_intro">毎日書かなくて大丈夫。\n刺激的な日、嫌なことや\nいいことがあった日だけ入力しましょう。</string>
     <string name="j_past">これまでの日記</string>
     <string name="j_none">まだ日記はありません</string>
-    <string name="j_autosave">書いた内容は自動で保存されます。空の欄はそのままで大丈夫です。</string>
+    <string name="j_autosave">書いた内容は自動で保存されます。</string>
     <string name="j_done">完了</string>
     <string name="j_edit">書き直す</string>
     <string name="j_delete">この日の日記を消す</string>
@@ -406,9 +406,9 @@
     <string name="tut_more_quote">好きな言葉を登録すると、毎日1つトップ画面に出ます。「チェンジする」で別の言葉にできます。</string>
     <string name="tut_more_tasks">期限が近い順に並びます。\nチェックが付かなかったものは明日に持ち越されます。</string>
     <string name="tut_more_tear_title">日めくり</string>
-    <string name="tut_more_tear">その日はじめて目標かタスクを入力すると、\nカレンダーがめくれて残りの日数が1日減ります。</string>
+    <string name="tut_more_tear">その日はじめて目標かタスクを\n入力すると、カレンダーがめくれて\n残りの日数が1日減ります。</string>
     <string name="goal_hint">例：普段と違う道を歩く</string>
-    <string name="habits_reset">チェックは毎日0:00に外れます。右の数字は続けた日数です。</string>
+    <string name="habits_reset">チェックは毎日0:00に外れます。</string>
     <string name="s_pages">表示するページ</string>
     <string name="s_pages_desc">使わないページは隠せます。隠しても、書いた内容は消えません。</string>
     <string name="ai_range">AIに渡す期間</string>
@@ -432,15 +432,15 @@
     <string name="focus_history">最近の集中</string>
     <string name="focus_desc">始めると、終えるまで電話と「使えるアプリ」以外は開けなくなります。何分集中したかが表示され、毎日の記録に残ります。</string>
     <string name="dur_h">%1$d時間</string>
-    <string name="tut_more_habits">習慣にチェックを付けると、継続日数が出ます。\n時刻を決めると、忘れた時に通知を送ります。</string>
-    <string name="tut_more_focus">開始すると、あなたが選択したアプリ以外開けません。\nまた、開始から何分経過しているか表示されます。\n集中タイムはいつでもやめることが出来ます。</string>
+    <string name="tut_more_habits">チェックを付けると継続日数が出ます。\n時刻を決めると、忘れた時に通知を送ります。\n曜日を決めると、その曜日だけで数えます。</string>
+    <string name="tut_more_focus">指定したアプリ以外開けません。\n開始から何分経過したか表示されます。\n集中タイムはいつでもやめることが出来ます。</string>
     <string name="tut7_pages">使わないページは、設定（⚙）の「表示するページ」で隠せます。</string>
     <string name="ask_q1_hint">例：電車で移動中</string>
     <string name="ask_q2_hint">例：明日の集合時間を確かめる</string>
     <string name="ask_vague">「なんとなく」ではなく、開く理由を言葉にしてみましょう。</string>
     <string name="ask_vague_words">なんとなく,何となく,特に理由はない,特になし,暇だから</string>
     <string name="math_title">1問解いたら使えます</string>
-    <string name="math_sub">解けたらスマホを使えます。3回まちがえると別の問題になります。</string>
+    <string name="math_sub">3回まちがえると別の問題になります。</string>
     <string name="math_wrong">ちがいます。もう一度</string>
     <string name="math_ok">答える</string>
     <string name="math_delete">1文字消す</string>
@@ -518,7 +518,7 @@
     <string name="ut_body">そろそろスマホを置きませんか？</string>
     <string name="s_unlock">スマホを開くとき</string>
     <string name="mt_switch">今日の目標のあとに「今日のタスク」も入れる</string>
-    <string name="mt_sub">今日やることを入れましょう。終わっていないタスクは、そのまま持ち越しています。</string>
+    <string name="mt_sub">終わっていないタスクは、そのまま持ち越しています。</string>
     <string name="mt_hint">例：レポートを1ページ書く</string>
     <string name="mt_start">これで1日を始める</string>
     <string name="mt_skip">今日はタスクなし</string>
@@ -550,4 +550,12 @@
     <string name="na_why">なぜ今このアプリが必要ですか？</string>
     <string name="na_why_hint">例：飲み会の割り勘を払う</string>
     <string name="na_confirm">足して開く</string>
+    <string name="habit_days">やる曜日</string>
+    <string name="habit_days_note">やらない曜日は、続いた日数が途切れません。</string>
+    <string name="habits_none_today">今日やる習慣はありません</string>
+    <string name="search_with">%1$s で検索</string>
+    <string name="search_go">検索</string>
+    <string name="s_search">検索（トップ画面の虫眼鏡）</string>
+    <string name="tut_more_search_title">検索</string>
+    <string name="tut_more_search">トップ画面の虫眼鏡から、\n選んだ検索エンジンですぐ検索できます。</string>
 </resources>

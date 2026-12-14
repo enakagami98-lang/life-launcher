@@ -85,7 +85,7 @@
     <string name="search">Search</string>
     <string name="page_goals">Goals</string>
     <string name="page_habits">Habits</string>
-    <string name="items_empty">Add with + at the top right.\nTap to edit or delete. Press and hold, then drag to reorder.</string>
+    <string name="items_empty">Tap to edit or delete. Press and hold, then drag to reorder.</string>
     <string name="goal_add">Add a goal</string>
     <string name="goal_edit">Edit goal</string>
     <string name="habit_add">Add a habit</string>
@@ -352,7 +352,7 @@
     <string name="page_tasks">Today\'s tasks</string>
     <string name="w_tasks">Today\'s tasks</string>
     <string name="task_add">Add a task</string>
-    <string name="tasks_empty">Add tasks with + at the top right.\nSet a due date and time, and tasks are sorted by what\'s due first.\nTap the circle when you\'re done. Finished tasks disappear the next day.</string>
+    <string name="tasks_empty">Set a due date and time, and tasks are sorted by what\'s due first.\nFinished tasks disappear the next day.</string>
     <string name="task_due">Due</string>
     <string name="task_due_none">No due date</string>
     <string name="task_due_until">Due %1$s</string>
@@ -383,7 +383,7 @@
     <string name="j_intro">No need to write every day. Just the exciting days, or days when something bad or good happened.</string>
     <string name="j_past">Past entries</string>
     <string name="j_none">No entries yet</string>
-    <string name="j_autosave">What you write is saved automatically. It\'s fine to leave boxes empty.</string>
+    <string name="j_autosave">What you write is saved automatically.</string>
     <string name="j_done">Done</string>
     <string name="j_edit">Edit</string>
     <string name="j_delete">Delete this day\'s entry</string>
@@ -407,9 +407,9 @@
     <string name="tut_more_quote">Save words you love, and one appears on the home screen each day. Tap \"Change\" to see another.</string>
     <string name="tut_more_tasks">Tasks are sorted by deadline.\nUnchecked tasks carry over to tomorrow.</string>
     <string name="tut_more_tear_title">Daily calendar</string>
-    <string name="tut_more_tear">When you enter your first goal or task of the day,\nthe calendar flips and your remaining days drop by one.</string>
+    <string name="tut_more_tear">When you enter your first goal or task\nof the day, the calendar flips and\nyour remaining days drop by one.</string>
     <string name="goal_hint">e.g. Take a different route than usual</string>
-    <string name="habits_reset">Checks clear every day at 0:00. The number on the right is your streak.</string>
+    <string name="habits_reset">Checks clear every day at 0:00.</string>
     <string name="s_pages">Pages to show</string>
     <string name="s_pages_desc">Hide pages you don\'t use. Hiding a page doesn\'t delete what you wrote.</string>
     <string name="ai_range">Period to send</string>
@@ -433,15 +433,15 @@
     <string name="focus_history">Recent focus time</string>
     <string name="focus_desc">Once started, only calls and your allowed apps can be opened until you finish. It shows how long you\'ve focused, and each day is recorded.</string>
     <string name="dur_h">%1$dh</string>
-    <string name="tut_more_habits">Check off a habit to see your streak.\nSet a time to get a notification if you forget.</string>
-    <string name="tut_more_focus">Once started, only the apps you chose can be opened.\nIt also shows how many minutes have passed.\nYou can stop focus time anytime.</string>
+    <string name="tut_more_habits">Check off a habit to see your streak.\nSet a time to get a notification if you forget.\nPick days, and only those days count.</string>
+    <string name="tut_more_focus">Only the apps you chose can be opened.\nIt shows how many minutes have passed.\nYou can stop focus time anytime.</string>
     <string name="tut7_pages">Hide pages you don\'t use with \"Pages to show\" in Settings (⚙).</string>
     <string name="ask_q1_hint">e.g. On the train</string>
     <string name="ask_q2_hint">e.g. Check tomorrow\'s meeting time</string>
     <string name="ask_vague">Instead of \"no reason\", try putting your reason into words.</string>
     <string name="ask_vague_words">no reason,just because,nothing,idk,bored</string>
     <string name="math_title">Solve one to unlock</string>
-    <string name="math_sub">Solve it to use your phone. After 3 wrong answers you get a new problem.</string>
+    <string name="math_sub">After 3 wrong answers you get a new problem.</string>
     <string name="math_wrong">Not quite. Try again</string>
     <string name="math_ok">Answer</string>
     <string name="math_delete">Delete one digit</string>
@@ -519,7 +519,7 @@
     <string name="ut_body">Time to put your phone down?</string>
     <string name="s_unlock">When you open your phone</string>
     <string name="mt_switch">After today\'s goal, also enter today\'s tasks</string>
-    <string name="mt_sub">Add what you\'ll do today. Unfinished tasks are carried over.</string>
+    <string name="mt_sub">Unfinished tasks are carried over.</string>
     <string name="mt_hint">e.g. Write one page of the report</string>
     <string name="mt_start">Start my day</string>
     <string name="mt_skip">No tasks today</string>
@@ -551,4 +551,12 @@
     <string name="na_why">Why do you need this app now?</string>
     <string name="na_why_hint">e.g. pay my share of the bill</string>
     <string name="na_confirm">Add and open</string>
+    <string name="habit_days">Days</string>
+    <string name="habit_days_note">Days you skip on purpose don\'t break your streak.</string>
+    <string name="habits_none_today">No habits for today</string>
+    <string name="search_with">Search with %1$s</string>
+    <string name="search_go">Search</string>
+    <string name="s_search">Search (magnifier on the home screen)</string>
+    <string name="tut_more_search_title">Search</string>
+    <string name="tut_more_search">Tap the magnifier on the home screen\nto search right away with your chosen engine.</string>
 </resources>

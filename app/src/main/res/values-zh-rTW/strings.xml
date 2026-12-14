@@ -84,7 +84,7 @@
     <string name="search">搜尋</string>
     <string name="page_goals">目標</string>
     <string name="page_habits">習慣</string>
-    <string name="items_empty">點右上角的＋新增。\n點按可編輯或刪除，長按後上下拖曳可排序。</string>
+    <string name="items_empty">點按可編輯或刪除，長按後上下拖曳可排序。</string>
     <string name="goal_add">新增目標</string>
     <string name="goal_edit">編輯目標</string>
     <string name="habit_add">新增習慣</string>
@@ -351,7 +351,7 @@
     <string name="page_tasks">今天的任務</string>
     <string name="w_tasks">今天的任務</string>
     <string name="task_add">新增任務</string>
-    <string name="tasks_empty">點右上角的＋新增任務。\n設定截止時間後，會依截止時間由近到遠排列。\n完成後點左邊的圓圈。已完成的任務會在隔天消失。</string>
+    <string name="tasks_empty">設定截止時間後，會依截止時間由近到遠排列。\n已完成的任務會在隔天消失。</string>
     <string name="task_due">截止</string>
     <string name="task_due_none">無截止時間</string>
     <string name="task_due_until">%1$s 前</string>
@@ -382,7 +382,7 @@
     <string name="j_intro">不用每天寫。只寫特別的日子、有好事或壞事的日子就夠了。</string>
     <string name="j_past">以前的日記</string>
     <string name="j_none">還沒有日記</string>
-    <string name="j_autosave">寫的內容會自動儲存。空著的欄位不用管。</string>
+    <string name="j_autosave">寫的內容會自動儲存。</string>
     <string name="j_done">完成</string>
     <string name="j_edit">修改</string>
     <string name="j_delete">刪除這天的日記</string>
@@ -406,9 +406,9 @@
     <string name="tut_more_quote">登錄喜歡的話語，每天會有一句顯示在主畫面。點「換一句」可以換成別的。</string>
     <string name="tut_more_tasks">依截止日期由近到遠排列。\n沒有打勾的會延到明天。</string>
     <string name="tut_more_tear_title">日曆翻頁</string>
-    <string name="tut_more_tear">當天第一次輸入目標或任務時，\n日曆會翻頁，剩餘天數減少1天。</string>
+    <string name="tut_more_tear">當天第一次輸入目標或任務時，\n日曆會翻頁，\n剩餘天數減少1天。</string>
     <string name="goal_hint">例：走一條和平常不同的路</string>
-    <string name="habits_reset">每天 0:00 會清除勾選。右邊的數字是連續天數。</string>
+    <string name="habits_reset">每天 0:00 會清除勾選。</string>
     <string name="s_pages">顯示的頁面</string>
     <string name="s_pages_desc">可以隱藏不用的頁面。隱藏後，寫過的內容不會刪除。</string>
     <string name="ai_range">交給 AI 的期間</string>
@@ -432,15 +432,15 @@
     <string name="focus_history">最近的專注</string>
     <string name="focus_desc">開始後，在結束前只能打電話和使用「可用的 App」。會顯示已專注多久，並每天記錄。</string>
     <string name="dur_h">%1$d 小時</string>
-    <string name="tut_more_habits">替習慣打勾，就會顯示連續天數。\n設定時間後，忘記時會發通知提醒。</string>
-    <string name="tut_more_focus">開始後，除了你選擇的應用程式都打不開。\n還會顯示開始後已經過了幾分鐘。\n專注時間可以隨時結束。</string>
+    <string name="tut_more_habits">打勾後會顯示連續天數。\n設定時間後，忘記時會發通知提醒。\n設定星期後，只計算那幾天。</string>
+    <string name="tut_more_focus">只能開啟你指定的應用程式。\n會顯示開始後過了幾分鐘。\n專注時間可以隨時結束。</string>
     <string name="tut7_pages">不用的頁面可以在設定（⚙）的「顯示的頁面」中隱藏。</string>
     <string name="ask_q1_hint">例：在電車上</string>
     <string name="ask_q2_hint">例：確認明天的集合時間</string>
     <string name="ask_vague">不要寫「隨便看看」，試著把打開的理由說清楚。</string>
     <string name="ask_vague_words">隨便,沒什麼,無聊,沒有理由,不知道</string>
     <string name="math_title">解出一題就能使用</string>
-    <string name="math_sub">解出來就能用手機。答錯 3 次會換一道題。</string>
+    <string name="math_sub">答錯 3 次會換一題。</string>
     <string name="math_wrong">不對，再試一次</string>
     <string name="math_ok">回答</string>
     <string name="math_delete">刪除一位</string>
@@ -518,7 +518,7 @@
     <string name="ut_body">要不要放下手機？</string>
     <string name="s_unlock">打開手機時</string>
     <string name="mt_switch">在今天的目標之後，也輸入「今天的任務」</string>
-    <string name="mt_sub">寫下今天要做的事吧。沒完成的任務會自動延到今天。</string>
+    <string name="mt_sub">沒完成的任務會自動延到今天。</string>
     <string name="mt_hint">例：寫一頁報告</string>
     <string name="mt_start">開始今天</string>
     <string name="mt_skip">今天沒有任務</string>
@@ -550,4 +550,12 @@
     <string name="na_why">為什麼現在需要這個應用程式？</string>
     <string name="na_why_hint">例：支付聚餐的分攤費用</string>
     <string name="na_confirm">新增並開啟</string>
+    <string name="habit_days">執行的星期</string>
+    <string name="habit_days_note">不執行的日子不會中斷連續天數。</string>
+    <string name="habits_none_today">今天沒有要做的習慣</string>
+    <string name="search_with">用 %1$s 搜尋</string>
+    <string name="search_go">搜尋</string>
+    <string name="s_search">搜尋（首頁的放大鏡）</string>
+    <string name="tut_more_search_title">搜尋</string>
+    <string name="tut_more_search">點首頁的放大鏡，\n就能用選好的搜尋引擎馬上搜尋。</string>
 </resources>

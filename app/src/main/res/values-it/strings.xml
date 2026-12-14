@@ -84,7 +84,7 @@
     <string name="search">Cerca</string>
     <string name="page_goals">Obiettivi</string>
     <string name="page_habits">Abitudini</string>
-    <string name="items_empty">Aggiungi con + in alto a destra.\nTocca per modificare o eliminare. Tieni premuto e trascina per riordinare.</string>
+    <string name="items_empty">Tocca per modificare o eliminare. Tieni premuto e trascina per riordinare.</string>
     <string name="goal_add">Aggiungi obiettivo</string>
     <string name="goal_edit">Modifica obiettivo</string>
     <string name="habit_add">Aggiungi abitudine</string>
@@ -346,7 +346,7 @@
     <string name="page_tasks">Attività di oggi</string>
     <string name="w_tasks">Attività di oggi</string>
     <string name="task_add">Aggiungi attività</string>
-    <string name="tasks_empty">Aggiungi attività con + in alto a destra.\nCon una scadenza (giorno e ora), vengono ordinate dalla più vicina.\nTocca il cerchio quando hai finito. Le attività fatte spariscono il giorno dopo.</string>
+    <string name="tasks_empty">Con una scadenza, le attività sono ordinate per data.\nQuelle completate spariscono il giorno dopo.</string>
     <string name="task_due">Scadenza</string>
     <string name="task_due_none">Nessuna scadenza</string>
     <string name="task_due_until">Entro %1$s</string>
@@ -377,7 +377,7 @@
     <string name="j_intro">Non serve scrivere ogni giorno. Bastano i giorni intensi, o quando è successo qualcosa di bello o brutto.</string>
     <string name="j_past">Pagine precedenti</string>
     <string name="j_none">Ancora nessuna pagina</string>
-    <string name="j_autosave">Quello che scrivi viene salvato da solo. Puoi lasciare campi vuoti.</string>
+    <string name="j_autosave">Quello che scrivi viene salvato da solo.</string>
     <string name="j_done">Fatto</string>
     <string name="j_edit">Modifica</string>
     <string name="j_delete">Elimina la pagina di questo giorno</string>
@@ -401,9 +401,9 @@
     <string name="tut_more_quote">Salva frasi che ami e ogni giorno una appare nella home. Tocca \"Cambia\" per vederne un\'altra.</string>
     <string name="tut_more_tasks">Ordinate per scadenza.\nQuelle non spuntate passano a domani.</string>
     <string name="tut_more_tear_title">Calendario a strappo</string>
-    <string name="tut_more_tear">Quando inserisci il primo obiettivo o attività del giorno,\nil calendario si sfoglia e ti resta un giorno in meno.</string>
+    <string name="tut_more_tear">Quando inserisci il primo obiettivo\no attività del giorno, il calendario\nsi sfoglia e ti resta un giorno in meno.</string>
     <string name="goal_hint">es. fare una strada diversa dal solito</string>
-    <string name="habits_reset">Le spunte si azzerano ogni giorno alle 0:00. Il numero a destra è la tua serie.</string>
+    <string name="habits_reset">Le spunte si azzerano ogni giorno alle 0:00.</string>
     <string name="s_pages">Pagine visibili</string>
     <string name="s_pages_desc">Nascondi le pagine che non usi. Ciò che hai scritto non viene cancellato.</string>
     <string name="ai_range">Periodo da inviare</string>
@@ -427,15 +427,15 @@
     <string name="focus_history">Concentrazione recente</string>
     <string name="focus_desc">Una volta avviato, fino alla fine si aprono solo le chiamate e le app consentite. Mostra da quanto sei concentrato e registra ogni giorno.</string>
     <string name="dur_h">%1$d h</string>
-    <string name="tut_more_habits">Spunta un\'abitudine per vedere la tua serie.\nImposta un orario per ricevere un avviso se te ne dimentichi.</string>
-    <string name="tut_more_focus">Una volta avviato, si aprono solo le app che hai scelto.\nMostra anche quanti minuti sono passati.\nPuoi terminare il tempo di concentrazione quando vuoi.</string>
+    <string name="tut_more_habits">Spunta per vedere la serie.\nImposta un orario per un avviso se te ne dimentichi.\nScegli i giorni: contano solo quelli.</string>
+    <string name="tut_more_focus">Si aprono solo le app che hai scelto.\nMostra quanti minuti sono passati.\nPuoi terminare il tempo di concentrazione quando vuoi.</string>
     <string name="tut7_pages">Nascondi le pagine che non usi in «Pagine visibili» nelle Impostazioni (⚙).</string>
     <string name="ask_q1_hint">es. In treno</string>
     <string name="ask_q2_hint">es. Controllare l\'orario di domani</string>
     <string name="ask_vague">Invece di \"così\", prova a mettere in parole il motivo.</string>
     <string name="ask_vague_words">così,senza motivo,niente,noia,boh</string>
     <string name="math_title">Risolvine una per sbloccare</string>
-    <string name="math_sub">Risolvila per usare il telefono. Dopo 3 errori ne arriva un\'altra.</string>
+    <string name="math_sub">Dopo 3 errori arriva un altro calcolo.</string>
     <string name="math_wrong">Non proprio. Riprova</string>
     <string name="math_ok">Rispondi</string>
     <string name="math_delete">Cancella una cifra</string>
@@ -513,7 +513,7 @@
     <string name="ut_body">È ora di posare il telefono?</string>
     <string name="s_unlock">Quando apri il telefono</string>
     <string name="mt_switch">Dopo l\'obiettivo di oggi, inserisci anche le attività di oggi</string>
-    <string name="mt_sub">Scrivi cosa farai oggi. Le attività non finite restano in lista.</string>
+    <string name="mt_sub">Le attività non finite vengono riportate.</string>
     <string name="mt_hint">Es.: Scrivere una pagina della relazione</string>
     <string name="mt_start">Inizia la giornata</string>
     <string name="mt_skip">Nessuna attività oggi</string>
@@ -545,4 +545,12 @@
     <string name="na_why">Perché ti serve questa app adesso?</string>
     <string name="na_why_hint">Es.: pagare la mia parte del conto</string>
     <string name="na_confirm">Aggiungi e apri</string>
+    <string name="habit_days">Giorni</string>
+    <string name="habit_days_note">I giorni di pausa non interrompono la serie.</string>
+    <string name="habits_none_today">Nessuna abitudine oggi</string>
+    <string name="search_with">Cerca con %1$s</string>
+    <string name="search_go">Cerca</string>
+    <string name="s_search">Ricerca (lente della schermata Home)</string>
+    <string name="tut_more_search_title">Ricerca</string>
+    <string name="tut_more_search">Tocca la lente nella schermata Home\nper cercare subito con il motore scelto.</string>
 </resources>

@@ -407,6 +407,7 @@ private fun StepDaily() {
             R.string.tut_more_tear_title to R.string.tut_more_tear,
             R.string.w_journal to R.string.tut_more_journal,
             R.string.w_quote to R.string.tut_more_quote,
+            R.string.tut_more_search_title to R.string.tut_more_search,
         ).forEach { (name, desc) ->
             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).card().padding(16.dp)) {
                 Text(stringResource(name), color = Blue, fontSize = 15.sp, fontWeight = FontWeight.Bold)

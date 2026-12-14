@@ -84,7 +84,7 @@
     <string name="search">వెతకండి</string>
     <string name="page_goals">లక్ష్యాలు</string>
     <string name="page_habits">అలవాట్లు</string>
-    <string name="items_empty">పైన కుడివైపు + తో జోడించండి.\nసవరించడానికి లేదా తొలగించడానికి నొక్కండి. క్రమం మార్చడానికి నొక్కి పట్టి లాగండి.</string>
+    <string name="items_empty">మార్చడానికి లేదా తొలగించడానికి నొక్కండి. క్రమం మార్చడానికి నొక్కి పట్టి లాగండి.</string>
     <string name="goal_add">లక్ష్యం జోడించు</string>
     <string name="goal_edit">లక్ష్యం సవరించు</string>
     <string name="habit_add">అలవాటు జోడించు</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">నేటి పనులు</string>
     <string name="w_tasks">నేటి పనులు</string>
     <string name="task_add">పని జోడించు</string>
-    <string name="tasks_empty">పైన కుడివైపు + తో పనులు జోడించండి.\nగడువు (రోజు, సమయం) పెడితే, దగ్గరి గడువు ప్రకారం పనులు వరుసలో వస్తాయి.\nపూర్తయ్యాక ఎడమ వైపు వృత్తాన్ని తట్టండి. పూర్తయిన పనులు మరుసటి రోజు కనిపించవు.</string>
+    <string name="tasks_empty">గడువు పెడితే పనులు దగ్గరి గడువు క్రమంలో ఉంటాయి.\nపూర్తైన పనులు మరుసటి రోజు పోతాయి.</string>
     <string name="task_due">గడువు</string>
     <string name="task_due_none">గడువు లేదు</string>
     <string name="task_due_until">%1$s లోపు</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">రోజూ రాయాల్సిన అవసరం లేదు. ఉత్సాహంగా గడిచిన రోజులు, మంచి లేదా చెడు జరిగిన రోజులు చాలు.</string>
     <string name="j_past">గత డైరీలు</string>
     <string name="j_none">ఇంకా డైరీ లేదు</string>
-    <string name="j_autosave">రాసింది స్వయంగా సేవ్ అవుతుంది. ఖాళీ గడులు అలాగే ఉంచవచ్చు.</string>
+    <string name="j_autosave">మీరు రాసింది ఆటోమేటిక్‌గా సేవ్ అవుతుంది.</string>
     <string name="j_done">పూర్తి</string>
     <string name="j_edit">మళ్లీ రాయి</string>
     <string name="j_delete">ఈ రోజు డైరీ తొలగించు</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">ఇష్టమైన మాటలు సేవ్ చేస్తే, రోజూ ఒకటి హోమ్ స్క్రీన్‌పై వస్తుంది. వేరేది చూడాలంటే \"మార్చు\" నొక్కండి.</string>
     <string name="tut_more_tasks">దగ్గరి గడువు క్రమంలో ఉంటాయి.\nటిక్ పెట్టనివి రేపటికి వెళ్తాయి.</string>
     <string name="tut_more_tear_title">రోజువారీ క్యాలెండర్</string>
-    <string name="tut_more_tear">రోజులో మొదటి లక్ష్యం లేదా పని రాస్తే\nక్యాలెండర్ పేజీ తిరిగి మిగిలిన రోజులు ఒకటి తగ్గుతాయి.</string>
+    <string name="tut_more_tear">రోజులో మొదటి లక్ష్యం లేదా పని\nరాస్తే క్యాలెండర్ పేజీ తిరుగుతుంది,\nమిగిలిన రోజులు ఒకటి తగ్గుతాయి.</string>
     <string name="goal_hint">ఉదా: ఎప్పటికంటే వేరే దారిలో నడవడం</string>
-    <string name="habits_reset">టిక్‌లు ప్రతిరోజూ 0:00కి తొలగిపోతాయి. కుడివైపు సంఖ్య వరుసగా ఎన్ని రోజులు అనేది.</string>
+    <string name="habits_reset">టిక్‌లు రోజూ 0:00కి తొలగిపోతాయి.</string>
     <string name="s_pages">చూపించే పేజీలు</string>
     <string name="s_pages_desc">వాడని పేజీలను దాచవచ్చు. రాసింది తొలగిపోదు.</string>
     <string name="ai_range">పంపే వ్యవధి</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">ఇటీవలి ఫోకస్</string>
     <string name="focus_desc">ప్రారంభించాక, ముగించే వరకు కాల్స్, అనుమతించిన యాప్‌లు మాత్రమే తెరుచుకుంటాయి. ఎంతసేపు ఫోకస్ చేశారో చూపిస్తుంది, ప్రతిరోజూ నమోదవుతుంది.</string>
     <string name="dur_h">%1$d గం</string>
-    <string name="tut_more_habits">అలవాటుకు టిక్ పెడితే వరుస రోజులు కనిపిస్తాయి.\nసమయం పెడితే మరచిపోయినప్పుడు నోటిఫికేషన్ వస్తుంది.</string>
-    <string name="tut_more_focus">ప్రారంభించాక మీరు ఎంచుకున్న యాప్‌లు మాత్రమే తెరుచుకుంటాయి.\nఎన్ని నిమిషాలు గడిచాయో కూడా చూపిస్తుంది.\nఫోకస్ సమయాన్ని ఎప్పుడైనా ఆపవచ్చు.</string>
+    <string name="tut_more_habits">టిక్ పెడితే వరుస రోజులు కనిపిస్తాయి.\nసమయం పెడితే మరచిపోయినప్పుడు నోటిఫికేషన్ వస్తుంది.\nరోజులు ఎంచుకుంటే ఆ రోజులే లెక్కిస్తాం.</string>
+    <string name="tut_more_focus">ఎంచుకున్న యాప్‌లు మాత్రమే తెరుచుకుంటాయి.\nఎన్ని నిమిషాలు గడిచాయో చూపిస్తుంది.\nఫోకస్ సమయాన్ని ఎప్పుడైనా ఆపవచ్చు.</string>
     <string name="tut7_pages">వాడని పేజీలను సెట్టింగ్స్ (⚙) లోని \"చూపించే పేజీలు\"లో దాచండి.</string>
     <string name="ask_q1_hint">ఉదా: రైలులో ఉన్నాను</string>
     <string name="ask_q2_hint">ఉదా: రేపటి కలిసే సమయం చూడాలి</string>
     <string name="ask_vague">\"ఊరికే\" అని కాకుండా, తెరిచే కారణాన్ని మాటల్లో రాయండి.</string>
     <string name="ask_vague_words">ఊరికే,కారణం లేదు,ఏమీ లేదు,బోర్,తెలియదు</string>
     <string name="math_title">ఒక లెక్క చేస్తే తెరుచుకుంటుంది</string>
-    <string name="math_sub">సరిగ్గా చేస్తే ఫోన్ వాడవచ్చు. 3 సార్లు తప్పైతే కొత్త లెక్క వస్తుంది.</string>
+    <string name="math_sub">3 సార్లు తప్పైతే వేరే లెక్క వస్తుంది.</string>
     <string name="math_wrong">సరికాదు. మళ్లీ ప్రయత్నించండి</string>
     <string name="math_ok">జవాబు</string>
     <string name="math_delete">ఒక అంకె తొలగించు</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">ఇక ఫోన్ పక్కన పెడదామా?</string>
     <string name="s_unlock">ఫోన్ తెరిచేటప్పుడు</string>
     <string name="mt_switch">నేటి లక్ష్యం తర్వాత \"నేటి పనులు\" కూడా రాయండి</string>
-    <string name="mt_sub">ఈరోజు ఏం చేస్తారో రాయండి. పూర్తికాని పనులు అలాగే కొనసాగుతాయి.</string>
+    <string name="mt_sub">పూర్తి కాని పనులు ముందుకు తెచ్చాం.</string>
     <string name="mt_hint">ఉదా: నివేదికలో ఒక పేజీ రాయడం</string>
     <string name="mt_start">రోజు మొదలుపెట్టు</string>
     <string name="mt_skip">ఈరోజు పనులు లేవు</string>
@@ -547,4 +547,12 @@
     <string name="na_why">ఇప్పుడు ఈ యాప్ ఎందుకు అవసరం?</string>
     <string name="na_why_hint">ఉదా.: బిల్లులో నా వాటా చెల్లించడం</string>
     <string name="na_confirm">జోడించి తెరువు</string>
+    <string name="habit_days">రోజులు</string>
+    <string name="habit_days_note">చేయని రోజుల వల్ల వరుస తెగిపోదు.</string>
+    <string name="habits_none_today">ఈ రోజు అలవాట్లు లేవు</string>
+    <string name="search_with">%1$sతో వెతుకు</string>
+    <string name="search_go">వెతుకు</string>
+    <string name="s_search">వెతుకు (హోమ్ స్క్రీన్‌లో భూతద్దం)</string>
+    <string name="tut_more_search_title">వెతుకు</string>
+    <string name="tut_more_search">హోమ్ స్క్రీన్‌లో భూతద్దం నొక్కి,\nఎంచుకున్న సెర్చ్ ఇంజిన్‌లో వెంటనే వెతకండి.</string>
 </resources>

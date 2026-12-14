@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -57,6 +58,8 @@ fun LifePage(store: Store, today: LocalDate, apps: List<AppInfo>, openSettings: 
     // 長押し中、または離した直後か（長押しのあと指を離したとき、タップ扱いでアプリが開かないようにする）
     var holding by remember { mutableStateOf(false) }
     var releasedAt by remember { mutableStateOf(0L) }
+    var searching by remember { mutableStateOf(false) }
+    if (searching) SearchDialog(store) { searching = false }
 
     // アンインストール済みのアプリはお気に入りに出さない（一覧の読み込み前は全部出す）
     val installed = remember(apps) { apps.map { it.key }.toSet() }
@@ -84,7 +87,11 @@ fun LifePage(store: Store, today: LocalDate, apps: List<AppInfo>, openSettings: 
             ) {
                 // 左上は今日の日付（「寿命」の見出しはやめた）
                 PageHeader(dateWithWeekday(today)) {
-                    RoundButton(Icons.Filled.Settings, stringResource(R.string.settings), CardBg, Ink) { openSettings() }
+                    // 歯車の左に虫眼鏡：選んだ検索エンジンですぐ検索する（2026-12-14、Search.kt）
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RoundButton(Icons.Filled.Search, stringResource(R.string.search_go), CardBg, Ink) { searching = true }
+                        RoundButton(Icons.Filled.Settings, stringResource(R.string.settings), CardBg, Ink) { openSettings() }
+                    }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     LifeCards(store.birth, store.lifespan, store.lifeEnd, today) { openSettings() }

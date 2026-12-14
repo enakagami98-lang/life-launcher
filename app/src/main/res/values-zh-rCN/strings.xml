@@ -84,7 +84,7 @@
     <string name="search">搜索</string>
     <string name="page_goals">目标</string>
     <string name="page_habits">习惯</string>
-    <string name="items_empty">点右上角的＋添加。\n点按可编辑或删除，长按后上下拖动可排序。</string>
+    <string name="items_empty">点按可编辑或删除，长按后上下拖动可排序。</string>
     <string name="goal_add">添加目标</string>
     <string name="goal_edit">编辑目标</string>
     <string name="habit_add">添加习惯</string>
@@ -351,7 +351,7 @@
     <string name="page_tasks">今天的任务</string>
     <string name="w_tasks">今天的任务</string>
     <string name="task_add">添加任务</string>
-    <string name="tasks_empty">点右上角的＋添加任务。\n设定截止时间后，会按截止时间由近到远排列。\n完成后点左边的圆圈。已完成的任务会在第二天消失。</string>
+    <string name="tasks_empty">设定截止时间后，会按截止时间由近到远排列。\n已完成的任务会在第二天消失。</string>
     <string name="task_due">截止</string>
     <string name="task_due_none">无截止时间</string>
     <string name="task_due_until">%1$s 前</string>
@@ -382,7 +382,7 @@
     <string name="j_intro">不用每天写。只写特别的日子、有好事或坏事的日子就够了。</string>
     <string name="j_past">以前的日记</string>
     <string name="j_none">还没有日记</string>
-    <string name="j_autosave">写的内容会自动保存。空着的栏不用管。</string>
+    <string name="j_autosave">写的内容会自动保存。</string>
     <string name="j_done">完成</string>
     <string name="j_edit">修改</string>
     <string name="j_delete">删除这天的日记</string>
@@ -406,9 +406,9 @@
     <string name="tut_more_quote">登记喜欢的话语，每天会有一句显示在主屏幕上。点“换一句”可以换成别的。</string>
     <string name="tut_more_tasks">按截止日期从近到远排列。\n没有打勾的会顺延到明天。</string>
     <string name="tut_more_tear_title">日历翻页</string>
-    <string name="tut_more_tear">当天第一次输入目标或任务时，\n日历会翻页，剩余天数减少1天。</string>
+    <string name="tut_more_tear">当天第一次输入目标或任务时，\n日历会翻页，\n剩余天数减少1天。</string>
     <string name="goal_hint">例：走一条和平时不同的路</string>
-    <string name="habits_reset">每天 0:00 会清除勾选。右边的数字是连续天数。</string>
+    <string name="habits_reset">每天 0:00 会清除勾选。</string>
     <string name="s_pages">显示的页面</string>
     <string name="s_pages_desc">可以隐藏不用的页面。隐藏后，写过的内容不会删除。</string>
     <string name="ai_range">交给 AI 的期间</string>
@@ -432,15 +432,15 @@
     <string name="focus_history">最近的专注</string>
     <string name="focus_desc">开始后，在结束前只能打电话和使用“可用应用”。会显示已专注多久，并每天记录。</string>
     <string name="dur_h">%1$d 小时</string>
-    <string name="tut_more_habits">给习惯打勾，就会显示连续天数。\n设定时间后，忘记时会发通知提醒。</string>
-    <string name="tut_more_focus">开始后，除了你选择的应用都打不开。\n还会显示开始后已经过了几分钟。\n专注时间可以随时结束。</string>
+    <string name="tut_more_habits">打勾后会显示连续天数。\n设定时间后，忘记时会发通知提醒。\n设定星期后，只按那几天计算。</string>
+    <string name="tut_more_focus">只能打开你指定的应用。\n会显示开始后过了几分钟。\n专注时间可以随时结束。</string>
     <string name="tut7_pages">不用的页面可以在设置（⚙）的“显示的页面”中隐藏。</string>
     <string name="ask_q1_hint">例：在电车上</string>
     <string name="ask_q2_hint">例：确认明天的集合时间</string>
     <string name="ask_vague">不要写“随便看看”，试着把打开的理由说清楚。</string>
     <string name="ask_vague_words">随便,没什么,无聊,没有理由,不知道</string>
     <string name="math_title">解出一题就能使用</string>
-    <string name="math_sub">解出来就能用手机。答错 3 次会换一道题。</string>
+    <string name="math_sub">答错 3 次会换一道题。</string>
     <string name="math_wrong">不对，再试一次</string>
     <string name="math_ok">回答</string>
     <string name="math_delete">删除一位</string>
@@ -518,7 +518,7 @@
     <string name="ut_body">要不要放下手机？</string>
     <string name="s_unlock">打开手机时</string>
     <string name="mt_switch">在今天的目标之后，也输入“今天的任务”</string>
-    <string name="mt_sub">写下今天要做的事吧。没完成的任务会自动顺延。</string>
+    <string name="mt_sub">没完成的任务会自动顺延。</string>
     <string name="mt_hint">例：写一页报告</string>
     <string name="mt_start">开始今天</string>
     <string name="mt_skip">今天没有任务</string>
@@ -550,4 +550,12 @@
     <string name="na_why">为什么现在需要这个应用？</string>
     <string name="na_why_hint">例：支付聚餐的AA费用</string>
     <string name="na_confirm">添加并打开</string>
+    <string name="habit_days">执行的星期</string>
+    <string name="habit_days_note">不执行的日子不会中断连续天数。</string>
+    <string name="habits_none_today">今天没有要做的习惯</string>
+    <string name="search_with">用 %1$s 搜索</string>
+    <string name="search_go">搜索</string>
+    <string name="s_search">搜索（首页的放大镜）</string>
+    <string name="tut_more_search_title">搜索</string>
+    <string name="tut_more_search">点首页的放大镜，\n就能用选好的搜索引擎马上搜索。</string>
 </resources>

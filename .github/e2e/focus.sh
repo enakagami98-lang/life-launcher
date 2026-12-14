@@ -34,6 +34,9 @@ key KEYCODE_HOME; sleep 3
 
 log "== 1. トップに集中タイムの部品"
 snap top
+$UI tap "検索" >/dev/null; sleep 2; snap search
+expect_text "虫眼鏡で検索の入力欄（2026-12-14）" "Google で検索"
+$UI tap "キャンセル" >/dev/null; sleep 1; key KEYCODE_BACK
 expect_exact "集中タイムの部品" "集中タイム"
 expect_text "まだ集中していない" "今日はまだ集中していません"
 
@@ -116,9 +119,12 @@ lang en-US; next_page; next_page
 $UI tap "Add" >/dev/null; sleep 1; $UI tapclass android.widget.EditText >/dev/null; sleep 5; softword run; sleep 1; $UI tap "Save" >/dev/null; sleep 2; snap habit_added
 expect_exact "習慣が追加される" "run"
 expect_text "0時に外れる説明" "0:00"
+expect_no_text "分かり切った説明は消した" "The number on the right"
 $UI tap "run" >/dev/null; sleep 2; snap habit_edit
 expect_text "習慣の編集にやる時刻（2026-11-23）" "Time"
 expect_text "時刻は最初は決めない" "None"
+expect_exact "習慣の編集にやる曜日（2026-12-14）" "Days"
+expect_text "やらない曜日の説明" "don't break your streak"
 $UI tap "Cancel" >/dev/null; sleep 1
 $UI tap "Mark run as done" >/dev/null; sleep 2; snap habit_checked
 expect_exact "チェックすると続けた日数" "1-day streak"

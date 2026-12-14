@@ -84,7 +84,7 @@
     <string name="search">ค้นหา</string>
     <string name="page_goals">เป้าหมาย</string>
     <string name="page_habits">นิสัย</string>
-    <string name="items_empty">เพิ่มได้ด้วยปุ่ม + มุมขวาบน\nแตะเพื่อแก้ไขหรือลบ กดค้างแล้วลากเพื่อจัดลำดับ</string>
+    <string name="items_empty">แตะเพื่อแก้ไขหรือลบ กดค้างแล้วลากขึ้นลงเพื่อจัดลำดับ</string>
     <string name="goal_add">เพิ่มเป้าหมาย</string>
     <string name="goal_edit">แก้ไขเป้าหมาย</string>
     <string name="habit_add">เพิ่มนิสัย</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">งานวันนี้</string>
     <string name="w_tasks">งานวันนี้</string>
     <string name="task_add">เพิ่มงาน</string>
-    <string name="tasks_empty">แตะ + ที่มุมขวาบนเพื่อเพิ่มงาน\nถ้ากำหนดเวลาส่ง (วันและเวลา) งานจะเรียงตามกำหนดที่ใกล้ที่สุด\nแตะวงกลมเมื่อทำเสร็จ งานที่เสร็จแล้วจะหายไปในวันถัดไป</string>
+    <string name="tasks_empty">ถ้ากำหนดเวลาส่ง งานจะเรียงตามกำหนดที่ใกล้ที่สุด\nงานที่เสร็จแล้วจะหายไปในวันถัดไป</string>
     <string name="task_due">กำหนดส่ง</string>
     <string name="task_due_none">ไม่มีกำหนดส่ง</string>
     <string name="task_due_until">ภายใน %1$s</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">ไม่ต้องเขียนทุกวัน แค่วันที่น่าตื่นเต้น หรือวันที่มีเรื่องดีหรือไม่ดีก็พอ</string>
     <string name="j_past">บันทึกที่ผ่านมา</string>
     <string name="j_none">ยังไม่มีบันทึก</string>
-    <string name="j_autosave">สิ่งที่เขียนจะบันทึกอัตโนมัติ ช่องว่างปล่อยไว้ได้</string>
+    <string name="j_autosave">สิ่งที่เขียนจะถูกบันทึกอัตโนมัติ</string>
     <string name="j_done">เสร็จ</string>
     <string name="j_edit">แก้ไข</string>
     <string name="j_delete">ลบบันทึกของวันนี้</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">บันทึกคำที่ชอบ แล้วจะมีหนึ่งคำขึ้นบนหน้าหลักทุกวัน แตะ \"เปลี่ยน\" เพื่อดูคำอื่น</string>
     <string name="tut_more_tasks">เรียงตามกำหนดส่งที่ใกล้ที่สุด\nรายการที่ไม่ได้ติ๊กจะยกไปพรุ่งนี้</string>
     <string name="tut_more_tear_title">ปฏิทินรายวัน</string>
-    <string name="tut_more_tear">เมื่อใส่เป้าหมายหรืองานแรกของวัน\nปฏิทินจะพลิกและวันที่เหลือลดลง 1 วัน</string>
+    <string name="tut_more_tear">เมื่อใส่เป้าหมายหรืองาน\nแรกของวัน ปฏิทินจะพลิก\nและวันที่เหลือลดลง 1 วัน</string>
     <string name="goal_hint">เช่น เดินทางอื่นที่ไม่ใช่ทางเดิม</string>
-    <string name="habits_reset">เครื่องหมายถูกจะหายทุกวันตอน 0:00 ตัวเลขทางขวาคือจำนวนวันที่ทำต่อเนื่อง</string>
+    <string name="habits_reset">เครื่องหมายถูกจะหายทุกวันเวลา 0:00</string>
     <string name="s_pages">หน้าที่แสดง</string>
     <string name="s_pages_desc">ซ่อนหน้าที่ไม่ได้ใช้ได้ สิ่งที่เขียนไว้จะไม่ถูกลบ</string>
     <string name="ai_range">ช่วงเวลาที่จะส่ง</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">การโฟกัสล่าสุด</string>
     <string name="focus_desc">เมื่อเริ่มแล้ว จะเปิดได้แค่โทรศัพท์และแอปที่อนุญาตจนกว่าจะจบ แสดงเวลาที่โฟกัสไปแล้วและบันทึกทุกวัน</string>
     <string name="dur_h">%1$d ชม.</string>
-    <string name="tut_more_habits">ติ๊กนิสัยเพื่อดูจำนวนวันต่อเนื่อง\nตั้งเวลาไว้ จะได้รับการแจ้งเตือนเมื่อลืม</string>
-    <string name="tut_more_focus">เมื่อเริ่มแล้ว จะเปิดได้เฉพาะแอปที่คุณเลือก\nและแสดงว่าผ่านไปกี่นาทีแล้ว\nหยุดเวลาโฟกัสได้ทุกเมื่อ</string>
+    <string name="tut_more_habits">ติ๊กแล้วจะเห็นจำนวนวันต่อเนื่อง\nตั้งเวลาไว้ จะแจ้งเตือนเมื่อลืม\nเลือกวันไว้ จะนับเฉพาะวันนั้น</string>
+    <string name="tut_more_focus">เปิดได้เฉพาะแอปที่กำหนด\nแสดงว่าผ่านไปกี่นาทีแล้ว\nหยุดเวลาโฟกัสได้ทุกเมื่อ</string>
     <string name="tut7_pages">ซ่อนหน้าที่ไม่ได้ใช้ได้ที่ \"หน้าที่แสดง\" ในการตั้งค่า (⚙)</string>
     <string name="ask_q1_hint">เช่น นั่งรถไฟอยู่</string>
     <string name="ask_q2_hint">เช่น ดูเวลานัดพรุ่งนี้</string>
     <string name="ask_vague">แทนที่จะเขียนว่า \"ไม่มีอะไร\" ลองบอกเหตุผลที่เปิดเป็นคำพูดดู</string>
     <string name="ask_vague_words">ไม่มีอะไร,ไม่มีเหตุผล,เบื่อ,ไม่รู้,เปิดเล่นๆ</string>
     <string name="math_title">แก้โจทย์ 1 ข้อแล้วใช้ได้</string>
-    <string name="math_sub">แก้ได้แล้วจึงใช้โทรศัพท์ได้ ตอบผิด 3 ครั้งจะเปลี่ยนโจทย์</string>
+    <string name="math_sub">ผิด 3 ครั้งจะเปลี่ยนเป็นโจทย์ใหม่</string>
     <string name="math_wrong">ยังไม่ถูก ลองอีกครั้ง</string>
     <string name="math_ok">ตอบ</string>
     <string name="math_delete">ลบหนึ่งหลัก</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">วางโทรศัพท์ลงดีไหม?</string>
     <string name="s_unlock">เมื่อเปิดโทรศัพท์</string>
     <string name="mt_switch">หลังเป้าหมายวันนี้ ให้ใส่ \"งานวันนี้\" ด้วย</string>
-    <string name="mt_sub">ใส่สิ่งที่จะทำวันนี้ งานที่ยังไม่เสร็จจะยกมาต่อ</string>
+    <string name="mt_sub">งานที่ยังไม่เสร็จจะยกมาให้</string>
     <string name="mt_hint">เช่น เขียนรายงาน 1 หน้า</string>
     <string name="mt_start">เริ่มวันนี้</string>
     <string name="mt_skip">วันนี้ไม่มีงาน</string>
@@ -547,4 +547,12 @@
     <string name="na_why">ทำไมตอนนี้ต้องใช้แอปนี้?</string>
     <string name="na_why_hint">เช่น จ่ายค่าอาหารส่วนของฉัน</string>
     <string name="na_confirm">เพิ่มและเปิด</string>
+    <string name="habit_days">วันที่ทำ</string>
+    <string name="habit_days_note">วันที่ไม่ได้กำหนดไว้ จะไม่ทำให้วันต่อเนื่องขาด</string>
+    <string name="habits_none_today">วันนี้ไม่มีนิสัยที่ต้องทำ</string>
+    <string name="search_with">ค้นหาด้วย %1$s</string>
+    <string name="search_go">ค้นหา</string>
+    <string name="s_search">ค้นหา (แว่นขยายบนหน้าหลัก)</string>
+    <string name="tut_more_search_title">ค้นหา</string>
+    <string name="tut_more_search">แตะแว่นขยายบนหน้าหลัก\nเพื่อค้นหาด้วยเครื่องมือที่เลือกได้ทันที</string>
 </resources>

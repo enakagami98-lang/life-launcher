@@ -84,7 +84,7 @@
     <string name="search">Cari</string>
     <string name="page_goals">Tujuan</string>
     <string name="page_habits">Kebiasaan</string>
-    <string name="items_empty">Tambah dengan + di kanan atas.\nKetuk untuk mengubah atau menghapus. Tekan lama lalu seret untuk mengurutkan.</string>
+    <string name="items_empty">Ketuk untuk mengedit atau menghapus. Tekan lama lalu geser untuk mengurutkan.</string>
     <string name="goal_add">Tambah tujuan</string>
     <string name="goal_edit">Ubah tujuan</string>
     <string name="habit_add">Tambah kebiasaan</string>
@@ -348,7 +348,7 @@
     <string name="page_tasks">Tugas hari ini</string>
     <string name="w_tasks">Tugas hari ini</string>
     <string name="task_add">Tambah tugas</string>
-    <string name="tasks_empty">Tambahkan tugas dengan + di kanan atas.\nJika diberi tenggat (tanggal dan jam), tugas diurutkan dari yang paling dekat.\nKetuk lingkaran jika sudah selesai. Tugas selesai hilang keesokan harinya.</string>
+    <string name="tasks_empty">Jika diberi tenggat, tugas diurutkan dari yang terdekat.\nTugas selesai hilang keesokan harinya.</string>
     <string name="task_due">Tenggat</string>
     <string name="task_due_none">Tanpa tenggat</string>
     <string name="task_due_until">Sampai %1$s</string>
@@ -379,7 +379,7 @@
     <string name="j_intro">Tidak perlu menulis setiap hari. Cukup hari-hari yang seru, atau saat ada hal baik atau buruk.</string>
     <string name="j_past">Jurnal sebelumnya</string>
     <string name="j_none">Belum ada jurnal</string>
-    <string name="j_autosave">Tulisanmu tersimpan otomatis. Kolom kosong tidak apa-apa.</string>
+    <string name="j_autosave">Yang Anda tulis tersimpan otomatis.</string>
     <string name="j_done">Selesai</string>
     <string name="j_edit">Ubah</string>
     <string name="j_delete">Hapus jurnal hari ini</string>
@@ -403,9 +403,9 @@
     <string name="tut_more_quote">Simpan kata-kata favorit, dan satu muncul di layar utama setiap hari. Ketuk \"Ganti\" untuk melihat yang lain.</string>
     <string name="tut_more_tasks">Diurutkan dari tenggat terdekat.\nYang belum dicentang pindah ke besok.</string>
     <string name="tut_more_tear_title">Kalender harian</string>
-    <string name="tut_more_tear">Saat memasukkan target atau tugas pertama hari itu,\nkalender berganti dan sisa hari berkurang satu.</string>
+    <string name="tut_more_tear">Saat memasukkan target atau tugas\npertama hari itu, kalender berganti\ndan sisa hari berkurang satu.</string>
     <string name="goal_hint">mis. lewat jalan yang berbeda dari biasanya</string>
-    <string name="habits_reset">Centang hilang setiap hari pukul 0:00. Angka di kanan adalah jumlah hari berturut-turut.</string>
+    <string name="habits_reset">Centang dihapus setiap hari pukul 0.00.</string>
     <string name="s_pages">Halaman yang ditampilkan</string>
     <string name="s_pages_desc">Sembunyikan halaman yang tidak kamu pakai. Isinya tidak terhapus.</string>
     <string name="ai_range">Periode yang dikirim</string>
@@ -429,15 +429,15 @@
     <string name="focus_history">Fokus terbaru</string>
     <string name="focus_desc">Setelah dimulai, hanya panggilan dan aplikasi yang diizinkan yang bisa dibuka sampai Anda selesai. Menampilkan lama fokus dan dicatat setiap hari.</string>
     <string name="dur_h">%1$d jam</string>
-    <string name="tut_more_habits">Centang kebiasaan untuk melihat hari berturut-turut.\nAtur jam agar diberi notifikasi jika lupa.</string>
-    <string name="tut_more_focus">Setelah dimulai, hanya aplikasi pilihan Anda yang bisa dibuka.\nJuga ditampilkan berapa menit sudah berlalu.\nWaktu fokus bisa dihentikan kapan saja.</string>
+    <string name="tut_more_habits">Centang untuk melihat rangkaian hari.\nAtur jam agar diberi notifikasi jika lupa.\nPilih hari, hanya hari itu yang dihitung.</string>
+    <string name="tut_more_focus">Hanya aplikasi pilihan Anda yang bisa dibuka.\nDitampilkan berapa menit sudah berlalu.\nWaktu fokus bisa dihentikan kapan saja.</string>
     <string name="tut7_pages">Sembunyikan halaman yang tidak dipakai di \"Halaman yang ditampilkan\" di Pengaturan (⚙).</string>
     <string name="ask_q1_hint">mis. Di kereta</string>
     <string name="ask_q2_hint">mis. Cek jam kumpul besok</string>
     <string name="ask_vague">Daripada \"iseng saja\", coba ungkapkan alasanmu dengan kata-kata.</string>
     <string name="ask_vague_words">iseng,tanpa alasan,tidak ada,bosan,entahlah</string>
     <string name="math_title">Selesaikan satu soal untuk membuka</string>
-    <string name="math_sub">Selesaikan untuk memakai ponsel. Setelah 3 kali salah, soalnya diganti.</string>
+    <string name="math_sub">Setelah 3 kali salah, muncul soal lain.</string>
     <string name="math_wrong">Belum tepat. Coba lagi</string>
     <string name="math_ok">Jawab</string>
     <string name="math_delete">Hapus satu angka</string>
@@ -515,7 +515,7 @@
     <string name="ut_body">Saatnya taruh ponselmu?</string>
     <string name="s_unlock">Saat membuka ponsel</string>
     <string name="mt_switch">Setelah tujuan hari ini, isi juga tugas hari ini</string>
-    <string name="mt_sub">Tulis apa yang akan kamu kerjakan hari ini. Tugas yang belum selesai tetap dibawa.</string>
+    <string name="mt_sub">Tugas yang belum selesai dibawa ke hari ini.</string>
     <string name="mt_hint">Contoh: Menulis satu halaman laporan</string>
     <string name="mt_start">Mulai hari ini</string>
     <string name="mt_skip">Tidak ada tugas hari ini</string>
@@ -547,4 +547,12 @@
     <string name="na_why">Mengapa Anda perlu aplikasi ini sekarang?</string>
     <string name="na_why_hint">Contoh: bayar bagian tagihan saya</string>
     <string name="na_confirm">Tambah dan buka</string>
+    <string name="habit_days">Hari</string>
+    <string name="habit_days_note">Hari libur tidak memutus rangkaian.</string>
+    <string name="habits_none_today">Tidak ada kebiasaan hari ini</string>
+    <string name="search_with">Cari dengan %1$s</string>
+    <string name="search_go">Cari</string>
+    <string name="s_search">Pencarian (kaca pembesar di layar utama)</string>
+    <string name="tut_more_search_title">Pencarian</string>
+    <string name="tut_more_search">Ketuk kaca pembesar di layar utama\nuntuk langsung mencari dengan mesin pilihan Anda.</string>
 </resources>
