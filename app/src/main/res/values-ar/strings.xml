@@ -281,13 +281,13 @@
     <string name="tut2_body">أدخل تاريخ ميلادك وحتى أي عمر تريد أن تعيش.\nستظهر أيامك المتبقية على الشاشة الرئيسية.</string>
     <string name="tut2_result">هذه هي الأيام المتبقية لك. اجعل يومك هذا ذا قيمة.</string>
     <string name="tut3_title">اجعل هذه الشاشة تظهر دائمًا</string>
-    <string name="tut3_body">سترى أيامك المتبقية في كل مرة تفتح فيها قفل الهاتف.\n\nاضغط الزر، واختر \"Loosen\"، ثم اضغط \"تعيين كافتراضي\".</string>
+    <string name="tut3_body">في كل مرة تفتح فيها قفل الهاتف\nسترى الأيام المتبقية لك.\n\nاضغط الزر، واختر \"Loosen\"، ثم اضغط \"تعيين كافتراضي\".</string>
     <string name="tut3_button">تعيين كشاشة رئيسية</string>
     <string name="tut3_ok">أصبح Loosen شاشتك الرئيسية</string>
     <string name="tut4_title">اختر التطبيقات التي تستخدمها كثيرًا</string>
     <string name="tut4_body">توضع هذه التطبيقات أسفل الشاشة الرئيسية.\nاختر ما تحتاجه فعلًا فقط، نحو 5 كحد أقصى.</string>
     <string name="tut5_title">اختر التطبيقات التي تفرط في استخدامها</string>
-    <string name="tut5_body">تجعلك هذه التطبيقات تنتظر قليلًا وتختار مدة الاستخدام. عند نفاد الحد اليومي لن تفتح.</string>
+    <string name="tut5_body">قبل فتح هذه التطبيقات، تحدد كم دقيقة ستستخدمها. إذا انتهى الحد اليومي فلن تُفتح.</string>
     <string name="tut5_limit">الحد اليومي</string>
     <string name="tut5_perm">تحتاج الحدود الزمنية إلى هذين الإذنين</string>
     <string name="tut6_title">اختر ما يظهر على الشاشة الرئيسية</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">معروضة اليوم</string>
     <string name="tut_more_title">أشياء أخرى يمكنك فعلها</string>
     <string name="tut_more_body">استخدم ما يعجبك فقط.</string>
-    <string name="tut_more_journal">في الأيام التي تحب، دوّن ما حدث وما كان جيدًا.</string>
+    <string name="tut_more_journal">سجّل ما حدث وما كان جيدًا في ذلك اليوم.</string>
     <string name="tut_more_quote">احفظ كلمات تحبها، وستظهر واحدة على الشاشة الرئيسية كل يوم. اضغط \"تغيير\" لرؤية غيرها.</string>
-    <string name="tut_more_tasks">مرتبة حسب الموعد النهائي. صباحًا يمكنك إضافة مهام اليوم بعد هدفك.</string>
+    <string name="tut_more_tasks">مرتبة حسب أقرب موعد.\nما لم تضع عليه علامة ينتقل إلى الغد.</string>
     <string name="tut_more_tear_title">التقويم اليومي</string>
-    <string name="tut_more_tear">عند إضافة أول هدف أو مهمة في اليوم، يُقلب التقويم وتنقص أيامك المتبقية يومًا.</string>
+    <string name="tut_more_tear">عند إدخال أول هدف أو مهمة في اليوم\nيُقلب التقويم وتنقص الأيام المتبقية يومًا.</string>
     <string name="goal_hint">مثل: المشي في طريق مختلف عن المعتاد</string>
     <string name="habits_reset">تُزال العلامات كل يوم عند 0:00. الرقم على اليمين هو عدد الأيام المتتالية.</string>
     <string name="s_pages">الصفحات المعروضة</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">التركيز مؤخرًا</string>
     <string name="focus_desc">بعد البدء، لا يمكن فتح سوى المكالمات والتطبيقات المسموح بها حتى تنهي. يعرض مدة تركيزك ويُسجَّل كل يوم.</string>
     <string name="dur_h">%1$d س</string>
-    <string name="tut_more_habits">ضع علامة على عاداتك لترى أيامك المتتالية. حدد وقتًا ليذكّرك إن نسيت.</string>
-    <string name="tut_more_focus">أثناءه لا يعمل سوى المكالمات والتطبيقات المختارة. يعرض مدة تركيزك.</string>
+    <string name="tut_more_habits">ضع علامة على العادة لترى عدد الأيام المتتالية.\nحدّد وقتًا لتصلك تنبيهات إذا نسيت.</string>
+    <string name="tut_more_focus">بعد البدء، لا تُفتح إلا التطبيقات التي اخترتها.\nويظهر أيضًا كم دقيقة مضت.\nيمكنك إنهاء وقت التركيز في أي وقت.</string>
     <string name="tut7_pages">أخفِ الصفحات التي لا تستخدمها من «الصفحات المعروضة» في الإعدادات (⚙).</string>
     <string name="ask_q1_hint">مثال: في القطار</string>
     <string name="ask_q2_hint">مثال: التحقق من موعد الغد</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">ماذا بعد</string>
     <string name="pay_future_body">لم يُحدَّد الموعد بعد، لكننا نخطط لجعل كل الميزات مدفوعة (نحو 20 دولارًا سنويًا). ومن يواصل استخدام Loosen من الآن ستكون سنته الأولى بنصف السعر.</string>
     <string name="tut_more_ask_title">وقفة قبل الفتح</string>
-    <string name="tut_more_ask">قبل استخدام الهاتف، اكتب سبب فتحه أو حل مسألة حسابية. فعّله من صفحة الحالة أو الإعدادات.</string>
+    <string name="tut_more_ask">قبل استخدام الهاتف، اكتب سبب الاستخدام\nأو حُلّ عملية ضرب واحدة من رقمين.\nفعّلها من \"الحالة\" أو الإعدادات.</string>
     <string name="memo_hint">دوّن ما يخطر ببالك (يظهر عند الانتهاء)</string>
     <string name="memo_title_night">ملاحظة الليلة</string>
     <string name="memo_title_focus">ملاحظة وقت التركيز</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">يُعرض بنفس الحجم ونفس فواصل الأسطر كما في الشاشة الرئيسية.</string>
     <string name="q_text_hint">كلمات بقيت في ذهنك</string>
     <string name="tut_more_block_title">ساعات المنع لكل تطبيق</string>
-    <string name="tut_more_block">اضغط مطولًا على تطبيق لحظره في أوقات محددة يوميًا. مثال: لا ألعاب صباحًا.</string>
+    <string name="tut_more_block">اضغط مطولًا على تطبيق في القائمة\nلمنعه في أوقات محددة كل يوم.\nمثال: لا ألعاب من 11 مساءً إلى 7 صباحًا.</string>
     <string name="vocab_title">أجب عن بطاقة واحدة للاستخدام</string>
     <string name="vocab_sub_flip">تذكّر الإجابة ثم اضغط \"عرض الإجابة\" للتحقق.</string>
     <string name="vocab_show">عرض الإجابة</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">إلغاء التغيير</string>
     <string name="lp_remove_sub">يسري من الغد</string>
     <string name="tut_more_limit_title">عند تغيير حدود الوقت</string>
-    <string name="tut_more_limit">رفع الحد أو إلغاؤه يبدأ غدًا، وخفضه فورًا. مرة في اليوم يمكنك إضافة 5 دقائق بعد نفاده.</string>
+    <string name="tut_more_limit">رفع الحد أو إيقافه يبدأ من اليوم التالي.\nخفض الحد يُطبّق في اليوم نفسه.\nبعد نفاده يمكنك التمديد 5 دقائق مرة واحدة يوميًا.</string>
     <string name="focus_since">تركيز منذ %1$s</string>
     <string name="q_change">تغيير</string>
     <string name="extra_btn">أضف %1$d دقائق أخرى</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">التحديد بالعمر</string>
     <string name="err_life_end">أدخل تاريخًا بعد اليوم</string>
     <string name="tut6_reset">العودة إلى المقترح</string>
+    <string name="tut_more_night_title">تطبيقات وقت الراحة</string>
+    <string name="tut_more_night">اختر تطبيقات تُفتح حتى في وقت الراحة الليلي.\nالهاتف والكاميرا يعملان دائمًا.\nلا يمكن اختيار الألعاب.</string>
+    <string name="camera">الكاميرا</string>
+    <string name="na_title">تطبيقات تعمل في وقت الراحة الليلي</string>
+    <string name="na_desc">اختر تطبيقات قد تحتاجها فجأة في المساء (الدفع، المواصلات، الخرائط…). الهاتف والكاميرا يعملان دائمًا. لا يمكن اختيار الألعاب. للإضافة أثناء وقت الراحة، اكتب سببًا أو حُلّ مسألة حسابية.</string>
+    <string name="na_add">إضافة تطبيق</string>
+    <string name="na_none">لا توجد تطبيقات غير الهاتف والكاميرا</string>
+    <string name="na_game">لا يمكن اختيار الألعاب</string>
+    <string name="na_why">لماذا تحتاج هذا التطبيق الآن؟</string>
+    <string name="na_why_hint">مثال: دفع حصتي من الفاتورة</string>
+    <string name="na_confirm">إضافة وفتح</string>
 </resources>

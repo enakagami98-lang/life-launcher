@@ -44,6 +44,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -86,7 +87,9 @@ fun isDefaultHome(context: Context): Boolean {
  */
 @Composable
 fun TutorialScreen(store: Store, apps: List<AppInfo>, onFinish: () -> Unit) {
-    var step by remember { mutableIntStateOf(0) }
+    // 途中でアプリが作り直されても（ホームアプリに設定した直後など）、続きのページから出す
+    var step by remember { mutableIntStateOf(store.tutorialStep.coerceIn(0, STEPS - 1)) }
+    LaunchedEffect(step) { store.saveTutorialStep(step) }
     BackHandler(enabled = step > 0) { step-- }
 
     // 4・5・6で選んだもの（「次へ」で保存する）
@@ -389,19 +392,21 @@ private fun ColumnScope.StepWidgets(on: MutableList<String>) {
 private fun StepDaily() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         // 文字を小さくしてまで1行にはしない（2026-11-12 ユーザーの判断）。入らなければ2行に分かれてよい
+        // 「使いたいものだけ使えば大丈夫です」（tut_more_body）は 2026-12-14 にユーザーの指示で消した
         Title(R.string.tut_more_title)
-        Body(R.string.tut_more_body)
+        // 並び（2026-12-14 に整理）：スマホを開く・使う時間の制限 → 夜・集中 → 毎日の記録（習慣・目標とタスク・日めくり・日記・言葉）
         listOf(
             R.string.tut_more_ask_title to R.string.tut_more_ask,
             R.string.tut_more_limit_title to R.string.tut_more_limit,
-            R.string.page_habits to R.string.tut_more_habits,
             R.string.tut_more_block_title to R.string.tut_more_block,
+            R.string.tut_more_night_title to R.string.tut_more_night,
             R.string.w_focus to R.string.tut_more_focus,
             R.string.tut_more_memo_title to R.string.tut_more_memo,
-            R.string.w_journal to R.string.tut_more_journal,
-            R.string.w_quote to R.string.tut_more_quote,
+            R.string.page_habits to R.string.tut_more_habits,
             R.string.page_tasks to R.string.tut_more_tasks,
             R.string.tut_more_tear_title to R.string.tut_more_tear,
+            R.string.w_journal to R.string.tut_more_journal,
+            R.string.w_quote to R.string.tut_more_quote,
         ).forEach { (name, desc) ->
             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).card().padding(16.dp)) {
                 Text(stringResource(name), color = Blue, fontSize = 15.sp, fontWeight = FontWeight.Bold)

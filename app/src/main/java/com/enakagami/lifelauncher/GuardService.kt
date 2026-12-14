@@ -165,7 +165,7 @@ class GuardService : Service() {
         if (pkg == null || pkg == packageName) { hideBar(); return }
 
         // 使えない時間帯
-        if (Guard.activeLock() != null && isBlockable(pkg)) {
+        if (Guard.activeLock() != null && isBlockable(pkg) && !Guard.nightAllows(pkg)) {
             hideBar(); openLauncher(pkg, "lock"); return
         }
         // アプリごとの使えない時間（例：朝はゲームを開けない）
@@ -193,10 +193,10 @@ class GuardService : Service() {
     private fun simpleCheck(dt: Long) {
         val now = System.currentTimeMillis()
         if (Guard.launcherResumed) { hideBar(); return }
-        // 使えない時間帯：電話中・電話を許した直後以外は、何を開いてもホームに戻す
+        // 使えない時間帯：電話中・電話を許した直後・おやすみの画面から開いたアプリ（使えるアプリ・カメラ）以外は、何を開いてもホームに戻す
         if (Guard.activeLock() != null) {
             hideBar()
-            if (!inCall() && now > Guard.allowUntil) openLauncher(null, "lock")
+            if (!inCall() && now > Guard.allowUntil && Guard.focusOpened == null) openLauncher(null, "lock")
             return
         }
         val pkg = Guard.currentPkg ?: run { hideBar(); return }
@@ -226,7 +226,8 @@ class GuardService : Service() {
     /** 電話・設定・このアプリ以外の「ホームから開けるアプリ」は、使えない時間帯に閉じる */
     private fun isBlockable(pkg: String): Boolean = launchable.getOrPut(pkg) {
         val dialer = runCatching { getSystemService(TelecomManager::class.java).defaultDialerPackage }.getOrNull()
-        pkg != dialer && pkg != "com.android.settings" && pkg != packageName &&
+        // カメラはいつでも開ける（2026-12-14 ユーザーの依頼）
+        pkg != dialer && pkg != "com.android.settings" && pkg != packageName && pkg !in cameraPackages(this) &&
             packageManager.getLaunchIntentForPackage(pkg) != null
     }
 

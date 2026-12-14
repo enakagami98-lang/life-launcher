@@ -281,13 +281,13 @@
     <string name="tut2_body">Masukkan tanggal lahir dan sampai usia berapa Anda ingin hidup.\nSisa hari akan tampil di layar utama.</string>
     <string name="tut2_result">Inilah hari yang tersisa untukmu. Jadikan hari ini berarti.</string>
     <string name="tut3_title">Buat layar ini selalu muncul</string>
-    <string name="tut3_body">Anda akan melihat sisa hari setiap kali membuka kunci ponsel.\n\nKetuk tombol, pilih \"Loosen\", lalu ketuk \"Setel sebagai default\".</string>
+    <string name="tut3_body">Setiap kali membuka kunci ponsel,\nAnda akan melihat sisa hari Anda.\n\nKetuk tombol, pilih \"Loosen\", lalu ketuk \"Setel sebagai default\".</string>
     <string name="tut3_button">Jadikan layar utama</string>
     <string name="tut3_ok">Loosen sudah jadi layar utama</string>
     <string name="tut4_title">Pilih aplikasi yang sering dipakai</string>
     <string name="tut4_body">Aplikasi ini ada di bagian bawah layar utama.\nPilih yang benar-benar perlu saja, sekitar 5 paling banyak.</string>
     <string name="tut5_title">Pilih aplikasi yang terlalu sering dipakai</string>
-    <string name="tut5_body">Aplikasi ini membuat Anda menunggu sebentar dan memilih berapa lama memakainya. Jika batas harian habis, aplikasi tidak bisa dibuka.</string>
+    <string name="tut5_body">Sebelum membuka aplikasi ini, Anda menentukan berapa menit akan memakainya. Jika batas harian habis, aplikasi tidak bisa dibuka.</string>
     <string name="tut5_limit">Batas harian</string>
     <string name="tut5_perm">Batas waktu butuh dua izin ini</string>
     <string name="tut6_title">Pilih info di layar utama</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">Ditampilkan hari ini</string>
     <string name="tut_more_title">Hal lain yang bisa dilakukan</string>
     <string name="tut_more_body">Pakai yang Anda suka saja.</string>
-    <string name="tut_more_journal">Di hari Anda mau, catat apa yang terjadi dan hal yang baik.</string>
+    <string name="tut_more_journal">Catat kejadian dan hal baik hari itu.</string>
     <string name="tut_more_quote">Simpan kata-kata favorit, dan satu muncul di layar utama setiap hari. Ketuk \"Ganti\" untuk melihat yang lain.</string>
-    <string name="tut_more_tasks">Diurutkan menurut tenggat. Pagi hari, Anda bisa menambah tugas hari ini setelah tujuan.</string>
+    <string name="tut_more_tasks">Diurutkan dari tenggat terdekat.\nYang belum dicentang pindah ke besok.</string>
     <string name="tut_more_tear_title">Kalender harian</string>
-    <string name="tut_more_tear">Saat menambah tujuan atau tugas pertama hari itu, kalender dibalik dan sisa hari berkurang satu.</string>
+    <string name="tut_more_tear">Saat memasukkan target atau tugas pertama hari itu,\nkalender berganti dan sisa hari berkurang satu.</string>
     <string name="goal_hint">mis. lewat jalan yang berbeda dari biasanya</string>
     <string name="habits_reset">Centang hilang setiap hari pukul 0:00. Angka di kanan adalah jumlah hari berturut-turut.</string>
     <string name="s_pages">Halaman yang ditampilkan</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">Fokus terbaru</string>
     <string name="focus_desc">Setelah dimulai, hanya panggilan dan aplikasi yang diizinkan yang bisa dibuka sampai Anda selesai. Menampilkan lama fokus dan dicatat setiap hari.</string>
     <string name="dur_h">%1$d jam</string>
-    <string name="tut_more_habits">Centang kebiasaan untuk melihat runtutan. Atur jam untuk diingatkan kalau lupa.</string>
-    <string name="tut_more_focus">Selama aktif, hanya panggilan dan aplikasi pilihan yang bisa dipakai. Menampilkan lama fokus Anda.</string>
+    <string name="tut_more_habits">Centang kebiasaan untuk melihat hari berturut-turut.\nAtur jam agar diberi notifikasi jika lupa.</string>
+    <string name="tut_more_focus">Setelah dimulai, hanya aplikasi pilihan Anda yang bisa dibuka.\nJuga ditampilkan berapa menit sudah berlalu.\nWaktu fokus bisa dihentikan kapan saja.</string>
     <string name="tut7_pages">Sembunyikan halaman yang tidak dipakai di \"Halaman yang ditampilkan\" di Pengaturan (⚙).</string>
     <string name="ask_q1_hint">mis. Di kereta</string>
     <string name="ask_q2_hint">mis. Cek jam kumpul besok</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">Ke depannya</string>
     <string name="pay_future_body">Waktunya belum ditentukan, tetapi kami berencana membuat semua fitur berbayar (sekitar 20 dolar per tahun). Bagi yang terus memakai Loosen mulai sekarang, tahun pertama setengah harga.</string>
     <string name="tut_more_ask_title">Jeda sebelum membuka</string>
-    <string name="tut_more_ask">Sebelum memakai ponsel, tulis alasan membukanya atau selesaikan satu soal hitungan. Aktifkan di Kondisi atau Setelan.</string>
+    <string name="tut_more_ask">Sebelum memakai ponsel, tulis alasannya\natau kerjakan satu perkalian 2 digit.\nAktifkan di Kondisi atau Pengaturan.</string>
     <string name="memo_hint">Catat yang terlintas (ditampilkan saat selesai)</string>
     <string name="memo_title_night">Catatan dari semalam</string>
     <string name="memo_title_focus">Catatan saat fokus</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">Ditampilkan dengan ukuran dan pemenggalan baris yang sama seperti di layar utama.</string>
     <string name="q_text_hint">Kata-kata yang membekas</string>
     <string name="tut_more_block_title">Jam terkunci per aplikasi</string>
-    <string name="tut_more_block">Tekan lama aplikasi untuk memblokirnya di jam tertentu setiap hari. Mis.: tanpa game di pagi hari.</string>
+    <string name="tut_more_block">Tekan lama aplikasi di daftar\nuntuk memblokirnya pada jam tertentu setiap hari.\nContoh: tidak main game pukul 23.00–07.00.</string>
     <string name="vocab_title">Jawab satu kartu untuk membuka</string>
     <string name="vocab_sub_flip">Ingat jawabannya, lalu ketuk \"Lihat jawaban\" untuk memeriksa.</string>
     <string name="vocab_show">Lihat jawaban</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">Batalkan perubahan</string>
     <string name="lp_remove_sub">Berlaku mulai besok</string>
     <string name="tut_more_limit_title">Mengubah batas waktu</string>
-    <string name="tut_more_limit">Menaikkan atau menghapus batas berlaku besok; menurunkan berlaku sekarang. Sekali sehari, bisa tambah 5 menit saat batas habis.</string>
+    <string name="tut_more_limit">Menaikkan atau mematikan batas berlaku mulai besok.\nMenurunkan batas berlaku hari itu juga.\nSetelah habis, bisa diperpanjang 5 menit sekali sehari.</string>
     <string name="focus_since">Fokus sejak %1$s</string>
     <string name="q_change">Ganti</string>
     <string name="extra_btn">Tambah %1$d menit lagi</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">Atur dengan usia</string>
     <string name="err_life_end">Masukkan tanggal setelah hari ini</string>
     <string name="tut6_reset">Kembali ke rekomendasi</string>
+    <string name="tut_more_night_title">Aplikasi untuk waktu istirahat</string>
+    <string name="tut_more_night">Pilih aplikasi yang tetap bisa dibuka saat waktu istirahat malam.\nTelepon dan kamera selalu bisa.\nGame tidak bisa dipilih.</string>
+    <string name="camera">Kamera</string>
+    <string name="na_title">Aplikasi saat waktu istirahat malam</string>
+    <string name="na_desc">Pilih aplikasi yang mungkin mendadak perlu malam hari (pembayaran, transportasi, peta…). Telepon dan kamera selalu bisa. Game tidak bisa dipilih. Untuk menambah saat waktu istirahat, tulis alasan atau kerjakan satu soal hitung.</string>
+    <string name="na_add">Tambah aplikasi</string>
+    <string name="na_none">Tidak ada aplikasi selain telepon dan kamera</string>
+    <string name="na_game">Game tidak bisa dipilih</string>
+    <string name="na_why">Mengapa Anda perlu aplikasi ini sekarang?</string>
+    <string name="na_why_hint">Contoh: bayar bagian tagihan saya</string>
+    <string name="na_confirm">Tambah dan buka</string>
 </resources>

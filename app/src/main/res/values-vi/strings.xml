@@ -281,13 +281,13 @@
     <string name="tut2_body">Nhập ngày sinh và bạn muốn sống đến bao nhiêu tuổi.\nSố ngày còn lại sẽ hiện trên màn hình chính.</string>
     <string name="tut2_result">Đây là số ngày bạn còn lại. Hãy sống trọn vẹn hôm nay.</string>
     <string name="tut3_title">Để màn hình này luôn hiện ra</string>
-    <string name="tut3_body">Mỗi lần mở khóa, bạn sẽ thấy số ngày còn lại.\n\nChạm nút, chọn \"Loosen\" rồi chạm \"Đặt làm mặc định\".</string>
+    <string name="tut3_body">Mỗi lần mở khóa điện thoại,\nbạn sẽ thấy số ngày còn lại.\n\nNhấn nút, chọn \"Loosen\", rồi nhấn \"Đặt làm mặc định\".</string>
     <string name="tut3_button">Đặt làm màn hình chính</string>
     <string name="tut3_ok">Loosen đã là màn hình chính</string>
     <string name="tut4_title">Chọn ứng dụng hay dùng</string>
     <string name="tut4_body">Các ứng dụng này nằm ở cuối màn hình chính.\nChỉ chọn thứ thật sự cần, tối đa khoảng 5.</string>
     <string name="tut5_title">Chọn ứng dụng bạn dùng quá nhiều</string>
-    <string name="tut5_body">Các ứng dụng này bắt bạn chờ một chút và chọn dùng bao lâu. Hết giới hạn trong ngày thì không mở được.</string>
+    <string name="tut5_body">Trước khi mở các ứng dụng này, bạn quyết định sẽ dùng bao nhiêu phút. Khi hết giới hạn trong ngày, chúng sẽ không mở được.</string>
     <string name="tut5_limit">Giới hạn mỗi ngày</string>
     <string name="tut5_perm">Giới hạn thời gian cần hai quyền này</string>
     <string name="tut6_title">Chọn thông tin hiện trên màn hình chính</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">Đang hiện hôm nay</string>
     <string name="tut_more_title">Những việc khác bạn có thể làm</string>
     <string name="tut_more_body">Chỉ dùng những gì bạn thích.</string>
-    <string name="tut_more_journal">Những ngày muốn viết, hãy ghi lại chuyện đã xảy ra và điều tốt đẹp.</string>
+    <string name="tut_more_journal">Ghi lại những gì đã xảy ra và điều tốt đẹp trong ngày.</string>
     <string name="tut_more_quote">Lưu những câu bạn thích, mỗi ngày một câu hiện trên màn hình chính. Chạm \"Đổi\" để xem câu khác.</string>
-    <string name="tut_more_tasks">Sắp xếp theo hạn chót. Buổi sáng, sau mục tiêu, bạn có thể thêm việc hôm nay.</string>
+    <string name="tut_more_tasks">Sắp xếp theo hạn gần nhất.\nViệc chưa đánh dấu sẽ chuyển sang ngày mai.</string>
     <string name="tut_more_tear_title">Lịch xé</string>
-    <string name="tut_more_tear">Khi thêm mục tiêu hoặc việc đầu tiên trong ngày, lịch lật trang và số ngày còn lại giảm một.</string>
+    <string name="tut_more_tear">Khi bạn nhập mục tiêu hoặc việc đầu tiên trong ngày,\nlịch lật sang trang và số ngày còn lại giảm 1.</string>
     <string name="goal_hint">vd: đi một con đường khác mọi ngày</string>
     <string name="habits_reset">Dấu tích được xóa mỗi ngày lúc 0:00. Số bên phải là số ngày liên tiếp.</string>
     <string name="s_pages">Trang hiển thị</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">Tập trung gần đây</string>
     <string name="focus_desc">Khi bắt đầu, chỉ mở được cuộc gọi và các ứng dụng được phép cho đến khi kết thúc. Hiển thị bạn đã tập trung bao lâu và ghi lại mỗi ngày.</string>
     <string name="dur_h">%1$d giờ</string>
-    <string name="tut_more_habits">Đánh dấu thói quen để xem chuỗi ngày. Đặt giờ để được nhắc khi quên.</string>
-    <string name="tut_more_focus">Khi đang bật, chỉ dùng được cuộc gọi và ứng dụng đã chọn. Hiển thị bạn đã tập trung bao lâu.</string>
+    <string name="tut_more_habits">Đánh dấu thói quen để xem chuỗi ngày liên tiếp.\nĐặt giờ để nhận thông báo khi bạn quên.</string>
+    <string name="tut_more_focus">Khi bắt đầu, chỉ mở được các ứng dụng bạn đã chọn.\nCũng hiển thị đã trôi qua bao nhiêu phút.\nBạn có thể dừng giờ tập trung bất cứ lúc nào.</string>
     <string name="tut7_pages">Ẩn những trang không dùng trong \"Trang hiển thị\" ở Cài đặt (⚙).</string>
     <string name="ask_q1_hint">vd: Đang đi tàu</string>
     <string name="ask_q2_hint">vd: Xem giờ hẹn ngày mai</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">Sắp tới</string>
     <string name="pay_future_body">Chưa có thời điểm cụ thể, nhưng chúng tôi dự định thu phí tất cả tính năng (khoảng 20 đô la mỗi năm). Ai tiếp tục dùng Loosen từ bây giờ sẽ được giảm nửa giá năm đầu.</string>
     <string name="tut_more_ask_title">Khoảng dừng trước khi mở</string>
-    <string name="tut_more_ask">Trước khi dùng điện thoại, viết lý do mở máy hoặc giải một phép tính. Bật ở Tình trạng hoặc Cài đặt.</string>
+    <string name="tut_more_ask">Trước khi dùng điện thoại, hãy viết lý do sử dụng\nhoặc giải một phép nhân 2 chữ số.\nBật trong Thể trạng hoặc Cài đặt.</string>
     <string name="memo_hint">Ghi lại điều chợt nghĩ ra (hiện khi kết thúc)</string>
     <string name="memo_title_night">Ghi chú đêm qua</string>
     <string name="memo_title_focus">Ghi chú lúc tập trung</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">Hiển thị cùng cỡ chữ và cùng chỗ xuống dòng như trên màn hình chính.</string>
     <string name="q_text_hint">Lời nói đọng lại trong bạn</string>
     <string name="tut_more_block_title">Giờ bị chặn cho từng ứng dụng</string>
-    <string name="tut_more_block">Nhấn giữ ứng dụng để chặn vào giờ cố định mỗi ngày. Vd: không chơi game buổi sáng.</string>
+    <string name="tut_more_block">Nhấn giữ một ứng dụng trong danh sách\nđể chặn nó vào giờ cố định mỗi ngày.\nVí dụ: không chơi game từ 23h đến 7h.</string>
     <string name="vocab_title">Trả lời một thẻ để dùng</string>
     <string name="vocab_sub_flip">Nhớ ra đáp án rồi chạm \"Xem đáp án\" để kiểm tra.</string>
     <string name="vocab_show">Xem đáp án</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">Hủy thay đổi</string>
     <string name="lp_remove_sub">Có hiệu lực từ ngày mai</string>
     <string name="tut_more_limit_title">Khi đổi giới hạn thời gian</string>
-    <string name="tut_more_limit">Tăng hoặc bỏ giới hạn có hiệu lực từ mai; giảm thì ngay. Mỗi ngày một lần, có thể thêm 5 phút khi đã dùng hết.</string>
+    <string name="tut_more_limit">Tăng hoặc tắt giới hạn có hiệu lực từ hôm sau.\nGiảm giới hạn có hiệu lực ngay trong ngày.\nKhi dùng hết, có thể thêm 5 phút mỗi ngày một lần.</string>
     <string name="focus_since">Tập trung từ %1$s</string>
     <string name="q_change">Đổi</string>
     <string name="extra_btn">Thêm %1$d phút</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">Đặt theo tuổi</string>
     <string name="err_life_end">Hãy nhập một ngày sau hôm nay</string>
     <string name="tut6_reset">Trở về mặc định đề xuất</string>
+    <string name="tut_more_night_title">Ứng dụng dùng trong giờ nghỉ</string>
+    <string name="tut_more_night">Chọn ứng dụng mở được cả trong giờ nghỉ ngơi ban đêm.\nĐiện thoại và máy ảnh luôn dùng được.\nKhông thể chọn game.</string>
+    <string name="camera">Máy ảnh</string>
+    <string name="na_title">Ứng dụng dùng được trong giờ nghỉ ban đêm</string>
+    <string name="na_desc">Chọn ứng dụng có thể cần gấp vào buổi tối (thanh toán, đi lại, bản đồ…). Điện thoại và máy ảnh luôn dùng được. Không thể chọn game. Nếu thêm trong giờ nghỉ, hãy viết lý do hoặc giải một phép tính.</string>
+    <string name="na_add">Thêm ứng dụng</string>
+    <string name="na_none">Không có ứng dụng nào ngoài điện thoại và máy ảnh</string>
+    <string name="na_game">Không thể chọn game</string>
+    <string name="na_why">Vì sao bây giờ bạn cần ứng dụng này?</string>
+    <string name="na_why_hint">Ví dụ: trả phần tiền ăn của mình</string>
+    <string name="na_confirm">Thêm và mở</string>
 </resources>

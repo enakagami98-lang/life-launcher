@@ -121,6 +121,7 @@ object Guard {
         morningTasksOn = prefs.getBoolean("morningTasks", true)
         taskStepDay = prefs.getString("taskStepDay", "")!!
         focusQuiet = prefs.getBoolean("focusQuiet", true)
+        JSONArray(prefs.getString("nightApps", "[]")).let { a -> for (i in 0 until a.length()) nightApps.add(a.getString(i)) }
         memos["night"] = prefs.getString("memo_night", "")!!
         memos["focus"] = prefs.getString("memo_focus", "")!!
         JSONArray(prefs.getString("unlockLogs", "[]")).let { a ->
@@ -219,6 +220,24 @@ object Guard {
         night.activeAt(now) -> R.string.lock_night to minutesText(night.end)
         else -> null
     }
+
+    // ---- おやすみ時間でも使えるアプリ（2026-12-14） ----
+    /**
+     * 急な飲み会などで、夜も割り勘・乗換・地図だけは使いたいときのためのリスト（パッケージ名）。
+     * ユーザーと相談して決めたルール：
+     * - 足すとすぐ使える。ただし、おやすみ時間の最中に足すときは、理由を書くか算数を1問解いてから（NightApps.kt）
+     * - ゲーム（アプリの種類が「ゲーム」）は足せない。外すのはいつでもすぐ
+     * 電話とカメラはこのリストに関係なく、いつでも使える（GuardService.isBlockable）
+     */
+    val nightApps = mutableStateListOf<String>()
+
+    fun setNightApp(pkg: String, on: Boolean) {
+        nightApps.remove(pkg)
+        if (on) nightApps.add(pkg)
+        prefs.edit().putString("nightApps", JSONArray(nightApps.toList()).toString()).apply()
+    }
+
+    fun nightAllows(pkg: String) = pkg in nightApps
 
     // ---- 使用時間 ----
     fun isLimited(pkg: String): Boolean { applyPendingLimits(); return limits.containsKey(pkg) }
@@ -664,7 +683,7 @@ object Guard {
     val focusApps = mutableStateListOf<String>()
     /** これまでの集中（開始, 終了）。途中でやめたら終了をその時刻に書き換える。AI の分析用 */
     val focusLog = mutableStateListOf<Pair<Long, Long>>()
-    /** 簡易モード（使用状況の許可なし）用：集中の画面から開いた「使えるアプリ」。ホームに戻ったら null */
+    /** 簡易モード（使用状況の許可なし）用：集中の画面・おやすみ時間の画面から開いた「使えるアプリ」（カメラも）。ホームに戻ったら null */
     var focusOpened: String? = null
 
     private fun loadFocus() {

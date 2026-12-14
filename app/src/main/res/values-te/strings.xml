@@ -281,13 +281,13 @@
     <string name="tut2_body">మీ పుట్టినరోజు, ఎన్నేళ్ల వరకు జీవించాలనుకుంటున్నారో ఇవ్వండి.\nహోమ్ స్క్రీన్‌పై మిగిలిన రోజులు కనిపిస్తాయి.</string>
     <string name="tut2_result">ఇవే మీకు మిగిలిన రోజులు. ఈ రోజును విలువైనదిగా చేసుకోండి.</string>
     <string name="tut3_title">ఈ స్క్రీన్ ఎప్పుడూ కనిపించేలా చేయండి</string>
-    <string name="tut3_body">ఫోన్ అన్‌లాక్ చేసిన ప్రతిసారీ మిగిలిన రోజులు కనిపిస్తాయి.\n\nబటన్ నొక్కి, \"Loosen\" ఎంచుకుని, \"డిఫాల్ట్‌గా సెట్ చేయి\" నొక్కండి.</string>
+    <string name="tut3_body">ఫోన్ అన్‌లాక్ చేసిన ప్రతిసారీ\nమిగిలిన రోజులు కనిపిస్తాయి.\n\nబటన్ నొక్కి, \"Loosen\" ఎంచుకుని, \"డిఫాల్ట్‌గా సెట్ చేయి\" నొక్కండి.</string>
     <string name="tut3_button">హోమ్ యాప్‌గా సెట్ చేయి</string>
     <string name="tut3_ok">Loosen ఇప్పుడు మీ హోమ్ యాప్</string>
     <string name="tut4_title">ఎక్కువగా వాడే యాప్‌లను ఎంచుకోండి</string>
     <string name="tut4_body">ఈ యాప్‌లు హోమ్ స్క్రీన్ కింద ఉంటాయి.\nనిజంగా అవసరమైనవే, గరిష్టంగా సుమారు 5 ఎంచుకోండి.</string>
     <string name="tut5_title">అతిగా వాడే యాప్‌లను ఎంచుకోండి</string>
-    <string name="tut5_body">ఎంచుకున్న యాప్‌లు తెరవడానికి ముందు కొంచెం ఆగి, ఎన్ని నిమిషాలు వాడాలో నిర్ణయించాలి. రోజువారీ పరిమితి అయిపోతే తెరుచుకోవు.</string>
+    <string name="tut5_body">ఈ యాప్‌లను తెరవడానికి ముందు ఎన్ని నిమిషాలు వాడాలో నిర్ణయిస్తారు. రోజువారీ పరిమితి అయిపోతే అవి తెరుచుకోవు.</string>
     <string name="tut5_limit">రోజువారీ పరిమితి</string>
     <string name="tut5_perm">సమయ పరిమితికి ఈ రెండు అనుమతులు అవసరం</string>
     <string name="tut6_title">హోమ్ స్క్రీన్‌పై ఏం చూపాలో ఎంచుకోండి</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">ఈరోజు చూపిస్తోంది</string>
     <string name="tut_more_title">ఇంకా చేయగలిగేవి</string>
     <string name="tut_more_body">నచ్చినవే వాడితే చాలు.</string>
-    <string name="tut_more_journal">రాయాలనిపించిన రోజు, ఏం జరిగిందో, ఏది బాగుందో రాసుకోండి.</string>
+    <string name="tut_more_journal">ఆ రోజు ఏమి జరిగిందో, ఏది బాగుందో రాసుకోవచ్చు.</string>
     <string name="tut_more_quote">ఇష్టమైన మాటలు సేవ్ చేస్తే, రోజూ ఒకటి హోమ్ స్క్రీన్‌పై వస్తుంది. వేరేది చూడాలంటే \"మార్చు\" నొక్కండి.</string>
-    <string name="tut_more_tasks">గడువు ప్రకారం వరుసలో ఉంటాయి. ఉదయం లక్ష్యం తర్వాత ఈ రోజు పనులు జోడించవచ్చు.</string>
+    <string name="tut_more_tasks">దగ్గరి గడువు క్రమంలో ఉంటాయి.\nటిక్ పెట్టనివి రేపటికి వెళ్తాయి.</string>
     <string name="tut_more_tear_title">రోజువారీ క్యాలెండర్</string>
-    <string name="tut_more_tear">ఆ రోజు మొదటి లక్ష్యం లేదా పని జోడించగానే క్యాలెండర్ పేజీ తిరిగి, మిగిలిన రోజులు ఒకటి తగ్గుతాయి.</string>
+    <string name="tut_more_tear">రోజులో మొదటి లక్ష్యం లేదా పని రాస్తే\nక్యాలెండర్ పేజీ తిరిగి మిగిలిన రోజులు ఒకటి తగ్గుతాయి.</string>
     <string name="goal_hint">ఉదా: ఎప్పటికంటే వేరే దారిలో నడవడం</string>
     <string name="habits_reset">టిక్‌లు ప్రతిరోజూ 0:00కి తొలగిపోతాయి. కుడివైపు సంఖ్య వరుసగా ఎన్ని రోజులు అనేది.</string>
     <string name="s_pages">చూపించే పేజీలు</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">ఇటీవలి ఫోకస్</string>
     <string name="focus_desc">ప్రారంభించాక, ముగించే వరకు కాల్స్, అనుమతించిన యాప్‌లు మాత్రమే తెరుచుకుంటాయి. ఎంతసేపు ఫోకస్ చేశారో చూపిస్తుంది, ప్రతిరోజూ నమోదవుతుంది.</string>
     <string name="dur_h">%1$d గం</string>
-    <string name="tut_more_habits">అలవాట్లకు టిక్ పెట్టి వరుస రోజులు చూడండి. సమయం పెడితే మర్చిపోయినప్పుడు గుర్తుచేస్తుంది.</string>
-    <string name="tut_more_focus">ఆన్‌లో ఉన్నంతసేపు కాల్స్, ఎంచుకున్న యాప్‌లు మాత్రమే పనిచేస్తాయి. ఎంతసేపు ఫోకస్ చేశారో చూపిస్తుంది.</string>
+    <string name="tut_more_habits">అలవాటుకు టిక్ పెడితే వరుస రోజులు కనిపిస్తాయి.\nసమయం పెడితే మరచిపోయినప్పుడు నోటిఫికేషన్ వస్తుంది.</string>
+    <string name="tut_more_focus">ప్రారంభించాక మీరు ఎంచుకున్న యాప్‌లు మాత్రమే తెరుచుకుంటాయి.\nఎన్ని నిమిషాలు గడిచాయో కూడా చూపిస్తుంది.\nఫోకస్ సమయాన్ని ఎప్పుడైనా ఆపవచ్చు.</string>
     <string name="tut7_pages">వాడని పేజీలను సెట్టింగ్స్ (⚙) లోని \"చూపించే పేజీలు\"లో దాచండి.</string>
     <string name="ask_q1_hint">ఉదా: రైలులో ఉన్నాను</string>
     <string name="ask_q2_hint">ఉదా: రేపటి కలిసే సమయం చూడాలి</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">ముందు ఏమిటి</string>
     <string name="pay_future_body">సమయం ఇంకా నిర్ణయించలేదు, కానీ అన్ని ఫీచర్లను చెల్లింపుతో (సంవత్సరానికి సుమారు 20 డాలర్లు) చేయాలని అనుకుంటున్నాం. ఇప్పటినుంచి వాడుతూ ఉండేవారికి మొదటి సంవత్సరం సగం ధర.</string>
     <string name="tut_more_ask_title">తెరవడానికి ముందు ఒక విరామం</string>
-    <string name="tut_more_ask">ఫోన్ వాడే ముందు తెరిచే కారణం రాయండి లేదా ఒక లెక్క చేయండి. \"స్థితి\" లేదా సెట్టింగ్స్‌లో ఆన్ చేయండి.</string>
+    <string name="tut_more_ask">ఫోన్ వాడే ముందు కారణం రాయండి\nలేదా రెండంకెల గుణకారం ఒకటి చేయండి.\n\"స్థితి\" లేదా సెట్టింగ్స్‌లో ఆన్ చేయండి.</string>
     <string name="memo_hint">గుర్తొచ్చింది రాసుకోండి (ముగిశాక చూపిస్తాం)</string>
     <string name="memo_title_night">రాత్రి నోట్</string>
     <string name="memo_title_focus">ఏకాగ్రత సమయపు నోట్</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">హోమ్ స్క్రీన్‌లో లాగే అదే పరిమాణంలో, అదే లైన్ విరామాలతో కనిపిస్తుంది.</string>
     <string name="q_text_hint">మనసులో నిలిచిన మాటలు</string>
     <string name="tut_more_block_title">ప్రతి యాప్‌కు నిషేధ సమయం</string>
-    <string name="tut_more_block">యాప్‌ను నొక్కి పట్టి, ప్రతిరోజూ నిర్ణీత సమయంలో దాన్ని ఆపవచ్చు. ఉదా.: ఉదయం గేమ్స్ వద్దు.</string>
+    <string name="tut_more_block">జాబితాలో యాప్‌ను నొక్కి పట్టుకోండి\nరోజూ నిర్ణీత సమయంలో తెరుచుకోకుండా చేయవచ్చు.\nఉదా.: రాత్రి 11 నుంచి ఉదయం 7 వరకు గేమ్‌లు వద్దు.</string>
     <string name="vocab_title">వాడడానికి ఒక కార్డుకు జవాబు ఇవ్వండి</string>
     <string name="vocab_sub_flip">జవాబు గుర్తు చేసుకుని, తనిఖీ చేయడానికి \"జవాబు చూడండి\" నొక్కండి.</string>
     <string name="vocab_show">జవాబు చూడండి</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">మార్పు రద్దు చేయి</string>
     <string name="lp_remove_sub">రేపటి నుంచి అమలవుతుంది</string>
     <string name="tut_more_limit_title">సమయ పరిమితులు మార్చేటప్పుడు</string>
-    <string name="tut_more_limit">పరిమితి పెంచడం లేదా తీసేయడం రేపటి నుంచి, తగ్గించడం వెంటనే. పరిమితి అయిపోయిన రోజు ఒక్కసారి 5 నిమిషాలు పొడిగించవచ్చు.</string>
+    <string name="tut_more_limit">పరిమితిని పెంచడం లేదా ఆపడం మరుసటి రోజు నుంచి.\nతగ్గించడం అదే రోజు అమలవుతుంది.\nఅయిపోయాక రోజుకు ఒకసారి 5 నిమిషాలు పొడిగించవచ్చు.</string>
     <string name="focus_since">%1$s నుంచి ఫోకస్‌లో</string>
     <string name="q_change">మార్చు</string>
     <string name="extra_btn">మరో %1$d నిమిషాలు పొడిగించు</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">వయస్సుతో నిర్ణయించు</string>
     <string name="err_life_end">ఈ రోజు తర్వాతి తేదీని ఇవ్వండి</string>
     <string name="tut6_reset">సూచించిన వాటికి తిరిగి వెళ్లు</string>
+    <string name="tut_more_night_title">విశ్రాంతి సమయంలో యాప్‌లు</string>
+    <string name="tut_more_night">రాత్రి విశ్రాంతి సమయంలోనూ తెరవగల యాప్‌లను ఎంచుకోండి.\nఫోన్, కెమెరా ఎప్పుడూ పనిచేస్తాయి.\nగేమ్‌లను ఎంచుకోలేరు.</string>
+    <string name="camera">కెమెరా</string>
+    <string name="na_title">రాత్రి విశ్రాంతి సమయంలో వాడగల యాప్‌లు</string>
+    <string name="na_desc">సాయంత్రం అకస్మాత్తుగా అవసరమయ్యే యాప్‌లు ఎంచుకోండి (చెల్లింపు, ప్రయాణం, మ్యాప్…). ఫోన్, కెమెరా ఎప్పుడూ పనిచేస్తాయి. గేమ్‌లను ఎంచుకోలేరు. విశ్రాంతి సమయంలో జోడించాలంటే కారణం రాయండి లేదా ఒక లెక్క చేయండి.</string>
+    <string name="na_add">యాప్ జోడించు</string>
+    <string name="na_none">ఫోన్, కెమెరా తప్ప యాప్‌లు లేవు</string>
+    <string name="na_game">గేమ్‌లను ఎంచుకోలేరు</string>
+    <string name="na_why">ఇప్పుడు ఈ యాప్ ఎందుకు అవసరం?</string>
+    <string name="na_why_hint">ఉదా.: బిల్లులో నా వాటా చెల్లించడం</string>
+    <string name="na_confirm">జోడించి తెరువు</string>
 </resources>

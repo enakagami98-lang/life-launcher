@@ -281,13 +281,13 @@
     <string name="tut2_body">ใส่วันเกิดและอายุที่อยากมีชีวิตถึง\nจำนวนวันที่เหลือจะแสดงบนหน้าหลัก</string>
     <string name="tut2_result">นี่คือวันที่คุณเหลืออยู่ ใช้วันนี้ให้มีค่าที่สุด</string>
     <string name="tut3_title">ให้หน้านี้ขึ้นมาทุกครั้ง</string>
-    <string name="tut3_body">ทุกครั้งที่ปลดล็อก คุณจะเห็นจำนวนวันที่เหลือ\n\nแตะปุ่ม เลือก \"Loosen\" แล้วแตะ \"ตั้งเป็นค่าเริ่มต้น\"</string>
+    <string name="tut3_body">ทุกครั้งที่ปลดล็อก\nคุณจะเห็นจำนวนวันที่เหลือ\n\nแตะปุ่ม เลือก \"Loosen\" แล้วแตะ \"ตั้งเป็นค่าเริ่มต้น\"</string>
     <string name="tut3_button">ตั้งเป็นแอปหน้าจอหลัก</string>
     <string name="tut3_ok">ตั้งเป็นแอปหน้าจอหลักแล้ว</string>
     <string name="tut4_title">เลือกแอปที่ใช้บ่อย</string>
     <string name="tut4_body">แอปเหล่านี้อยู่ด้านล่างของหน้าหลัก\nเลือกเฉพาะที่จำเป็นจริง ๆ ไม่เกินประมาณ 5 แอป</string>
     <string name="tut5_title">เลือกแอปที่ใช้มากเกินไป</string>
-    <string name="tut5_body">แอปที่เลือกจะให้รอสักครู่และเลือกว่าจะใช้กี่นาทีก่อนเปิด เมื่อใช้ครบโควตาวันนั้นจะเปิดไม่ได้</string>
+    <string name="tut5_body">ก่อนเปิดแอปเหล่านี้ ต้องกำหนดว่าจะใช้กี่นาที เมื่อใช้ครบขีดจำกัดของวันแล้วจะเปิดไม่ได้</string>
     <string name="tut5_limit">ขีดจำกัดต่อวัน</string>
     <string name="tut5_perm">การจำกัดเวลาต้องใช้สิทธิ์ 2 อย่างนี้</string>
     <string name="tut6_title">เลือกข้อมูลที่จะแสดงบนหน้าจอหลัก</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">กำลังแสดงวันนี้</string>
     <string name="tut_more_title">ยังทำสิ่งเหล่านี้ได้อีก</string>
     <string name="tut_more_body">ใช้เฉพาะที่ชอบก็พอ</string>
-    <string name="tut_more_journal">วันไหนอยากเขียน ก็จดเรื่องที่เกิดขึ้นและเรื่องดี ๆ ไว้</string>
+    <string name="tut_more_journal">บันทึกเรื่องที่เกิดขึ้นและเรื่องดี ๆ ของวันนั้นได้</string>
     <string name="tut_more_quote">บันทึกคำที่ชอบ แล้วจะมีหนึ่งคำขึ้นบนหน้าหลักทุกวัน แตะ \"เปลี่ยน\" เพื่อดูคำอื่น</string>
-    <string name="tut_more_tasks">เรียงตามกำหนดส่ง ตอนเช้าหลังตั้งเป้าหมายวันนี้ ใส่งานของวันนี้ได้</string>
+    <string name="tut_more_tasks">เรียงตามกำหนดส่งที่ใกล้ที่สุด\nรายการที่ไม่ได้ติ๊กจะยกไปพรุ่งนี้</string>
     <string name="tut_more_tear_title">ปฏิทินรายวัน</string>
-    <string name="tut_more_tear">เมื่อใส่เป้าหมายหรืองานแรกของวัน ปฏิทินจะพลิกและวันที่เหลือลดลงหนึ่งวัน</string>
+    <string name="tut_more_tear">เมื่อใส่เป้าหมายหรืองานแรกของวัน\nปฏิทินจะพลิกและวันที่เหลือลดลง 1 วัน</string>
     <string name="goal_hint">เช่น เดินทางอื่นที่ไม่ใช่ทางเดิม</string>
     <string name="habits_reset">เครื่องหมายถูกจะหายทุกวันตอน 0:00 ตัวเลขทางขวาคือจำนวนวันที่ทำต่อเนื่อง</string>
     <string name="s_pages">หน้าที่แสดง</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">การโฟกัสล่าสุด</string>
     <string name="focus_desc">เมื่อเริ่มแล้ว จะเปิดได้แค่โทรศัพท์และแอปที่อนุญาตจนกว่าจะจบ แสดงเวลาที่โฟกัสไปแล้วและบันทึกทุกวัน</string>
     <string name="dur_h">%1$d ชม.</string>
-    <string name="tut_more_habits">ติ๊กนิสัยเพื่อดูจำนวนวันต่อเนื่อง ตั้งเวลาไว้แล้วจะเตือนเมื่อลืม</string>
-    <string name="tut_more_focus">ระหว่างโฟกัส ใช้ได้แค่โทรศัพท์และแอปที่เลือก แสดงเวลาที่โฟกัสไปแล้ว</string>
+    <string name="tut_more_habits">ติ๊กนิสัยเพื่อดูจำนวนวันต่อเนื่อง\nตั้งเวลาไว้ จะได้รับการแจ้งเตือนเมื่อลืม</string>
+    <string name="tut_more_focus">เมื่อเริ่มแล้ว จะเปิดได้เฉพาะแอปที่คุณเลือก\nและแสดงว่าผ่านไปกี่นาทีแล้ว\nหยุดเวลาโฟกัสได้ทุกเมื่อ</string>
     <string name="tut7_pages">ซ่อนหน้าที่ไม่ได้ใช้ได้ที่ \"หน้าที่แสดง\" ในการตั้งค่า (⚙)</string>
     <string name="ask_q1_hint">เช่น นั่งรถไฟอยู่</string>
     <string name="ask_q2_hint">เช่น ดูเวลานัดพรุ่งนี้</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">เรื่องต่อจากนี้</string>
     <string name="pay_future_body">ยังไม่ได้กำหนดเวลา แต่มีแผนจะให้ทุกฟีเจอร์เป็นแบบเสียเงิน (ประมาณปีละ 20 ดอลลาร์) ผู้ที่ใช้ต่อเนื่องตั้งแต่ตอนนี้จะได้ลดครึ่งราคาในปีแรก</string>
     <string name="tut_more_ask_title">หยุดสักครู่ก่อนเปิด</string>
-    <string name="tut_more_ask">ก่อนใช้มือถือ ให้เขียนเหตุผลที่เปิด หรือแก้โจทย์เลข 1 ข้อ เปิดได้ที่หน้าสภาพร่างกายหรือการตั้งค่า</string>
+    <string name="tut_more_ask">ก่อนใช้โทรศัพท์ ให้เขียนเหตุผลที่ใช้\nหรือแก้โจทย์คูณเลข 2 หลัก 1 ข้อ\nเปิดได้ที่ \"สภาพร่างกาย\" หรือการตั้งค่า</string>
     <string name="memo_hint">จดสิ่งที่นึกได้ (จะแสดงเมื่อจบ)</string>
     <string name="memo_title_night">บันทึกช่วงเวลานอน</string>
     <string name="memo_title_focus">บันทึกช่วงโฟกัส</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">จะแสดงด้วยขนาดและการขึ้นบรรทัดเดียวกับบนหน้าจอหลัก</string>
     <string name="q_text_hint">ถ้อยคำที่ประทับใจ</string>
     <string name="tut_more_block_title">เวลาห้ามใช้ของแต่ละแอป</string>
-    <string name="tut_more_block">กดค้างที่แอปเพื่อบล็อกในช่วงเวลาที่กำหนดทุกวัน เช่น ไม่เปิดเกมตอนเช้า</string>
+    <string name="tut_more_block">กดค้างที่แอปในรายการ\nเพื่อห้ามเปิดในช่วงเวลาที่กำหนดทุกวัน\nเช่น ไม่เล่นเกม 23:00–7:00</string>
     <string name="vocab_title">ตอบการ์ด 1 ใบเพื่อใช้งาน</string>
     <string name="vocab_sub_flip">นึกคำตอบแล้วแตะ \"ดูคำตอบ\" เพื่อตรวจ</string>
     <string name="vocab_show">ดูคำตอบ</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">ยกเลิกการเปลี่ยน</string>
     <string name="lp_remove_sub">มีผลตั้งแต่พรุ่งนี้</string>
     <string name="tut_more_limit_title">เมื่อเปลี่ยนขีดจำกัดเวลา</string>
-    <string name="tut_more_limit">เพิ่มหรือยกเลิกโควตามีผลพรุ่งนี้ ลดมีผลทันที วันที่ใช้ครบแล้วขยายได้ 5 นาทีหนึ่งครั้ง</string>
+    <string name="tut_more_limit">การเพิ่มหรือปิดขีดจำกัดจะมีผลวันถัดไป\nการลดขีดจำกัดมีผลในวันนั้นเลย\nเมื่อใช้หมดแล้ว ขยายเวลาได้ 5 นาทีวันละครั้ง</string>
     <string name="focus_since">โฟกัสตั้งแต่ %1$s</string>
     <string name="q_change">เปลี่ยน</string>
     <string name="extra_btn">ขยายอีก %1$d นาที</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">กำหนดด้วยอายุ</string>
     <string name="err_life_end">ใส่วันที่หลังจากวันนี้</string>
     <string name="tut6_reset">กลับไปใช้ค่าที่แนะนำ</string>
+    <string name="tut_more_night_title">แอปที่ใช้ได้ในเวลาพักผ่อน</string>
+    <string name="tut_more_night">เลือกแอปที่เปิดได้แม้ในเวลาพักผ่อนตอนกลางคืน\nโทรศัพท์และกล้องใช้ได้เสมอ\nเลือกเกมไม่ได้</string>
+    <string name="camera">กล้อง</string>
+    <string name="na_title">แอปที่ใช้ได้ในเวลาพักผ่อนตอนกลางคืน</string>
+    <string name="na_desc">เลือกแอปที่อาจต้องใช้กะทันหันตอนกลางคืน (จ่ายเงิน การเดินทาง แผนที่ ฯลฯ) โทรศัพท์และกล้องใช้ได้เสมอ เลือกเกมไม่ได้ ถ้าเพิ่มระหว่างเวลาพักผ่อน ต้องเขียนเหตุผลหรือแก้โจทย์เลข 1 ข้อ</string>
+    <string name="na_add">เพิ่มแอป</string>
+    <string name="na_none">ไม่มีแอปอื่นนอกจากโทรศัพท์และกล้อง</string>
+    <string name="na_game">เลือกเกมไม่ได้</string>
+    <string name="na_why">ทำไมตอนนี้ต้องใช้แอปนี้?</string>
+    <string name="na_why_hint">เช่น จ่ายค่าอาหารส่วนของฉัน</string>
+    <string name="na_confirm">เพิ่มและเปิด</string>
 </resources>

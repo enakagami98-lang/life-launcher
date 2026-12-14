@@ -39,9 +39,10 @@ expect_text "まだ集中していない" "今日はまだ集中していませ�
 
 log "== 2. 集中タイムの画面（長さと使えるアプリを選ぶ）"
 adb shell cmd notification allow_dnd $PKG >/dev/null 2>&1  # 「おやすみモードへのアクセス」を許可（通知を止めるため）
-zen() { adb shell settings get global zen_mode | tr -d ''; }
+zen() { adb shell settings get global zen_mode | tr -d '
+'; }
 $UI tap "集中を始める" >/dev/null; sleep 2; snap focus_dialog
-expect_text "通知を止める切り替え" "集中中は電話以外の通知を止める"
+expect_text "通知を止める切り替え" "集中タイムは電話以外の通知を止める"
 [ "$(zen)" = "0" ] && ok "始める前はおやすみモードではない" || ng "始める前からおやすみモード（zen_mode=$(zen)）"
 expect_no_text "長さは選ばない（カウントアップ式）" "何分集中する？"
 expect_text "最初は電話だけ" "電話のほかに使えるアプリはありません"
@@ -54,6 +55,7 @@ expect_exact "集中の画面" "集中タイム中"
 expect_text "始めた時刻" "から集中しています"
 expect_text "たった時間（00:0x）" "00:0"
 expect_exact "電話のボタン" "電話をかける"
+expect_exact "カメラのボタン（いつでも開ける）" "カメラ"
 expect_exact "使えるアプリのボタン" "Chrome"
 z=$(zen); [ "$z" = "1" ] && ok "集中中は電話以外の通知を止める（zen_mode=1）" || ng "集中中なのに通知が止まっていない（zen_mode=$z）"
 
@@ -82,19 +84,19 @@ expect_exact "短く押しても終わらない" "集中タイム中"
 $UI hold "長押しで終える" 4000 >/dev/null; sleep 3; snap stopped
 expect_no_text "長押しでやめられる" "集中タイム中"
 z=$(zen); [ "$z" = "0" ] && ok "やめると通知が元に戻る（zen_mode=0）" || ng "やめても通知が止まったまま（zen_mode=$z）"
-expect_text "メモの画面が出る" "集中中のメモ"
+expect_text "メモの画面が出る" "集中タイムのメモ"
 expect_exact "書いたメモが出る" "milk"
 adb shell input tap 1040 300; sleep 1; adb shell input tap 40 2000; sleep 1
-expect_text "画面の端を押しても消えない" "集中中のメモ"
+expect_text "画面の端を押しても消えない" "集中タイムのメモ"
 key KEYCODE_BACK
-expect_text "戻るボタンでも消えない" "集中中のメモ"
+expect_text "戻るボタンでも消えない" "集中タイムのメモ"
 key KEYCODE_HOME
-expect_text "ホームボタンでも消えない" "集中中のメモ"
+expect_text "ホームボタンでも消えない" "集中タイムのメモ"
 clock; snap memo_after_clock
 expect_app "閉じるまでは他のアプリに行けない" $PKG
-expect_text "メモの画面のまま" "集中中のメモ"
+expect_text "メモの画面のまま" "集中タイムのメモ"
 $UI tap "閉じる" >/dev/null; sleep 2; snap memo_closed
-expect_no_text "閉じると消える" "集中中のメモ"
+expect_no_text "閉じると消える" "集中タイムのメモ"
 expect_text "終えるとおつかれさまでした" "おつかれさまでした"
 expect_text "集中した時間" "集中しました"
 $UI tap "閉じる" >/dev/null; sleep 2; snap done_closed

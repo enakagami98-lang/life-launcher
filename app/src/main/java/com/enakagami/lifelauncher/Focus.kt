@@ -174,6 +174,13 @@ fun FocusScreen(apps: List<AppInfo>) {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 CallButton(FocusText.copy(alpha = 0.9f)) { Guard.allowUntil = System.currentTimeMillis() + 10 * 60_000; dial(context) }
+                // カメラはいつでも開ける（2026-12-14）
+                Text(
+                    stringResource(R.string.camera), color = FocusTop, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clip(RoundedCornerShape(24.dp)).background(FocusText.copy(alpha = 0.9f))
+                        .clickable { openCamera(context) }
+                        .padding(horizontal = 22.dp, vertical = 12.dp),
+                )
                 allowed.forEach { app ->
                     Text(
                         app.label, color = FocusTop, fontSize = 16.sp, fontWeight = FontWeight.Bold, style = userTextStyle(),

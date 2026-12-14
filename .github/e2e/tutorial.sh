@@ -45,6 +45,10 @@ log "== 3. ホームアプリ"
 expect_text "ホームアプリのページ" "いつでもこの画面が出るようにしよう"
 expect_text "ホームアプリになっていることがわかる" "ホームアプリに設定できました"
 snap home
+# ホームアプリに設定するとスマホがアプリを作り直すことがある → 使い方が途中で終わらず、このページから続く（2026-12-14 の不具合）
+adb shell am force-stop $PKG; sleep 2; key KEYCODE_HOME; sleep 3; snap home_restarted
+expect_text "作り直しても同じページから続く" "いつでもこの画面が出るようにしよう"
+expect_text "使い方のまま（スキップがある）" "スキップ"
 next "次へ"
 
 log "== 4. お気に入り"
@@ -70,9 +74,11 @@ next "次へ"
 
 log "== 7. 毎日の記録（日記など）"
 expect_text "ほかの機能のページ" "ほかにもこんな機能があります"
+expect_no_text "「使いたいものだけ」の一文は消した" "使いたいものだけ使えば大丈夫です"
 expect_text "開く前のひと呼吸の説明" "開く前のひと呼吸"
 $UI see "使う時間の上限を変えるとき" >/dev/null; expect_text "上限の変更は明日からの説明" "使う時間の上限を変えるとき"
-$UI see "おやすみ・集中中のメモ" >/dev/null; expect_text "メモの説明" "おやすみ・集中中のメモ"
+$UI see "おやすみ時間に使えるアプリ" >/dev/null; expect_text "おやすみ時間に使えるアプリの説明" "電話とカメラはいつでも開けます"
+$UI see "おやすみ・集中タイムのメモ" >/dev/null; expect_text "メモの説明" "おやすみ・集中タイムのメモ"
 $UI see "振り返り日記" >/dev/null; expect_text "日記の説明" "振り返り日記"
 $UI see "日めくり" >/dev/null; expect_text "日めくりの説明" "日めくり"
 snap daily

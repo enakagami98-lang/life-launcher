@@ -272,7 +272,7 @@ private fun SwitchRowPlain(label: String, checked: Boolean, onChange: (Boolean) 
 
 // ======================== 使えない時間帯 ========================
 @Composable
-fun LockSection() {
+fun LockSection(apps: List<AppInfo>) {
     val context = LocalContext.current
     val resume = LocalResumeSignal.current
     val ok = remember(resume) { Guard.hasOverlay(context) }
@@ -283,6 +283,7 @@ fun LockSection() {
             Text(stringResource(R.string.s_lock_need), color = Danger, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
         }
         RangeEditor(stringResource(R.string.night), Guard.night) { Guard.updateNight(it) }
+        NightAppsEditor(apps)
         SwitchRow(stringResource(R.string.s_goal_on), Guard.goalOn) { Guard.updateGoalOn(it) }
         SwitchRow(stringResource(R.string.mt_switch), Guard.morningTasksOn) { Guard.updateMorningTasksOn(it) }
         SwitchRow(stringResource(R.string.s_home_on_off), Guard.homeOnScreenOff) { Guard.updateHomeOnScreenOff(it) }

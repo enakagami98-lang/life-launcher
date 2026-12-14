@@ -126,7 +126,7 @@ private fun MinutesPick(onPick: (Int) -> Unit) {
 }
 
 /** 「なんとなく」のような、理由になっていない答えか */
-private fun isVague(context: Context, text: String): Boolean {
+fun isVague(context: Context, text: String): Boolean {
     val t = text.lowercase().replace(" ", "").replace("　", "")
     if (t.isEmpty()) return false
     // スマホの言語の言い方に加えて、日本語と英語の言い方はいつも見る

@@ -176,7 +176,7 @@ fun LauncherApp(
     // 設定画面は、許可を出しに別の画面へ行って戻っても閉じないよう、ここで管理する
     var showSettings by remember { mutableStateOf(false) }
     // 使い方：入れたばかり（まだ誕生日も無い）のときは自動で。設定の「使い方をもう一度見る」からも
-    var showTutorial by remember { mutableStateOf(!store.tutorialDone && store.birth == null) }
+    var showTutorial by remember { mutableStateOf(store.tutorialStep >= 0 || (!store.tutorialDone && store.birth == null)) }
     // 振り返り日記の1日分・今日の言葉の全画面。ホームボタンで閉じる（書いた分は保存済み）
     var panel by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(homePress) { showSettings = false; panel = null }
@@ -251,7 +251,7 @@ fun LauncherApp(
           ) {
             Surface(Modifier.fillMaxSize(), color = palette.bg) {
                 if (lock != null && !Billing.locked) {
-                    LockScreen(stringResource(lock.first), lock.second, now.toLocalTime(), night = lock.first == R.string.lock_night)
+                    LockScreen(stringResource(lock.first), lock.second, now.toLocalTime(), night = lock.first == R.string.lock_night, apps = apps)
                 } else if (showTutorial) {
                     TutorialScreen(store, apps, onFinish = { store.finishTutorial(); showTutorial = false })
                 } else if (Billing.locked) {
@@ -307,7 +307,7 @@ fun LauncherApp(
                 if (Guard.tearPending) TearOverlay(store, LocalDate.now()) { Guard.tearPending = false }
                 if (showSettings) {
                     SettingsDialog(store, apps, onDismiss = { showSettings = false },
-                        onTutorial = { showSettings = false; showTutorial = true })
+                        onTutorial = { showSettings = false; store.saveTutorialStep(0); showTutorial = true })
                 }
                 guardRequest?.let { req -> GuardDialogFor(req, apps, context, setGuardRequest) }
                 }

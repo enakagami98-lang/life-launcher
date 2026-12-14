@@ -281,13 +281,13 @@
     <string name="tut2_body">اپنی تاریخ پیدائش اور کتنی عمر تک جینا چاہتے ہیں، درج کریں۔\nباقی دن ہوم اسکرین پر دکھیں گے۔</string>
     <string name="tut2_result">یہ آپ کے باقی دن ہیں۔ آج کے دن کو قیمتی بنائیں۔</string>
     <string name="tut3_title">یہ اسکرین ہمیشہ نظر آئے</string>
-    <string name="tut3_body">ہر بار فون ان لاک کرنے پر آپ کو باقی دن دکھیں گے۔\n\nبٹن دبائیں، \"Loosen\" چنیں، پھر \"ڈیفالٹ کے طور پر سیٹ کریں\" دبائیں۔</string>
+    <string name="tut3_body">ہر بار فون ان لاک کرنے پر\nآپ کو باقی دن نظر آئیں گے۔\n\nبٹن دبائیں، \"Loosen\" چنیں، پھر \"ڈیفالٹ کے طور پر سیٹ کریں\" دبائیں۔</string>
     <string name="tut3_button">ہوم ایپ بنائیں</string>
     <string name="tut3_ok">Loosen اب آپ کی ہوم ایپ ہے</string>
     <string name="tut4_title">زیادہ استعمال ہونے والی ایپس چنیں</string>
     <string name="tut4_body">یہ ایپس ہوم اسکرین کے نیچے ہوں گی۔\nصرف ضروری ایپس چنیں، زیادہ سے زیادہ تقریباً 5۔</string>
     <string name="tut5_title">حد سے زیادہ استعمال ہونے والی ایپس چنیں</string>
-    <string name="tut5_body">چنی گئی ایپس کھولنے سے پہلے تھوڑا رک کر طے کرنا ہوگا کہ کتنی دیر چلائیں گے۔ روزانہ حد پوری ہونے پر یہ نہیں کھلیں گی۔</string>
+    <string name="tut5_body">ان ایپس کو کھولنے سے پہلے آپ طے کرتے ہیں کہ کتنے منٹ استعمال کریں گے۔ روزانہ کی حد ختم ہونے پر یہ نہیں کھلیں گی۔</string>
     <string name="tut5_limit">روزانہ حد</string>
     <string name="tut5_perm">وقت کی حد کے لیے یہ دو اجازتیں درکار ہیں</string>
     <string name="tut6_title">ہوم اسکرین پر کیا دکھے، چنیں</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">آج دکھایا جا رہا ہے</string>
     <string name="tut_more_title">مزید سہولتیں</string>
     <string name="tut_more_body">جو پسند ہو، بس وہی استعمال کریں۔</string>
-    <string name="tut_more_journal">جس دن دل چاہے، اس دن کیا ہوا اور کیا اچھا رہا، لکھیں۔</string>
+    <string name="tut_more_journal">اس دن کیا ہوا اور کیا اچھا رہا، لکھ سکتے ہیں۔</string>
     <string name="tut_more_quote">پسندیدہ الفاظ محفوظ کریں، ہر دن ایک ہوم اسکرین پر دکھے گا۔ دوسرا دیکھنے کے لیے \"بدلیں\" دبائیں۔</string>
-    <string name="tut_more_tasks">آخری تاریخ کے حساب سے ترتیب۔ صبح ہدف کے بعد آج کے کام شامل کر سکتے ہیں۔</string>
+    <string name="tut_more_tasks">قریب ترین آخری تاریخ کی ترتیب سے۔\nجن پر نشان نہیں لگا وہ کل پر چلی جائیں گی۔</string>
     <string name="tut_more_tear_title">روزانہ کیلنڈر</string>
-    <string name="tut_more_tear">دن کا پہلا ہدف یا کام شامل کرنے پر کیلنڈر پلٹتا ہے اور باقی دن ایک کم ہو جاتے ہیں۔</string>
+    <string name="tut_more_tear">دن کا پہلا ہدف یا کام لکھتے ہی\nکیلنڈر پلٹے گا اور باقی دن ایک کم ہو جائیں گے۔</string>
     <string name="goal_hint">مثلاً: معمول سے مختلف راستے پر چلنا</string>
     <string name="habits_reset">نشان ہر روز 0:00 بجے ہٹ جاتے ہیں۔ دائیں طرف کا عدد مسلسل دنوں کی تعداد ہے۔</string>
     <string name="s_pages">دکھائے جانے والے صفحات</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">حالیہ فوکس</string>
     <string name="focus_desc">شروع کرنے کے بعد، ختم کرنے تک صرف کالز اور اجازت والی ایپس کھلیں گی۔ کتنی دیر فوکس کیا یہ دکھتا ہے اور ہر دن ریکارڈ ہوتا ہے۔</string>
     <string name="dur_h">%1$d گھنٹے</string>
-    <string name="tut_more_habits">عادتوں پر ٹک کریں اور مسلسل دن دیکھیں۔ وقت طے کریں تو بھولنے پر یاد دلائے گا۔</string>
-    <string name="tut_more_focus">اس دوران صرف کالز اور چنی گئی ایپس چلیں گی۔ کتنی دیر فوکس کیا یہ دکھتا ہے۔</string>
+    <string name="tut_more_habits">عادت پر نشان لگائیں تو مسلسل دن نظر آئیں گے۔\nوقت مقرر کریں تو بھولنے پر اطلاع ملے گی۔</string>
+    <string name="tut_more_focus">شروع کرنے کے بعد صرف آپ کی چنی ہوئی ایپس کھلیں گی۔\nیہ بھی دکھے گا کہ کتنے منٹ گزر گئے۔\nفوکس کا وقت کسی بھی وقت ختم کر سکتے ہیں۔</string>
     <string name="tut7_pages">جو صفحات استعمال نہیں کرتے انہیں سیٹنگز (⚙) کے \"دکھائے جانے والے صفحات\" میں چھپائیں۔</string>
     <string name="ask_q1_hint">مثلاً: ٹرین میں</string>
     <string name="ask_q2_hint">مثلاً: کل ملنے کا وقت دیکھنا</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">آگے کیا</string>
     <string name="pay_future_body">تاریخ ابھی طے نہیں، لیکن ہم تمام خصوصیات کو بامعاوضہ (تقریباً 20 ڈالر سالانہ) کرنے کا ارادہ رکھتے ہیں۔ ابھی سے استعمال جاری رکھنے والوں کے لیے پہلا سال آدھی قیمت پر ہوگا۔</string>
     <string name="tut_more_ask_title">کھولنے سے پہلے ایک وقفہ</string>
-    <string name="tut_more_ask">فون چلانے سے پہلے اسے کھولنے کی وجہ لکھیں یا ایک حساب کا سوال حل کریں۔ \"حالت\" یا سیٹنگز میں آن کریں۔</string>
+    <string name="tut_more_ask">فون استعمال کرنے سے پہلے وجہ لکھیں\nیا دو ہندسوں کی ایک ضرب حل کریں۔\n\"حالت\" یا ترتیبات میں آن کریں۔</string>
     <string name="memo_hint">جو ذہن میں آئے نوٹ کریں (ختم ہونے پر دکھے گا)</string>
     <string name="memo_title_night">رات کا نوٹ</string>
     <string name="memo_title_focus">فوکس کے وقت کا نوٹ</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">ہوم اسکرین جیسے ہی سائز اور اسی سطر بندی کے ساتھ دکھائی دے گا۔</string>
     <string name="q_text_hint">دل میں رہ جانے والے الفاظ</string>
     <string name="tut_more_block_title">ہر ایپ کے لیے پابندی کا وقت</string>
-    <string name="tut_more_block">ایپ کو دبائے رکھیں اور اسے ہر روز طے وقت پر بند کریں۔ مثلاً: صبح گیم نہیں۔</string>
+    <string name="tut_more_block">فہرست میں کسی ایپ کو دیر تک دبائیں\nتاکہ وہ ہر دن مقررہ وقت پر نہ کھلے۔\nمثال: رات 11 سے صبح 7 تک گیم نہیں۔</string>
     <string name="vocab_title">استعمال کے لیے ایک کارڈ کا جواب دیں</string>
     <string name="vocab_sub_flip">جواب یاد کریں، پھر جانچنے کے لیے \"جواب دیکھیں\" دبائیں۔</string>
     <string name="vocab_show">جواب دیکھیں</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">تبدیلی منسوخ کریں</string>
     <string name="lp_remove_sub">کل سے لاگو ہوگا</string>
     <string name="tut_more_limit_title">وقت کی حد بدلتے وقت</string>
-    <string name="tut_more_limit">حد بڑھانا یا ہٹانا کل سے لاگو ہوگا؛ گھٹانا فوراً۔ حد پوری ہونے پر دن میں ایک بار 5 منٹ بڑھا سکتے ہیں۔</string>
+    <string name="tut_more_limit">حد بڑھانا یا بند کرنا اگلے دن سے لاگو ہوگا۔\nحد کم کرنا اسی دن لاگو ہوگا۔\nحد ختم ہونے پر دن میں ایک بار 5 منٹ بڑھا سکتے ہیں۔</string>
     <string name="focus_since">%1$s سے فوکس میں</string>
     <string name="q_change">بدلیں</string>
     <string name="extra_btn">مزید %1$d منٹ بڑھائیں</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">عمر سے طے کریں</string>
     <string name="err_life_end">آج کے بعد کی تاریخ درج کریں</string>
     <string name="tut6_reset">تجویز کردہ پر واپس جائیں</string>
+    <string name="tut_more_night_title">آرام کے وقت کی ایپس</string>
+    <string name="tut_more_night">ایسی ایپس چنیں جو رات کے آرام کے وقت بھی کھلیں۔\nفون اور کیمرا ہمیشہ چلتے ہیں۔\nگیمز نہیں چن سکتے۔</string>
+    <string name="camera">کیمرا</string>
+    <string name="na_title">رات کے آرام کے وقت چلنے والی ایپس</string>
+    <string name="na_desc">ایسی ایپس چنیں جن کی رات کو اچانک ضرورت پڑ سکتی ہے (ادائیگی، سفر، نقشہ…)۔ فون اور کیمرا ہمیشہ چلتے ہیں۔ گیمز نہیں چن سکتے۔ آرام کے وقت کے دوران شامل کرنے کے لیے وجہ لکھیں یا ایک سوال حل کریں۔</string>
+    <string name="na_add">ایپ شامل کریں</string>
+    <string name="na_none">فون اور کیمرا کے علاوہ کوئی ایپ نہیں</string>
+    <string name="na_game">گیمز نہیں چن سکتے</string>
+    <string name="na_why">ابھی یہ ایپ کیوں چاہیے؟</string>
+    <string name="na_why_hint">مثال: بل میں اپنا حصہ دینا</string>
+    <string name="na_confirm">شامل کریں اور کھولیں</string>
 </resources>

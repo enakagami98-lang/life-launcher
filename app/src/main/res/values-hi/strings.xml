@@ -281,13 +281,13 @@
     <string name="tut2_body">अपना जन्मदिन और कितनी उम्र तक जीना चाहते हैं, डालें।\nबचे हुए दिन होम स्क्रीन पर दिखेंगे।</string>
     <string name="tut2_result">ये आपके बचे हुए दिन हैं। आज के दिन को कीमती बनाइए।</string>
     <string name="tut3_title">यह स्क्रीन हमेशा दिखे</string>
-    <string name="tut3_body">हर बार फ़ोन अनलॉक करने पर आपको बचे हुए दिन दिखेंगे।\n\nबटन दबाएँ, \"Loosen\" चुनें, फिर \"डिफ़ॉल्ट के रूप में सेट करें\" दबाएँ।</string>
+    <string name="tut3_body">हर बार फ़ोन अनलॉक करने पर\nआपको बचे हुए दिन दिखेंगे।\n\nबटन दबाएँ, \"Loosen\" चुनें, फिर \"डिफ़ॉल्ट के रूप में सेट करें\" दबाएँ।</string>
     <string name="tut3_button">होम ऐप बनाएं</string>
     <string name="tut3_ok">Loosen अब आपका होम ऐप है</string>
     <string name="tut4_title">सबसे ज़्यादा इस्तेमाल होने वाले ऐप चुनें</string>
     <string name="tut4_body">ये ऐप होम स्क्रीन के नीचे रहेंगे।\nसिर्फ़ ज़रूरी ऐप चुनें, ज़्यादा से ज़्यादा 5 के आसपास।</string>
     <string name="tut5_title">ज़्यादा इस्तेमाल होने वाले ऐप चुनें</string>
-    <string name="tut5_body">चुने गए ऐप खोलने से पहले थोड़ा रुककर तय करना होगा कि कितनी देर चलाएँगे। रोज़ की सीमा पूरी होने पर ये नहीं खुलेंगे।</string>
+    <string name="tut5_body">इन ऐप्स को खोलने से पहले आप तय करते हैं कि कितने मिनट चलाएँगे। रोज़ की सीमा पूरी होने पर ये नहीं खुलेंगे।</string>
     <string name="tut5_limit">रोज़ की सीमा</string>
     <string name="tut5_perm">समय सीमा के लिए ये दो अनुमतियां चाहिए</string>
     <string name="tut6_title">होम स्क्रीन पर क्या दिखे, चुनें</string>
@@ -399,11 +399,11 @@
     <string name="q_showing_today">आज दिख रहा है</string>
     <string name="tut_more_title">और भी सुविधाएँ</string>
     <string name="tut_more_body">जो पसंद हो, बस वही इस्तेमाल करें।</string>
-    <string name="tut_more_journal">जिस दिन मन हो, उस दिन क्या हुआ और क्या अच्छा रहा, लिखें।</string>
+    <string name="tut_more_journal">उस दिन क्या हुआ और क्या अच्छा रहा, लिख सकते हैं।</string>
     <string name="tut_more_quote">पसंदीदा शब्द सहेजें, हर दिन एक होम स्क्रीन पर दिखेगा। दूसरा देखने के लिए \"बदलें\" दबाएँ।</string>
-    <string name="tut_more_tasks">समय-सीमा के हिसाब से क्रम में। सुबह लक्ष्य के बाद आज के काम जोड़ सकते हैं।</string>
+    <string name="tut_more_tasks">नज़दीकी समय-सीमा के क्रम में।\nजिन पर टिक नहीं हुआ, वे कल पर चले जाएँगे।</string>
     <string name="tut_more_tear_title">दैनिक कैलेंडर</string>
-    <string name="tut_more_tear">दिन का पहला लक्ष्य या काम जोड़ने पर कैलेंडर पलटता है और बचे दिन एक कम हो जाते हैं।</string>
+    <string name="tut_more_tear">दिन का पहला लक्ष्य या काम डालते ही\nकैलेंडर पलटेगा और बचे दिन एक कम हो जाएँगे।</string>
     <string name="goal_hint">जैसे: रोज़ से अलग रास्ते पर चलना</string>
     <string name="habits_reset">निशान हर दिन 0:00 बजे हट जाते हैं। दाईं ओर की संख्या लगातार दिनों की गिनती है।</string>
     <string name="s_pages">दिखाए जाने वाले पेज</string>
@@ -429,8 +429,8 @@
     <string name="focus_history">हाल का फ़ोकस</string>
     <string name="focus_desc">शुरू करने के बाद, ख़त्म करने तक सिर्फ़ कॉल और अनुमति वाले ऐप खुलेंगे। कितनी देर फ़ोकस किया यह दिखता है और हर दिन दर्ज होता है।</string>
     <string name="dur_h">%1$d घंटे</string>
-    <string name="tut_more_habits">आदतों पर टिक करें और लगातार दिन देखें। समय तय करें तो भूलने पर याद दिलाएगा।</string>
-    <string name="tut_more_focus">इस दौरान सिर्फ़ कॉल और चुने गए ऐप चलेंगे। कितनी देर फ़ोकस किया यह दिखता है।</string>
+    <string name="tut_more_habits">आदत पर टिक करें तो लगातार दिन दिखेंगे।\nसमय तय करें तो भूलने पर सूचना मिलेगी।</string>
+    <string name="tut_more_focus">शुरू करने के बाद केवल आपके चुने ऐप ही खुलेंगे।\nयह भी दिखेगा कि कितने मिनट बीत गए।\nफ़ोकस समय कभी भी रोक सकते हैं।</string>
     <string name="tut7_pages">जिन पेजों का उपयोग नहीं करते, उन्हें सेटिंग्स (⚙) के \"दिखाए जाने वाले पेज\" में छिपाएं।</string>
     <string name="ask_q1_hint">जैसे: ट्रेन में</string>
     <string name="ask_q2_hint">जैसे: कल मिलने का समय देखना</string>
@@ -451,7 +451,7 @@
     <string name="pay_future_title">आगे क्या</string>
     <string name="pay_future_body">तारीख अभी तय नहीं है, पर हम सभी सुविधाओं को पेड (लगभग 20 डॉलर सालाना) करने की योजना बना रहे हैं। अभी से इस्तेमाल करते रहने वालों के लिए पहला साल आधी कीमत पर होगा।</string>
     <string name="tut_more_ask_title">खोलने से पहले एक ठहराव</string>
-    <string name="tut_more_ask">फ़ोन चलाने से पहले उसे खोलने की वजह लिखें या एक गणित का सवाल हल करें। \"हालत\" या सेटिंग में चालू करें।</string>
+    <string name="tut_more_ask">फ़ोन इस्तेमाल करने से पहले कारण लिखें\nया 2 अंकों का एक गुणा हल करें।\n\"हालत\" या सेटिंग्स में चालू करें।</string>
     <string name="memo_hint">जो सूझे, नोट करें (खत्म होने पर दिखेगा)</string>
     <string name="memo_title_night">रात का नोट</string>
     <string name="memo_title_focus">फ़ोकस के समय का नोट</string>
@@ -481,7 +481,7 @@
     <string name="q_same_note">होम स्क्रीन जैसे ही आकार और उसी लाइन-ब्रेक के साथ दिखेगा।</string>
     <string name="q_text_hint">दिल को छूने वाले शब्द</string>
     <string name="tut_more_block_title">हर ऐप के लिए रोक का समय</string>
-    <string name="tut_more_block">ऐप को दबाकर रखें और उसे हर दिन तय समय पर बंद करें। जैसे: सुबह गेम नहीं।</string>
+    <string name="tut_more_block">सूची में किसी ऐप को देर तक दबाएँ\nताकि वह हर दिन तय समय पर न खुले।\nजैसे: रात 11 से सुबह 7 तक गेम नहीं।</string>
     <string name="vocab_title">इस्तेमाल के लिए एक कार्ड का जवाब दें</string>
     <string name="vocab_sub_flip">जवाब याद करें, फिर जाँचने के लिए \"जवाब देखें\" दबाएँ।</string>
     <string name="vocab_show">जवाब देखें</string>
@@ -525,7 +525,7 @@
     <string name="lp_cancel">बदलाव रद्द करें</string>
     <string name="lp_remove_sub">कल से लागू होगा</string>
     <string name="tut_more_limit_title">समय सीमा बदलते समय</string>
-    <string name="tut_more_limit">सीमा बढ़ाना या हटाना कल से लागू होगा; घटाना तुरंत। सीमा पूरी होने पर दिन में एक बार 5 मिनट बढ़ा सकते हैं।</string>
+    <string name="tut_more_limit">सीमा बढ़ाना या बंद करना अगले दिन से लागू होगा।\nसीमा घटाना उसी दिन लागू होगा।\nसीमा खत्म होने पर दिन में एक बार 5 मिनट बढ़ा सकते हैं।</string>
     <string name="focus_since">%1$s से फ़ोकस में</string>
     <string name="q_change">बदलें</string>
     <string name="extra_btn">%1$d मिनट और बढ़ाएँ</string>
@@ -536,4 +536,15 @@
     <string name="s_life_by_age">उम्र से तय करें</string>
     <string name="err_life_end">आज के बाद की तारीख़ डालें</string>
     <string name="tut6_reset">सुझाई गई सेटिंग पर लौटें</string>
+    <string name="tut_more_night_title">आराम समय में चलने वाले ऐप</string>
+    <string name="tut_more_night">ऐसे ऐप चुनें जो रात के आराम समय में भी खुलें।\nफ़ोन और कैमरा हमेशा चलते हैं।\nगेम नहीं चुन सकते।</string>
+    <string name="camera">कैमरा</string>
+    <string name="na_title">रात के आराम समय में चलने वाले ऐप</string>
+    <string name="na_desc">ऐसे ऐप चुनें जिनकी रात में अचानक ज़रूरत पड़ सकती है (भुगतान, यात्रा, नक्शा…)। फ़ोन और कैमरा हमेशा चलते हैं। गेम नहीं चुन सकते। आराम समय के दौरान जोड़ने के लिए कारण लिखें या एक सवाल हल करें।</string>
+    <string name="na_add">ऐप जोड़ें</string>
+    <string name="na_none">फ़ोन और कैमरा के अलावा कोई ऐप नहीं</string>
+    <string name="na_game">गेम नहीं चुन सकते</string>
+    <string name="na_why">अभी यह ऐप क्यों चाहिए?</string>
+    <string name="na_why_hint">जैसे: बिल में अपना हिस्सा देना</string>
+    <string name="na_confirm">जोड़ें और खोलें</string>
 </resources>

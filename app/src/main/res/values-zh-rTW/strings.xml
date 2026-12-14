@@ -284,13 +284,13 @@
     <string name="tut2_body">請輸入生日和想活到幾歲。\n主畫面會顯示剩餘天數。</string>
     <string name="tut2_result">這是你剩下的天數。好好珍惜今天這一天吧。</string>
     <string name="tut3_title">讓這個畫面隨時出現</string>
-    <string name="tut3_body">每次解鎖都會先看到剩餘天數。\n\n點按鈕，選擇「Loosen」，再點「設為預設」。</string>
+    <string name="tut3_body">每次解鎖手機，\n都會看到剩餘的天數。\n\n點按按鈕，選擇「Loosen」，再點按「設為預設」。</string>
     <string name="tut3_button">設為主畫面應用程式</string>
     <string name="tut3_ok">已設為主畫面應用程式</string>
     <string name="tut4_title">選擇常用的應用程式</string>
     <string name="tut4_body">主畫面下方放可以立即打開的 App。\n只選真正需要的，5個左右為宜。</string>
     <string name="tut5_title">選擇容易用太久的應用程式</string>
-    <string name="tut5_body">選擇的 App 要先稍等一下，並決定用幾分鐘才能打開。用完每日上限後就打不開了。</string>
+    <string name="tut5_body">開啟這些應用程式前，要先決定使用幾分鐘。每天的上限用完後就打不開了。</string>
     <string name="tut5_limit">每日上限</string>
     <string name="tut5_perm">使用限制需要以下兩個權限</string>
     <string name="tut6_title">選擇主畫面顯示的資訊</string>
@@ -402,11 +402,11 @@
     <string name="q_showing_today">今天正在顯示</string>
     <string name="tut_more_title">還有這些功能</string>
     <string name="tut_more_body">只用你想用的就好。</string>
-    <string name="tut_more_journal">想寫的日子，記下當天發生的事和開心的事。</string>
+    <string name="tut_more_journal">可以記錄當天發生的事和好的事情。</string>
     <string name="tut_more_quote">登錄喜歡的話語，每天會有一句顯示在主畫面。點「換一句」可以換成別的。</string>
-    <string name="tut_more_tasks">依截止時間先後排列。早上設定今日目標後可以輸入今天的任務。</string>
+    <string name="tut_more_tasks">依截止日期由近到遠排列。\n沒有打勾的會延到明天。</string>
     <string name="tut_more_tear_title">日曆翻頁</string>
-    <string name="tut_more_tear">當天第一次輸入目標或任務時，日曆會翻頁，剩餘天數減少1天。</string>
+    <string name="tut_more_tear">當天第一次輸入目標或任務時，\n日曆會翻頁，剩餘天數減少1天。</string>
     <string name="goal_hint">例：走一條和平常不同的路</string>
     <string name="habits_reset">每天 0:00 會清除勾選。右邊的數字是連續天數。</string>
     <string name="s_pages">顯示的頁面</string>
@@ -432,8 +432,8 @@
     <string name="focus_history">最近的專注</string>
     <string name="focus_desc">開始後，在結束前只能打電話和使用「可用的 App」。會顯示已專注多久，並每天記錄。</string>
     <string name="dur_h">%1$d 小時</string>
-    <string name="tut_more_habits">替習慣打勾會顯示連續天數。設定時間後，忘記時會提醒你。</string>
-    <string name="tut_more_focus">開始後，結束前只能打電話和使用選擇的 App。會顯示已專注多久。</string>
+    <string name="tut_more_habits">替習慣打勾，就會顯示連續天數。\n設定時間後，忘記時會發通知提醒。</string>
+    <string name="tut_more_focus">開始後，除了你選擇的應用程式都打不開。\n還會顯示開始後已經過了幾分鐘。\n專注時間可以隨時結束。</string>
     <string name="tut7_pages">不用的頁面可以在設定（⚙）的「顯示的頁面」中隱藏。</string>
     <string name="ask_q1_hint">例：在電車上</string>
     <string name="ask_q2_hint">例：確認明天的集合時間</string>
@@ -454,7 +454,7 @@
     <string name="pay_future_title">關於今後</string>
     <string name="pay_future_body">時間還沒定，但今後計畫把所有功能改為付費（每年約 20 美元）。從現在開始一直使用的用戶，第一年半價。</string>
     <string name="tut_more_ask_title">打開前的停頓</string>
-    <string name="tut_more_ask">使用手機前，寫下打開的理由或解一題算術。可在「身體狀態」或設定中開啟。</string>
+    <string name="tut_more_ask">使用手機前，寫下使用的理由，\n或解一題兩位數乘法。\n可在「身體狀態」或設定中開啟。</string>
     <string name="memo_hint">把想到的事記下來（結束後顯示）</string>
     <string name="memo_title_night">睡眠時間的備忘</string>
     <string name="memo_title_focus">專注時的備忘</string>
@@ -484,7 +484,7 @@
     <string name="q_same_note">會以和主畫面上相同的大小和換行顯示。</string>
     <string name="q_text_hint">觸動你的話</string>
     <string name="tut_more_block_title">每個應用程式的禁用時間</string>
-    <string name="tut_more_block">長按 App，可讓它每天在固定時間無法打開。例：早上不打開遊戲。</string>
+    <string name="tut_more_block">在清單中長按應用程式，\n可以每天在固定時間禁止開啟。\n例：23點～7點不玩遊戲。</string>
     <string name="vocab_title">答對一題才能使用</string>
     <string name="vocab_sub_flip">看著問題想起答案後，點「查看答案」確認。</string>
     <string name="vocab_show">查看答案</string>
@@ -528,7 +528,7 @@
     <string name="lp_cancel">取消預約</string>
     <string name="lp_remove_sub">明天開始生效</string>
     <string name="tut_more_limit_title">變更使用時間上限時</string>
-    <string name="tut_more_limit">延長或取消上限從明天起生效，縮短則立即生效。用完上限的當天可延長一次5分鐘。</string>
+    <string name="tut_more_limit">延長或停用上限從隔天開始。\n縮短上限當天生效。\n用完後每天可以延長一次5分鐘。</string>
     <string name="focus_since">從 %1$s 開始專注</string>
     <string name="q_change">換一句</string>
     <string name="extra_btn">再延長%1$d分鐘</string>
@@ -539,4 +539,15 @@
     <string name="s_life_by_age">依年齡設定</string>
     <string name="err_life_end">請輸入今天之後的日期</string>
     <string name="tut6_reset">恢復推薦設定</string>
+    <string name="tut_more_night_title">休息時間可用的應用程式</string>
+    <string name="tut_more_night">可以選擇夜間休息時間也能開啟的應用程式。\n電話和相機隨時可用。\n不能選擇遊戲。</string>
+    <string name="camera">相機</string>
+    <string name="na_title">夜間休息時間也能用的應用程式</string>
+    <string name="na_desc">可選擇因臨時安排晚上也需要的應用程式（付款、轉乘、地圖等）。電話和相機隨時可用。不能選擇遊戲。在休息時間中新增時，需要寫下理由或解一題算術。</string>
+    <string name="na_add">新增應用程式</string>
+    <string name="na_none">除電話和相機外沒有可用的應用程式</string>
+    <string name="na_game">不能選擇遊戲</string>
+    <string name="na_why">為什麼現在需要這個應用程式？</string>
+    <string name="na_why_hint">例：支付聚餐的分攤費用</string>
+    <string name="na_confirm">新增並開啟</string>
 </resources>

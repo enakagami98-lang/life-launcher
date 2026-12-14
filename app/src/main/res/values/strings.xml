@@ -285,13 +285,13 @@
     <string name="tut2_body">Enter your birthday and how long you want to live.\nYour remaining days will appear on the home screen.</string>
     <string name="tut2_result">These are the days you have left. Make today count.</string>
     <string name="tut3_title">Make this screen always appear</string>
-    <string name="tut3_body">You\'ll see your remaining days every time you unlock your phone.\n\nTap the button, choose \"Loosen\", then tap \"Set as default\".</string>
+    <string name="tut3_body">You\'ll see your remaining days\nevery time you unlock your phone.\n\nTap the button, choose \"Loosen\", then tap \"Set as default\".</string>
     <string name="tut3_button">Set as home app</string>
     <string name="tut3_ok">Loosen is your home app</string>
     <string name="tut4_title">Pick the apps you use most</string>
     <string name="tut4_body">These apps go at the bottom of the home screen.\nPick only what you really need, about 5 at most.</string>
     <string name="tut5_title">Pick apps you overuse</string>
-    <string name="tut5_body">These apps make you wait a moment and choose how long to use them. Once the daily limit is used up, they won\'t open.</string>
+    <string name="tut5_body">For these apps, you decide how many minutes to use before opening them. Once the daily limit is used up, they won\'t open.</string>
     <string name="tut5_limit">Daily limit</string>
     <string name="tut5_perm">Time limits need these two permissions</string>
     <string name="tut6_title">Choose what to show on the home screen</string>
@@ -403,11 +403,11 @@
     <string name="q_showing_today">Showing today</string>
     <string name="tut_more_title">More things you can do</string>
     <string name="tut_more_body">Use only what you like.</string>
-    <string name="tut_more_journal">On days you feel like it, note what happened and what went well.</string>
+    <string name="tut_more_journal">Record what happened and what went well that day.</string>
     <string name="tut_more_quote">Save words you love, and one appears on the home screen each day. Tap \"Change\" to see another.</string>
-    <string name="tut_more_tasks">Tasks are sorted by deadline. In the morning, you can add today\'s tasks after your goal.</string>
+    <string name="tut_more_tasks">Tasks are sorted by deadline.\nUnchecked tasks carry over to tomorrow.</string>
     <string name="tut_more_tear_title">Daily calendar</string>
-    <string name="tut_more_tear">When you add your first goal or task of the day, the calendar flips and your remaining days drop by one.</string>
+    <string name="tut_more_tear">When you enter your first goal or task of the day,\nthe calendar flips and your remaining days drop by one.</string>
     <string name="goal_hint">e.g. Take a different route than usual</string>
     <string name="habits_reset">Checks clear every day at 0:00. The number on the right is your streak.</string>
     <string name="s_pages">Pages to show</string>
@@ -433,8 +433,8 @@
     <string name="focus_history">Recent focus time</string>
     <string name="focus_desc">Once started, only calls and your allowed apps can be opened until you finish. It shows how long you\'ve focused, and each day is recorded.</string>
     <string name="dur_h">%1$dh</string>
-    <string name="tut_more_habits">Check off habits to see your streak. Set a time to get a reminder if you forget.</string>
-    <string name="tut_more_focus">While it\'s on, only calls and the apps you chose can be used. It shows how long you\'ve focused.</string>
+    <string name="tut_more_habits">Check off a habit to see your streak.\nSet a time to get a notification if you forget.</string>
+    <string name="tut_more_focus">Once started, only the apps you chose can be opened.\nIt also shows how many minutes have passed.\nYou can stop focus time anytime.</string>
     <string name="tut7_pages">Hide pages you don\'t use with \"Pages to show\" in Settings (⚙).</string>
     <string name="ask_q1_hint">e.g. On the train</string>
     <string name="ask_q2_hint">e.g. Check tomorrow\'s meeting time</string>
@@ -455,7 +455,7 @@
     <string name="pay_future_title">What\'s next</string>
     <string name="pay_future_body">We haven\'t set a date yet, but we plan to make all features paid (about $20 a year). If you keep using Loosen from now on, your first year will be half price.</string>
     <string name="tut_more_ask_title">A pause before opening</string>
-    <string name="tut_more_ask">Before using your phone, write why you\'re opening it or solve one math problem. Turn it on in Condition or Settings.</string>
+    <string name="tut_more_ask">Before using your phone, write why you\'re using it\nor solve one 2-digit multiplication.\nTurn it on in Condition or Settings.</string>
     <string name="memo_hint">Jot down what comes to mind (shown when it ends)</string>
     <string name="memo_title_night">Note from last night</string>
     <string name="memo_title_focus">Note from your focus time</string>
@@ -485,7 +485,7 @@
     <string name="q_same_note">Shown at the same size and with the same line breaks as on the home screen.</string>
     <string name="q_text_hint">Words that stayed with you</string>
     <string name="tut_more_block_title">Blocked hours for each app</string>
-    <string name="tut_more_block">Long-press an app to block it at set times every day. e.g. no games in the morning.</string>
+    <string name="tut_more_block">Long-press an app in the list\nto block it at set times every day.\ne.g. no games from 11 PM to 7 AM.</string>
     <string name="vocab_title">Answer one card to unlock</string>
     <string name="vocab_sub_flip">Recall the answer, then tap \"Show answer\" to check.</string>
     <string name="vocab_show">Show answer</string>
@@ -529,7 +529,7 @@
     <string name="lp_cancel">Cancel change</string>
     <string name="lp_remove_sub">Takes effect tomorrow</string>
     <string name="tut_more_limit_title">Changing your time limits</string>
-    <string name="tut_more_limit">Raising or removing a limit starts tomorrow; lowering it applies now. Once a day, you can add 5 minutes after using it up.</string>
+    <string name="tut_more_limit">Raising or turning off a limit starts the next day.\nLowering a limit applies the same day.\nAfter using it up, you can add 5 minutes once a day.</string>
     <string name="focus_since">Focusing since %1$s</string>
     <string name="q_change">Change</string>
     <string name="extra_btn">Add %1$d more minutes</string>
@@ -540,4 +540,15 @@
     <string name="s_life_by_age">Set by age</string>
     <string name="err_life_end">Enter a date after today</string>
     <string name="tut6_reset">Back to recommended</string>
+    <string name="tut_more_night_title">Apps for night rest time</string>
+    <string name="tut_more_night">Choose apps you can open even during night rest time.\nPhone and camera always work.\nGames can\'t be chosen.</string>
+    <string name="camera">Camera</string>
+    <string name="na_title">Apps you can use during night rest time</string>
+    <string name="na_desc">Pick apps you may suddenly need at night (payments, transit, maps…). Phone and camera always work. Games can\'t be chosen. To add one during rest time, write a reason or solve one math problem.</string>
+    <string name="na_add">Add an app</string>
+    <string name="na_none">No apps besides phone and camera</string>
+    <string name="na_game">Games can\'t be chosen</string>
+    <string name="na_why">Why do you need this app now?</string>
+    <string name="na_why_hint">e.g. pay my share of the bill</string>
+    <string name="na_confirm">Add and open</string>
 </resources>

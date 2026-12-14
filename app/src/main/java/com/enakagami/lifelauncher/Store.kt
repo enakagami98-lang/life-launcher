@@ -125,7 +125,21 @@ class Store(context: Context) {
 
     fun finishTutorial() {
         tutorialDone = true
-        prefs.edit().putBoolean("tutorialDone", true).apply()
+        tutorialStep = -1
+        prefs.edit().putBoolean("tutorialDone", true).putInt("tutorialStep", -1).apply()
+    }
+
+    /**
+     * 使い方の途中のページ（-1＝見ていない）。2026-12-14 追加。
+     * 「ホームアプリに設定する」でこのアプリがホームになると、スマホがアプリを作り直すことがある。
+     * そのとき画面の中だけで覚えていると「使い方が途中で終わる」ので、ページを保存して続きから出す
+     */
+    var tutorialStep by mutableStateOf(prefs.getInt("tutorialStep", -1))
+        private set
+
+    fun saveTutorialStep(step: Int) {
+        tutorialStep = step
+        prefs.edit().putInt("tutorialStep", step).apply()
     }
 
     /** end を渡すと寿命は日付で決める。null なら「lifespan 歳まで」 */

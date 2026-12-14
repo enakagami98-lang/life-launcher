@@ -279,13 +279,13 @@
     <string name="tut2_body">Inserisci il compleanno e fino a che età vuoi vivere.\nI giorni rimasti appariranno nella schermata home.</string>
     <string name="tut2_result">Questi sono i giorni che ti restano. Fai in modo che oggi conti.</string>
     <string name="tut3_title">Fai apparire sempre questa schermata</string>
-    <string name="tut3_body">Vedrai i giorni rimasti ogni volta che sblocchi il telefono.\n\nTocca il pulsante, scegli \"Loosen\" e poi \"Imposta come predefinita\".</string>
+    <string name="tut3_body">Ogni volta che sblocchi il telefono,\nvedrai i giorni che ti restano.\n\nTocca il pulsante, scegli \"Loosen\" e tocca \"Imposta come predefinita\".</string>
     <string name="tut3_button">Imposta come app iniziale</string>
     <string name="tut3_ok">Loosen è la tua app iniziale</string>
     <string name="tut4_title">Scegli le app che usi di più</string>
     <string name="tut4_body">Queste app vanno in basso nella schermata home.\nScegli solo ciò che ti serve davvero, circa 5 al massimo.</string>
     <string name="tut5_title">Scegli le app che usi troppo</string>
-    <string name="tut5_body">Queste app ti fanno aspettare un momento e scegliere quanto usarle. Finito il limite giornaliero, non si aprono.</string>
+    <string name="tut5_body">Prima di aprire queste app decidi per quanti minuti usarle. Esaurito il limite giornaliero, non si aprono.</string>
     <string name="tut5_limit">Limite giornaliero</string>
     <string name="tut5_perm">I limiti richiedono queste due autorizzazioni</string>
     <string name="tut6_title">Scegli cosa mostrare nella schermata iniziale</string>
@@ -397,11 +397,11 @@
     <string name="q_showing_today">In mostra oggi</string>
     <string name="tut_more_title">Altre cose che puoi fare</string>
     <string name="tut_more_body">Usa solo ciò che ti piace.</string>
-    <string name="tut_more_journal">Nei giorni in cui ti va, annota cosa è successo e cosa è andato bene.</string>
+    <string name="tut_more_journal">Annota cosa è successo e cosa è andato bene quel giorno.</string>
     <string name="tut_more_quote">Salva frasi che ami e ogni giorno una appare nella home. Tocca \"Cambia\" per vederne un\'altra.</string>
-    <string name="tut_more_tasks">Ordinate per scadenza. Al mattino puoi aggiungere le attività di oggi dopo l\'obiettivo.</string>
+    <string name="tut_more_tasks">Ordinate per scadenza.\nQuelle non spuntate passano a domani.</string>
     <string name="tut_more_tear_title">Calendario a strappo</string>
-    <string name="tut_more_tear">Al primo obiettivo o attività del giorno, il calendario volta pagina e i giorni rimasti calano di uno.</string>
+    <string name="tut_more_tear">Quando inserisci il primo obiettivo o attività del giorno,\nil calendario si sfoglia e ti resta un giorno in meno.</string>
     <string name="goal_hint">es. fare una strada diversa dal solito</string>
     <string name="habits_reset">Le spunte si azzerano ogni giorno alle 0:00. Il numero a destra è la tua serie.</string>
     <string name="s_pages">Pagine visibili</string>
@@ -427,8 +427,8 @@
     <string name="focus_history">Concentrazione recente</string>
     <string name="focus_desc">Una volta avviato, fino alla fine si aprono solo le chiamate e le app consentite. Mostra da quanto sei concentrato e registra ogni giorno.</string>
     <string name="dur_h">%1$d h</string>
-    <string name="tut_more_habits">Spunta le abitudini per vedere la serie. Imposta un orario per un promemoria se te ne dimentichi.</string>
-    <string name="tut_more_focus">Mentre è attivo, funzionano solo le chiamate e le app scelte. Mostra da quanto sei concentrato.</string>
+    <string name="tut_more_habits">Spunta un\'abitudine per vedere la tua serie.\nImposta un orario per ricevere un avviso se te ne dimentichi.</string>
+    <string name="tut_more_focus">Una volta avviato, si aprono solo le app che hai scelto.\nMostra anche quanti minuti sono passati.\nPuoi terminare il tempo di concentrazione quando vuoi.</string>
     <string name="tut7_pages">Nascondi le pagine che non usi in «Pagine visibili» nelle Impostazioni (⚙).</string>
     <string name="ask_q1_hint">es. In treno</string>
     <string name="ask_q2_hint">es. Controllare l\'orario di domani</string>
@@ -449,7 +449,7 @@
     <string name="pay_future_title">Cosa succederà</string>
     <string name="pay_future_body">La data non è ancora decisa, ma prevediamo di rendere a pagamento tutte le funzioni (circa 20 dollari l\'anno). Chi continua a usare Loosen da adesso avrà il primo anno a metà prezzo.</string>
     <string name="tut_more_ask_title">Una pausa prima di aprire</string>
-    <string name="tut_more_ask">Prima di usare il telefono, scrivi perché lo apri o risolvi un calcolo. Attivalo in Condizione o Impostazioni.</string>
+    <string name="tut_more_ask">Prima di usare il telefono, scrivi perché lo usi\no risolvi una moltiplicazione a 2 cifre.\nAttivalo in Condizione o Impostazioni.</string>
     <string name="memo_hint">Annota ciò che ti viene in mente (mostrato alla fine)</string>
     <string name="memo_title_night">Nota della notte</string>
     <string name="memo_title_focus">Nota della concentrazione</string>
@@ -479,7 +479,7 @@
     <string name="q_same_note">Viene mostrato con la stessa dimensione e gli stessi a capo della schermata Home.</string>
     <string name="q_text_hint">Parole che ti hanno colpito</string>
     <string name="tut_more_block_title">Orari bloccati per app</string>
-    <string name="tut_more_block">Tieni premuta un\'app per bloccarla a orari fissi ogni giorno. Es.: niente giochi al mattino.</string>
+    <string name="tut_more_block">Tieni premuta un\'app nell\'elenco\nper bloccarla a orari fissi ogni giorno.\nEs.: niente giochi dalle 23 alle 7.</string>
     <string name="vocab_title">Rispondi a una scheda per usarlo</string>
     <string name="vocab_sub_flip">Ricorda la risposta, poi tocca \"Mostra risposta\" per verificare.</string>
     <string name="vocab_show">Mostra risposta</string>
@@ -523,7 +523,7 @@
     <string name="lp_cancel">Annulla modifica</string>
     <string name="lp_remove_sub">Vale da domani</string>
     <string name="tut_more_limit_title">Cambiare i limiti di tempo</string>
-    <string name="tut_more_limit">Alzare o togliere un limite vale da domani; abbassarlo subito. Una volta al giorno puoi aggiungere 5 minuti a limite finito.</string>
+    <string name="tut_more_limit">Alzare o togliere un limite vale dal giorno dopo.\nAbbassarlo vale subito.\nDopo averlo esaurito, puoi aggiungere 5 minuti una volta al giorno.</string>
     <string name="focus_since">Concentrato dalle %1$s</string>
     <string name="q_change">Cambia</string>
     <string name="extra_btn">Altri %1$d minuti</string>
@@ -534,4 +534,15 @@
     <string name="s_life_by_age">Imposta per età</string>
     <string name="err_life_end">Inserisci una data successiva a oggi</string>
     <string name="tut6_reset">Torna ai consigliati</string>
+    <string name="tut_more_night_title">App per il riposo notturno</string>
+    <string name="tut_more_night">Scegli app che si aprono anche durante il riposo notturno.\nTelefono e fotocamera funzionano sempre.\nI giochi non si possono scegliere.</string>
+    <string name="camera">Fotocamera</string>
+    <string name="na_title">App utilizzabili nel riposo notturno</string>
+    <string name="na_desc">Scegli le app che potrebbero servirti la sera per un imprevisto (pagamenti, trasporti, mappe…). Telefono e fotocamera funzionano sempre. I giochi non si possono scegliere. Per aggiungerne una durante il riposo, scrivi un motivo o risolvi un calcolo.</string>
+    <string name="na_add">Aggiungi un\'app</string>
+    <string name="na_none">Nessuna app oltre a telefono e fotocamera</string>
+    <string name="na_game">I giochi non si possono scegliere</string>
+    <string name="na_why">Perché ti serve questa app adesso?</string>
+    <string name="na_why_hint">Es.: pagare la mia parte del conto</string>
+    <string name="na_confirm">Aggiungi e apri</string>
 </resources>

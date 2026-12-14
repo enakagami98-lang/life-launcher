@@ -284,13 +284,13 @@
     <string name="tut2_body">생일과 몇 살까지 살고 싶은지 입력하세요.\n홈 화면에 남은 날수가 표시돼요.</string>
     <string name="tut2_result">이것이 당신에게 남은 날이에요. 오늘 하루를 소중히 살아요.</string>
     <string name="tut3_title">언제나 이 화면이 나오게 해요</string>
-    <string name="tut3_body">잠금을 풀 때마다 남은 날수가 눈에 들어와요.\n\n버튼을 누르고 \'Loosen\'을 고른 뒤 \'기본으로 설정\'을 누르세요.</string>
+    <string name="tut3_body">잠금을 해제할 때마다\n남은 날수가 눈에 들어옵니다.\n\n버튼을 누르고 \"Loosen\"을 선택한 뒤 \"기본으로 설정\"을 누르세요.</string>
     <string name="tut3_button">홈 앱으로 설정하기</string>
     <string name="tut3_ok">홈 앱으로 설정했어요</string>
     <string name="tut4_title">자주 쓰는 앱을 골라요</string>
     <string name="tut4_body">홈 화면 아래에 바로 열 수 있는 앱을 놓아요.\n꼭 필요한 것만 5개 정도까지 고르세요.</string>
     <string name="tut5_title">너무 많이 쓰게 되는 앱을 골라요</string>
-    <string name="tut5_body">고른 앱은 잠시 기다린 뒤 몇 분 쓸지 정하고 열어요. 하루 한도를 다 쓰면 열 수 없어요.</string>
+    <string name="tut5_body">선택한 앱은 열기 전에 몇 분 쓸지 정합니다. 하루 한도를 다 쓰면 열 수 없습니다.</string>
     <string name="tut5_limit">하루 한도</string>
     <string name="tut5_perm">사용 제한에는 다음 두 가지 권한이 필요해요</string>
     <string name="tut6_title">홈 화면에 보일 정보를 골라요</string>
@@ -402,11 +402,11 @@
     <string name="q_showing_today">오늘 표시 중</string>
     <string name="tut_more_title">이런 기능도 있어요</string>
     <string name="tut_more_body">쓰고 싶은 것만 쓰면 돼요.</string>
-    <string name="tut_more_journal">쓰고 싶은 날만 그날 있었던 일과 좋았던 일을 남겨요.</string>
+    <string name="tut_more_journal">그날 있었던 일과 좋았던 일을 기록할 수 있습니다.</string>
     <string name="tut_more_quote">좋아하는 말을 등록하면 매일 하나가 홈 화면에 나와요. \'바꾸기\'로 다른 말을 볼 수 있어요.</string>
-    <string name="tut_more_tasks">마감이 가까운 순으로 정렬돼요. 아침에 오늘의 목표 다음에 오늘의 할 일을 넣을 수 있어요.</string>
+    <string name="tut_more_tasks">마감이 가까운 순서로 정렬됩니다.\n체크하지 않은 것은 내일로 넘어갑니다.</string>
     <string name="tut_more_tear_title">달력 넘기기</string>
-    <string name="tut_more_tear">그날 처음 목표나 할 일을 넣으면 달력이 넘어가고 남은 날수가 하루 줄어요.</string>
+    <string name="tut_more_tear">그날 처음으로 목표나 할 일을 입력하면\n달력이 넘어가고 남은 날수가 하루 줄어듭니다.</string>
     <string name="goal_hint">예: 평소와 다른 길로 걷기</string>
     <string name="habits_reset">체크는 매일 0:00에 해제됩니다. 오른쪽 숫자는 이어 온 날수입니다.</string>
     <string name="s_pages">표시할 페이지</string>
@@ -432,8 +432,8 @@
     <string name="focus_history">최근 집중</string>
     <string name="focus_desc">시작하면 끝낼 때까지 전화와 \'쓸 수 있는 앱\'만 열 수 있어요. 몇 분 집중했는지 보여 주고 매일 기록해요.</string>
     <string name="dur_h">%1$d시간</string>
-    <string name="tut_more_habits">습관에 체크하면 이어 온 날수가 나와요. 시간을 정하면 잊었을 때 알려 줘요.</string>
-    <string name="tut_more_focus">시작하면 끝낼 때까지 전화와 고른 앱만 쓸 수 있어요. 몇 분 집중했는지 보여 줘요.</string>
+    <string name="tut_more_habits">습관에 체크하면 연속 일수가 나옵니다.\n시각을 정하면 잊었을 때 알림을 보냅니다.</string>
+    <string name="tut_more_focus">시작하면 선택한 앱 외에는 열 수 없습니다.\n시작한 지 몇 분 지났는지도 표시됩니다.\n집중 시간은 언제든 끝낼 수 있습니다.</string>
     <string name="tut7_pages">쓰지 않는 페이지는 설정(⚙)의 \'표시할 페이지\'에서 숨길 수 있어요.</string>
     <string name="ask_q1_hint">예: 지하철로 이동 중</string>
     <string name="ask_q2_hint">예: 내일 모이는 시간 확인</string>
@@ -454,7 +454,7 @@
     <string name="pay_future_title">앞으로에 대해</string>
     <string name="pay_future_body">시기는 정해지지 않았지만 앞으로 모든 기능을 유료(연 20달러 정도)로 바꿀 예정입니다. 지금부터 계속 써 주시는 분은 첫해를 반값으로 해 드려요.</string>
     <string name="tut_more_ask_title">열기 전의 한 숨</string>
-    <string name="tut_more_ask">휴대폰을 쓰기 전에 여는 이유를 쓰거나 계산 문제를 하나 풀어요. \'컨디션\' 화면이나 설정에서 켤 수 있어요.</string>
+    <string name="tut_more_ask">휴대폰을 열기 전에 사용하는 이유를 쓰거나\n두 자리 곱셈을 한 문제 풉니다.\n\"몸 상태\"나 설정에서 켤 수 있습니다.</string>
     <string name="memo_hint">떠오른 것을 메모 (끝나면 표시돼요)</string>
     <string name="memo_title_night">잠자는 시간의 메모</string>
     <string name="memo_title_focus">집중 중의 메모</string>
@@ -484,7 +484,7 @@
     <string name="q_same_note">홈 화면에 나올 때와 같은 크기, 같은 줄바꿈으로 보여요.</string>
     <string name="q_text_hint">마음에 남은 말</string>
     <string name="tut_more_block_title">앱별 사용 금지 시간</string>
-    <string name="tut_more_block">앱을 길게 누르면 매일 정한 시간에만 못 열게 할 수 있어요. 예: 아침엔 게임 안 열기.</string>
+    <string name="tut_more_block">목록에서 앱을 길게 누르면\n매일 정해진 시간에 열 수 없게 할 수 있습니다.\n예: 23시~7시에는 게임을 열지 않기.</string>
     <string name="vocab_title">한 문제 맞히면 사용할 수 있어요</string>
     <string name="vocab_sub_flip">문제를 보고 답을 떠올렸다면 \'답 보기\'로 확인하세요.</string>
     <string name="vocab_show">답 보기</string>
@@ -528,7 +528,7 @@
     <string name="lp_cancel">예약 취소</string>
     <string name="lp_remove_sub">내일부터 적용됩니다</string>
     <string name="tut_more_limit_title">사용 시간 한도를 바꿀 때</string>
-    <string name="tut_more_limit">한도를 늘리거나 없애면 내일부터, 줄이면 바로 적용돼요. 다 쓴 날에는 한 번만 5분 연장할 수 있어요.</string>
+    <string name="tut_more_limit">한도를 늘리거나 끄는 것은 다음 날부터.\n한도를 줄이는 것은 당일에 반영됩니다.\n다 쓴 뒤에는 하루 한 번 5분 연장할 수 있습니다.</string>
     <string name="focus_since">%1$s부터 집중 중</string>
     <string name="q_change">바꾸기</string>
     <string name="extra_btn">%1$d분 더 연장하기</string>
@@ -539,4 +539,15 @@
     <string name="s_life_by_age">나이로 정하기</string>
     <string name="err_life_end">오늘 이후의 날짜를 입력하세요</string>
     <string name="tut6_reset">추천으로 되돌리기</string>
+    <string name="tut_more_night_title">휴식 시간에 쓸 수 있는 앱</string>
+    <string name="tut_more_night">밤 휴식 시간에도 열 수 있는 앱을 고를 수 있습니다.\n전화와 카메라는 언제든 열 수 있습니다.\n게임은 고를 수 없습니다.</string>
+    <string name="camera">카메라</string>
+    <string name="na_title">밤 휴식 시간에도 쓸 수 있는 앱</string>
+    <string name="na_desc">갑작스러운 일정으로 밤에도 필요한 앱(결제, 환승, 지도 등)을 고를 수 있습니다. 전화와 카메라는 언제든 쓸 수 있습니다. 게임은 고를 수 없습니다. 휴식 시간 중에 추가할 때는 이유를 쓰거나 계산 문제를 한 개 풉니다.</string>
+    <string name="na_add">앱 추가</string>
+    <string name="na_none">전화와 카메라 외에 쓸 수 있는 앱이 없습니다</string>
+    <string name="na_game">게임은 고를 수 없습니다</string>
+    <string name="na_why">왜 지금 이 앱이 필요한가요?</string>
+    <string name="na_why_hint">예: 회식비 더치페이하기</string>
+    <string name="na_confirm">추가하고 열기</string>
 </resources>

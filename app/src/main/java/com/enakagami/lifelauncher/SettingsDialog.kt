@@ -130,7 +130,7 @@ fun SettingsDialog(store: Store, apps: List<AppInfo>, onDismiss: () -> Unit, onT
                 PagesSection(store)
                 ReminderSection(apps)
                 UnlockSection()
-                LockSection()
+                LockSection(apps)
 
                 if (BuildConfig.PAYWALL) {
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp).fillMaxWidth()) {

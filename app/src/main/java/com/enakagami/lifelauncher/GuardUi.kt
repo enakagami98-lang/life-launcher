@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -174,8 +177,8 @@ private fun LooseningKnot(progress: Float, modifier: Modifier) {
 
 /** 使えない時間帯に、ホーム画面の代わりに出す画面。夜のおやすみ時間は、設定の色に関係なく夜空のデザインに統一する */
 @Composable
-fun LockScreen(name: String, until: String, now: LocalTime, night: Boolean) {
-    if (night) { NightLockScreen(name, until); return }
+fun LockScreen(name: String, until: String, now: LocalTime, night: Boolean, apps: List<AppInfo> = emptyList()) {
+    if (night) { NightLockScreen(name, until, apps); return }
     val context = LocalContext.current
     Column(
         Modifier.fillMaxSize().padding(32.dp),
@@ -198,7 +201,7 @@ private val NightText = Color(0xFFFFF7DA)
 private val Moon = Color(0xFFF2B84B)
 
 @Composable
-private fun NightLockScreen(name: String, until: String) {
+private fun NightLockScreen(name: String, until: String, apps: List<AppInfo>) {
     val context = LocalContext.current
     // 夜空の上では、時計や電池のアイコンを白にする（この画面を閉じたら元に戻す）
     val view = LocalView.current
@@ -216,7 +219,11 @@ private fun NightLockScreen(name: String, until: String) {
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(NightTop, NightBottom))),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.imePadding().padding(32.dp)) {
+        // 使えるアプリ・カメラのボタンが増えても収まるよう、全体をスクロールできるようにする（2026-12-14）
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.systemBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(32.dp),
+        ) {
             // 三日月：黄色い円から、少しずらした円をくり抜く
             Canvas(Modifier.size(72.dp).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
                 val r = size.minDimension / 2.2f
@@ -236,8 +243,10 @@ private fun NightLockScreen(name: String, until: String) {
             // 夜の間に思いついたことのメモ（朝、おやすみ時間が終わったら表示する）
             Spacer(Modifier.height(28.dp))
             ModeMemoField("night", NightText)
-        }
-        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 120.dp)) {
+            // カメラ・おやすみ時間でも使えるアプリ（その場で足すときは理由か算数）・電話
+            Spacer(Modifier.height(32.dp))
+            NightAppButtons(apps, NightTop, NightText.copy(alpha = 0.9f))
+            Spacer(Modifier.height(16.dp))
             CallButton(NightText.copy(alpha = 0.85f)) { Guard.allowUntil = System.currentTimeMillis() + 10 * 60_000; dial(context) }
         }
     }

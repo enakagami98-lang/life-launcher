@@ -280,13 +280,13 @@
     <string name="tut2_body">Gib deinen Geburtstag ein und wie alt du werden möchtest.\nDeine verbleibenden Tage erscheinen auf dem Startbildschirm.</string>
     <string name="tut2_result">So viele Tage bleiben dir. Mach den heutigen Tag zählen.</string>
     <string name="tut3_title">Diesen Bildschirm immer anzeigen</string>
-    <string name="tut3_body">Bei jedem Entsperren siehst du deine verbleibenden Tage.\n\nTippe auf den Button, wähle „Loosen“ und dann „Als Standard festlegen“.</string>
+    <string name="tut3_body">Bei jedem Entsperren\nsiehst du deine verbleibenden Tage.\n\nTippe auf den Knopf, wähle „Loosen“ und tippe auf „Als Standard festlegen“.</string>
     <string name="tut3_button">Als Start-App festlegen</string>
     <string name="tut3_ok">Loosen ist deine Start-App</string>
     <string name="tut4_title">Wähle deine wichtigsten Apps</string>
     <string name="tut4_body">Diese Apps liegen unten auf dem Startbildschirm.\nWähle nur, was du wirklich brauchst, etwa 5 höchstens.</string>
     <string name="tut5_title">Wähle Apps, die du zu viel nutzt</string>
-    <string name="tut5_body">Diese Apps lassen dich kurz warten und wählen, wie lange du sie nutzt. Ist das Tageslimit aufgebraucht, öffnen sie nicht mehr.</string>
+    <string name="tut5_body">Vor dem Öffnen dieser Apps legst du fest, wie viele Minuten du sie nutzt. Ist das Tageslimit aufgebraucht, öffnen sie sich nicht.</string>
     <string name="tut5_limit">Tageslimit</string>
     <string name="tut5_perm">Für Zeitlimits braucht es diese zwei Berechtigungen</string>
     <string name="tut6_title">Wähle, was auf dem Startbildschirm steht</string>
@@ -398,11 +398,11 @@
     <string name="q_showing_today">Wird heute angezeigt</string>
     <string name="tut_more_title">Was du noch tun kannst</string>
     <string name="tut_more_body">Nutze nur, was dir gefällt.</string>
-    <string name="tut_more_journal">An Tagen, an denen du magst, notiere, was passiert ist und was gut lief.</string>
+    <string name="tut_more_journal">Halte fest, was an dem Tag passiert ist und was gut lief.</string>
     <string name="tut_more_quote">Speichere Worte, die du magst, und täglich erscheint eins auf dem Startbildschirm. Tippe auf „Wechseln“ für ein anderes.</string>
-    <string name="tut_more_tasks">Nach Frist sortiert. Morgens kannst du nach deinem Ziel die heutigen Aufgaben eintragen.</string>
+    <string name="tut_more_tasks">Sortiert nach Fälligkeit.\nNicht abgehakte Aufgaben wandern auf morgen.</string>
     <string name="tut_more_tear_title">Abreißkalender</string>
-    <string name="tut_more_tear">Bei deinem ersten Ziel oder deiner ersten Aufgabe des Tages blättert der Kalender um und deine Tage sinken um eins.</string>
+    <string name="tut_more_tear">Wenn du das erste Ziel oder die erste Aufgabe des Tages eingibst,\nblättert der Kalender um und dir bleibt ein Tag weniger.</string>
     <string name="goal_hint">z. B. einen anderen Weg als sonst gehen</string>
     <string name="habits_reset">Häkchen werden jeden Tag um 0:00 entfernt. Die Zahl rechts ist deine Serie.</string>
     <string name="s_pages">Angezeigte Seiten</string>
@@ -428,8 +428,8 @@
     <string name="focus_history">Letzte Fokuszeiten</string>
     <string name="focus_desc">Nach dem Start lassen sich bis zum Beenden nur Anrufe und deine erlaubten Apps öffnen. Es zeigt, wie lange du fokussiert bist, und wird täglich gespeichert.</string>
     <string name="dur_h">%1$d Std.</string>
-    <string name="tut_more_habits">Hake Gewohnheiten ab und sieh deine Serie. Mit einer Uhrzeit wirst du erinnert, falls du es vergisst.</string>
-    <string name="tut_more_focus">Währenddessen gehen nur Anrufe und die gewählten Apps. Es zeigt, wie lange du fokussiert bist.</string>
+    <string name="tut_more_habits">Hake Gewohnheiten ab, um deine Serie zu sehen.\nMit einer Uhrzeit wirst du erinnert, wenn du sie vergisst.</string>
+    <string name="tut_more_focus">Nach dem Start lassen sich nur deine gewählten Apps öffnen.\nAußerdem siehst du, wie viele Minuten vergangen sind.\nDie Fokuszeit kannst du jederzeit beenden.</string>
     <string name="tut7_pages">Nicht genutzte Seiten blendest du unter „Angezeigte Seiten“ in den Einstellungen (⚙) aus.</string>
     <string name="ask_q1_hint">z. B. Im Zug</string>
     <string name="ask_q2_hint">z. B. Uhrzeit für morgen nachsehen</string>
@@ -450,7 +450,7 @@
     <string name="pay_future_title">Wie es weitergeht</string>
     <string name="pay_future_body">Ein Termin steht noch nicht fest, aber wir planen, alle Funktionen kostenpflichtig zu machen (etwa 20 Dollar im Jahr). Wer Loosen ab jetzt weiter nutzt, zahlt im ersten Jahr nur die Hälfte.</string>
     <string name="tut_more_ask_title">Eine Pause vor dem Öffnen</string>
-    <string name="tut_more_ask">Bevor du das Handy nutzt, schreib, warum du es öffnest, oder löse eine Rechenaufgabe. Einschalten unter Befinden oder Einstellungen.</string>
+    <string name="tut_more_ask">Bevor du das Handy nutzt, schreibst du den Grund auf\noder löst eine zweistellige Multiplikation.\nEinschalten unter Zustand oder Einstellungen.</string>
     <string name="memo_hint">Notiere, was dir einfällt (wird am Ende gezeigt)</string>
     <string name="memo_title_night">Notiz aus der Nacht</string>
     <string name="memo_title_focus">Notiz aus der Fokuszeit</string>
@@ -480,7 +480,7 @@
     <string name="q_same_note">Wird in derselben Größe und mit denselben Zeilenumbrüchen wie auf dem Startbildschirm angezeigt.</string>
     <string name="q_text_hint">Worte, die dich bewegt haben</string>
     <string name="tut_more_block_title">Sperrzeiten pro App</string>
-    <string name="tut_more_block">Halte eine App gedrückt, um sie täglich zu festen Zeiten zu sperren. Z. B. morgens keine Spiele.</string>
+    <string name="tut_more_block">Halte eine App in der Liste gedrückt,\num sie täglich zu festen Zeiten zu sperren.\nZ. B. keine Spiele von 23 bis 7 Uhr.</string>
     <string name="vocab_title">Eine Karte beantworten, dann geht\'s los</string>
     <string name="vocab_sub_flip">Erinnere dich an die Antwort und tippe auf „Antwort zeigen“, um sie zu prüfen.</string>
     <string name="vocab_show">Antwort zeigen</string>
@@ -524,7 +524,7 @@
     <string name="lp_cancel">Änderung zurücknehmen</string>
     <string name="lp_remove_sub">Gilt ab morgen</string>
     <string name="tut_more_limit_title">Zeitlimits ändern</string>
-    <string name="tut_more_limit">Limit erhöhen oder entfernen gilt ab morgen, senken sofort. Einmal am Tag kannst du nach dem Aufbrauchen 5 Minuten verlängern.</string>
+    <string name="tut_more_limit">Ein Limit erhöhen oder ausschalten gilt ab dem nächsten Tag.\nEin Limit senken gilt sofort.\nIst es aufgebraucht, kannst du einmal am Tag 5 Minuten verlängern.</string>
     <string name="focus_since">Fokussiert seit %1$s</string>
     <string name="q_change">Wechseln</string>
     <string name="extra_btn">%1$d Minuten verlängern</string>
@@ -535,4 +535,15 @@
     <string name="s_life_by_age">Per Alter festlegen</string>
     <string name="err_life_end">Gib ein Datum nach heute ein</string>
     <string name="tut6_reset">Auf Empfehlung zurücksetzen</string>
+    <string name="tut_more_night_title">Apps für die Ruhezeit</string>
+    <string name="tut_more_night">Wähle Apps, die auch in der nächtlichen Ruhezeit offen sind.\nTelefon und Kamera gehen immer.\nSpiele können nicht gewählt werden.</string>
+    <string name="camera">Kamera</string>
+    <string name="na_title">Apps in der nächtlichen Ruhezeit</string>
+    <string name="na_desc">Wähle Apps, die du abends kurzfristig brauchen könntest (Bezahlen, Fahrplan, Karten …). Telefon und Kamera gehen immer. Spiele können nicht gewählt werden. Wenn du während der Ruhezeit eine hinzufügst, schreibst du einen Grund oder löst eine Rechenaufgabe.</string>
+    <string name="na_add">App hinzufügen</string>
+    <string name="na_none">Außer Telefon und Kamera keine Apps</string>
+    <string name="na_game">Spiele können nicht gewählt werden</string>
+    <string name="na_why">Warum brauchst du diese App gerade?</string>
+    <string name="na_why_hint">Z. B. meinen Anteil der Rechnung zahlen</string>
+    <string name="na_confirm">Hinzufügen und öffnen</string>
 </resources>
