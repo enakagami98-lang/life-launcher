@@ -32,6 +32,8 @@ expect_no_text "設定前は目標の画面は出ない" "夜のおやすみ時�
 $UI tap "設定" >/dev/null; sleep 2
 $UI tap "23:00" >/dev/null; sleep 2; $UI tap "${S}時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1; $UI tap "決定" >/dev/null; sleep 1
 $UI tap "06:00" >/dev/null; sleep 2; $UI tap "$((10#$H))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1; $UI tap "決定" >/dev/null; sleep 1
+# 設定が長くなった（2026-12-14 おやすみ時間に使えるアプリ）ので、見えるところまで下げてから確かめる
+$UI see "最初に今日の目標を決める" >/dev/null
 expect_text "目標のスイッチがある" "最初に今日の目標を決める"
 $UI tap "夜をオンにする" >/dev/null; sleep 3; snap goal_screen
 expect_text "目標の画面が出る" "夜のおやすみ時間が終わりました"
@@ -56,7 +58,9 @@ expect_text "決めた目標が帯で出る" "abc"
 adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 8
 expect_text "タスクを入れるまでは戻される" "そのまま持ち越しています"
 lang en-US
-$UI tapclass android.widget.EditText >/dev/null; sleep 4; softword xyz; sleep 1
+# キーボードが出る前に打つと入らないので、入っていなければもう一度打つ
+$UI tapclass android.widget.EditText >/dev/null; sleep 6; softword xyz; sleep 1
+$UI has "xyz" >/dev/null || { $UI tapclass android.widget.EditText >/dev/null; sleep 4; softword xyz; sleep 1; }
 $UI tap "Add a task" >/dev/null; sleep 2; snap task_added
 expect_text "朝の画面でタスクを追加できる" "xyz"
 lang ja-JP

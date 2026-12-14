@@ -288,3 +288,11 @@
 - e2e：night.sh を新設（21項目）、focus.sh（カメラのボタン・集中タイムの文言）、tutorial.sh（force-stop しても同じページから続く・日本語に切り替わるまで待つ）
 - 実機で確認してほしいこと：ゲームが選べないか（仮想スマホにゲームが無い）、実機のカメラアプリ名がカメラ扱いになるか
 - 2026-12-14 loosen-site も v1.0.89 に合わせた：夜の画面の絵に「カメラ・地図・電話」、説明に「電話とカメラはいつでも／夜も使えるアプリを選べる（ゲーム不可）」（日英）。プライバシーポリシーは許可・集めるデータが変わらないので据え置き
+
+## 2026-12-14（2回目）習慣の曜日・トップの虫眼鏡・分かり切った説明文の削除（v1.0.90）
+- 習慣の曜日：Item.days（1＝月…7＝日、null＝毎日。保存は habits の JSON に "days"）。**継続日数はやる日だけ数える**（ユーザー：「継続は毎日やることと同義じゃない」。月水金なら1週目3、2週目6）。やらない日は数えない・途切れない、今日がやる日で未チェックでも今日のうちは途切れない、やらない日のチェックは数えない。計算は Habits.kt の habitStreakOf（単体テスト HabitStreakTest）
+  - 編集は HabitDialog の曜日の丸（最初は全部＝毎日、0個は保存不可）。トップの習慣カードは今日やる習慣だけ（無ければ habits_none_today）。HabitRemind はやる日だけ
+- 虫眼鏡：LifePage の歯車の左。SearchDialog → Intent.ACTION_VIEW で検索URL（Search.kt の SEARCH_ENGINES：Google / Yahoo! JAPAN / Bing / DuckDuckGo）。Store.searchEngine（prefs "searchEngine"）。設定の「検索」で選ぶ。Safari は Android に無いので入れていない
+- 説明文の削除（ユーザーの方針：AIっぽい、分かり切ったことは書かない。**新しい説明文を書くときも同じ**）：j_intro・q_same_note は表示しない、habits_reset・j_autosave・tasks_empty・items_empty・mt_sub・math_sub は一部を削った。opt_edit_hint は元から未使用。「また明日」「AIに分析がおすすめ」「目標を決めてからスマホを使いましょう」はユーザーの判断で残す
+- 使い方：tut_more_focus・tut_more_habits（曜日の1行は追加）・tut_more_tear をユーザー指定の改行で、「検索」のカードを最後に。文字は i18n/dec14b.py
+- e2e：focus.sh（虫眼鏡・Days・「The number on the right」なし）、goal.sh（朝のタスク画面の確認文を「そのまま持ち越しています」に）
