@@ -7,7 +7,8 @@ N=0
 log() { echo "$*" | tee -a $R; }
 top() { adb shell dumpsys activity activities | grep -m1 topResumedActivity | grep -o '[a-z0-9.]*/[A-Za-z0-9.]*' | head -1; }
 snap() { N=$((N+1)); f=$(printf "%02d_%s" $N "$1"); adb exec-out screencap -p > $OUT/$f.png; log "   [撮影 $f] 表示中アプリ=$(top)"; }
-declare -A K=( [a]="112 1868" [b]="648 2024" [c]="432 2024" )
+# 英字キーボードの位置（x・y・z はタスク入力用。無いと打てず、以降の確認がすべて失敗していた）
+declare -A K=( [a]="112 1868" [b]="648 2024" [c]="432 2024" [x]="325 2024" [y]="593 1712" [z]="218 2024" )
 softword() { w=$1; for ((i=0;i<${#w};i++)); do adb shell input tap ${K[${w:$i:1}]}; sleep 1; done; }
 key() { adb shell input keyevent "$@"; sleep 2; }
 ok() { log "PASS | $1"; }
