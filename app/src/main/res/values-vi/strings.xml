@@ -537,10 +537,10 @@
     <string name="err_life_end">Hãy nhập một ngày sau hôm nay</string>
     <string name="tut6_reset">Trở về mặc định đề xuất</string>
     <string name="tut_more_night_title">Ứng dụng dùng trong giờ nghỉ</string>
-    <string name="tut_more_night">Chọn ứng dụng mở được cả trong giờ nghỉ ngơi ban đêm.\nĐiện thoại và máy ảnh luôn dùng được.\nKhông thể chọn game.</string>
+    <string name="tut_more_night">Chọn ứng dụng có thể mở ngay cả trong giờ nghỉ ban đêm.\nMỗi lần mở được 5 phút, danh sách được xóa vào buổi sáng.\nCó thể hoãn giờ bắt đầu tối nay tối đa 2 giờ (mỗi tuần 1 lần).\nĐiện thoại và máy ảnh luôn dùng được.\nKhông thể chọn trò chơi.</string>
     <string name="camera">Máy ảnh</string>
     <string name="na_title">Ứng dụng dùng được trong giờ nghỉ ban đêm</string>
-    <string name="na_desc">Chọn ứng dụng có thể cần gấp vào buổi tối (thanh toán, đi lại, bản đồ…). Điện thoại và máy ảnh luôn dùng được. Không thể chọn game. Nếu thêm trong giờ nghỉ, hãy viết lý do hoặc giải một phép tính.</string>
+    <string name="na_desc">Chọn ứng dụng có thể bất chợt cần vào ban đêm (thanh toán, đi lại, bản đồ…). Điện thoại và máy ảnh luôn dùng được. Không thể chọn trò chơi. Khi thêm trong giờ nghỉ, hãy viết lý do hoặc giải một phép tính. Sau 5 phút bạn sẽ quay lại màn hình nghỉ. Mọi ứng dụng đã chọn sẽ bị gỡ khi giờ nghỉ kết thúc.</string>
     <string name="na_add">Thêm ứng dụng</string>
     <string name="na_none">Không có ứng dụng nào ngoài điện thoại và máy ảnh</string>
     <string name="na_game">Không thể chọn game</string>
@@ -555,4 +555,13 @@
     <string name="s_search">Tìm kiếm (kính lúp trên màn hình chính)</string>
     <string name="tut_more_search_title">Tìm kiếm</string>
     <string name="tut_more_search">Nhấn kính lúp trên màn hình chính\nđể tìm ngay bằng công cụ đã chọn.</string>
+    <string name="nd_title">Chỉ hoãn tối nay</string>
+    <string name="nd_rule">Tối đa 2 giờ, mỗi tuần 1 lần</string>
+    <string name="nd_pick">Tối nay bắt đầu lúc mấy giờ?</string>
+    <string name="nd_why">Bạn sẽ làm gì?</string>
+    <string name="nd_why_hint">vd: chơi game với bạn bè</string>
+    <string name="nd_confirm">Hoãn</string>
+    <string name="nd_set">Tối nay bắt đầu lúc %1$s</string>
+    <string name="nd_used">Tuần này đã dùng (đặt lại vào thứ Hai)</string>
+    <string name="nd_cancel">Hoàn tác</string>
 </resources>

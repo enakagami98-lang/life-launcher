@@ -537,10 +537,10 @@
     <string name="err_life_end">आज के बाद की तारीख़ डालें</string>
     <string name="tut6_reset">सुझाई गई सेटिंग पर लौटें</string>
     <string name="tut_more_night_title">आराम समय में चलने वाले ऐप</string>
-    <string name="tut_more_night">ऐसे ऐप चुनें जो रात के आराम समय में भी खुलें।\nफ़ोन और कैमरा हमेशा चलते हैं।\nगेम नहीं चुन सकते।</string>
+    <string name="tut_more_night">ऐसे ऐप चुनें जो रात के आराम में भी खुल सकें।\nहर बार 5 मिनट, और सुबह सूची साफ़ हो जाती है।\nआज रात की शुरुआत 2 घंटे तक टाल सकते हैं (हफ़्ते में 1 बार)।\nफ़ोन और कैमरा हमेशा चलते हैं।\nगेम नहीं चुने जा सकते।</string>
     <string name="camera">कैमरा</string>
     <string name="na_title">रात के आराम समय में चलने वाले ऐप</string>
-    <string name="na_desc">ऐसे ऐप चुनें जिनकी रात में अचानक ज़रूरत पड़ सकती है (भुगतान, यात्रा, नक्शा…)। फ़ोन और कैमरा हमेशा चलते हैं। गेम नहीं चुन सकते। आराम समय के दौरान जोड़ने के लिए कारण लिखें या एक सवाल हल करें।</string>
+    <string name="na_desc">रात में अचानक ज़रूरत पड़ने वाले ऐप चुनें (भुगतान, यात्रा, मैप…)। फ़ोन और कैमरा हमेशा चलते हैं। गेम नहीं चुने जा सकते। आराम के समय में जोड़ने के लिए वजह लिखें या एक गणित का सवाल हल करें। खोलने के 5 मिनट बाद आप आराम वाली स्क्रीन पर लौट आएँगे। आराम का समय ख़त्म होते ही चुने गए सारे ऐप हट जाते हैं।</string>
     <string name="na_add">ऐप जोड़ें</string>
     <string name="na_none">फ़ोन और कैमरा के अलावा कोई ऐप नहीं</string>
     <string name="na_game">गेम नहीं चुन सकते</string>
@@ -555,4 +555,13 @@
     <string name="s_search">खोज (होम स्क्रीन का आवर्धक लेंस)</string>
     <string name="tut_more_search_title">खोज</string>
     <string name="tut_more_search">होम स्क्रीन के आवर्धक लेंस से\nचुने हुए सर्च इंजन में तुरंत खोजें।</string>
+    <string name="nd_title">सिर्फ़ आज रात टालें</string>
+    <string name="nd_rule">ज़्यादा से ज़्यादा 2 घंटे, हफ़्ते में 1 बार</string>
+    <string name="nd_pick">आज रात कितने बजे से शुरू करें?</string>
+    <string name="nd_why">आप क्या करेंगे?</string>
+    <string name="nd_why_hint">जैसे: दोस्तों के साथ गेम खेलना</string>
+    <string name="nd_confirm">टालें</string>
+    <string name="nd_set">आज रात %1$s से</string>
+    <string name="nd_used">इस हफ़्ते इस्तेमाल हो चुका (सोमवार को फिर मिलेगा)</string>
+    <string name="nd_cancel">वापस लें</string>
 </resources>

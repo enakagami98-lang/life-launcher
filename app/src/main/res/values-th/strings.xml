@@ -537,10 +537,10 @@
     <string name="err_life_end">ใส่วันที่หลังจากวันนี้</string>
     <string name="tut6_reset">กลับไปใช้ค่าที่แนะนำ</string>
     <string name="tut_more_night_title">แอปที่ใช้ได้ในเวลาพักผ่อน</string>
-    <string name="tut_more_night">เลือกแอปที่เปิดได้แม้ในเวลาพักผ่อนตอนกลางคืน\nโทรศัพท์และกล้องใช้ได้เสมอ\nเลือกเกมไม่ได้</string>
+    <string name="tut_more_night">เลือกแอปที่เปิดได้แม้ในเวลาพักกลางคืน\nเปิดได้ครั้งละ 5 นาที และรายการจะล้างตอนเช้า\nเลื่อนเวลาเริ่มคืนนี้ได้สูงสุด 2 ชั่วโมง (สัปดาห์ละครั้ง)\nโทรศัพท์และกล้องใช้ได้เสมอ\nเลือกเกมไม่ได้</string>
     <string name="camera">กล้อง</string>
     <string name="na_title">แอปที่ใช้ได้ในเวลาพักผ่อนตอนกลางคืน</string>
-    <string name="na_desc">เลือกแอปที่อาจต้องใช้กะทันหันตอนกลางคืน (จ่ายเงิน การเดินทาง แผนที่ ฯลฯ) โทรศัพท์และกล้องใช้ได้เสมอ เลือกเกมไม่ได้ ถ้าเพิ่มระหว่างเวลาพักผ่อน ต้องเขียนเหตุผลหรือแก้โจทย์เลข 1 ข้อ</string>
+    <string name="na_desc">เลือกแอปที่อาจต้องใช้กะทันหันตอนกลางคืน (ชำระเงิน เดินทาง แผนที่ ฯลฯ) โทรศัพท์และกล้องใช้ได้เสมอ เลือกเกมไม่ได้ ถ้าเพิ่มระหว่างเวลาพัก ต้องเขียนเหตุผลหรือแก้โจทย์เลข 1 ข้อ เปิดแล้ว 5 นาทีจะกลับไปหน้าพัก แอปที่เลือกทั้งหมดจะถูกนำออกเมื่อเวลาพักจบ</string>
     <string name="na_add">เพิ่มแอป</string>
     <string name="na_none">ไม่มีแอปอื่นนอกจากโทรศัพท์และกล้อง</string>
     <string name="na_game">เลือกเกมไม่ได้</string>
@@ -555,4 +555,13 @@
     <string name="s_search">ค้นหา (แว่นขยายบนหน้าหลัก)</string>
     <string name="tut_more_search_title">ค้นหา</string>
     <string name="tut_more_search">แตะแว่นขยายบนหน้าหลัก\nเพื่อค้นหาด้วยเครื่องมือที่เลือกได้ทันที</string>
+    <string name="nd_title">เลื่อนเฉพาะคืนนี้</string>
+    <string name="nd_rule">สูงสุด 2 ชั่วโมง สัปดาห์ละครั้ง</string>
+    <string name="nd_pick">คืนนี้จะเริ่มกี่โมง?</string>
+    <string name="nd_why">จะทำอะไร?</string>
+    <string name="nd_why_hint">เช่น เล่นเกมกับเพื่อน</string>
+    <string name="nd_confirm">เลื่อน</string>
+    <string name="nd_set">คืนนี้เริ่ม %1$s</string>
+    <string name="nd_used">สัปดาห์นี้ใช้ไปแล้ว (รีเซ็ตวันจันทร์)</string>
+    <string name="nd_cancel">ยกเลิก</string>
 </resources>

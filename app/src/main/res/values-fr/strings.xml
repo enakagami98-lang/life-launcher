@@ -535,10 +535,10 @@
     <string name="err_life_end">Saisissez une date postérieure à aujourd\'hui</string>
     <string name="tut6_reset">Revenir aux recommandations</string>
     <string name="tut_more_night_title">Applis pour le repos du soir</string>
-    <string name="tut_more_night">Choisissez des applis utilisables même pendant le repos du soir.\nTéléphone et appareil photo marchent toujours.\nLes jeux ne peuvent pas être choisis.</string>
+    <string name="tut_more_night">Choisissez des apps utilisables même pendant le repos nocturne.\nChaque ouverture dure 5 minutes et la liste s\'efface le matin.\nVous pouvez retarder le début de ce soir jusqu\'à 2 heures (une fois par semaine).\nLe téléphone et l\'appareil photo fonctionnent toujours.\nLes jeux ne peuvent pas être choisis.</string>
     <string name="camera">Appareil photo</string>
     <string name="na_title">Applis utilisables pendant le repos du soir</string>
-    <string name="na_desc">Choisissez les applis dont vous pourriez avoir besoin le soir en cas d\'imprévu (paiement, transports, cartes…). Téléphone et appareil photo marchent toujours. Les jeux ne peuvent pas être choisis. Pour en ajouter une pendant le repos, écrivez une raison ou résolvez un calcul.</string>
+    <string name="na_desc">Choisissez les apps dont vous pourriez avoir besoin la nuit (paiement, transports, cartes…). Le téléphone et l\'appareil photo fonctionnent toujours. Les jeux ne peuvent pas être choisis. Pour en ajouter une pendant le repos, écrivez une raison ou résolvez un calcul. Après 5 minutes, vous revenez à l\'écran de repos. Toutes les apps choisies sont retirées à la fin du repos.</string>
     <string name="na_add">Ajouter une appli</string>
     <string name="na_none">Aucune appli en dehors du téléphone et de l\'appareil photo</string>
     <string name="na_game">Les jeux ne peuvent pas être choisis</string>
@@ -553,4 +553,13 @@
     <string name="s_search">Recherche (loupe de l\'écran d\'accueil)</string>
     <string name="tut_more_search_title">Recherche</string>
     <string name="tut_more_search">Touchez la loupe de l\'écran d\'accueil\npour chercher tout de suite avec le moteur choisi.</string>
+    <string name="nd_title">Retarder ce soir seulement</string>
+    <string name="nd_rule">Jusqu\'à 2 heures, une fois par semaine</string>
+    <string name="nd_pick">À quelle heure commencer ce soir ?</string>
+    <string name="nd_why">Qu\'allez-vous faire ?</string>
+    <string name="nd_why_hint">ex. jouer avec des amis</string>
+    <string name="nd_confirm">Retarder</string>
+    <string name="nd_set">Ce soir à partir de %1$s</string>
+    <string name="nd_used">Déjà utilisé cette semaine (remis à zéro lundi)</string>
+    <string name="nd_cancel">Annuler</string>
 </resources>

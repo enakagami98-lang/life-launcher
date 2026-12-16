@@ -537,10 +537,10 @@
     <string name="err_life_end">Masukkan tanggal setelah hari ini</string>
     <string name="tut6_reset">Kembali ke rekomendasi</string>
     <string name="tut_more_night_title">Aplikasi untuk waktu istirahat</string>
-    <string name="tut_more_night">Pilih aplikasi yang tetap bisa dibuka saat waktu istirahat malam.\nTelepon dan kamera selalu bisa.\nGame tidak bisa dipilih.</string>
+    <string name="tut_more_night">Pilih aplikasi yang tetap bisa dibuka saat istirahat malam.\nSetiap kali 5 menit, dan daftarnya dihapus pagi hari.\nAwal malam ini bisa ditunda sampai 2 jam (seminggu sekali).\nTelepon dan kamera selalu bisa dipakai.\nGame tidak bisa dipilih.</string>
     <string name="camera">Kamera</string>
     <string name="na_title">Aplikasi saat waktu istirahat malam</string>
-    <string name="na_desc">Pilih aplikasi yang mungkin mendadak perlu malam hari (pembayaran, transportasi, peta…). Telepon dan kamera selalu bisa. Game tidak bisa dipilih. Untuk menambah saat waktu istirahat, tulis alasan atau kerjakan satu soal hitung.</string>
+    <string name="na_desc">Pilih aplikasi yang mungkin mendadak dibutuhkan malam hari (pembayaran, transportasi, peta…). Telepon dan kamera selalu bisa dipakai. Game tidak bisa dipilih. Untuk menambah saat waktu istirahat, tulis alasan atau jawab satu soal hitungan. Setelah 5 menit kamu kembali ke layar istirahat. Semua aplikasi yang dipilih dihapus saat waktu istirahat berakhir.</string>
     <string name="na_add">Tambah aplikasi</string>
     <string name="na_none">Tidak ada aplikasi selain telepon dan kamera</string>
     <string name="na_game">Game tidak bisa dipilih</string>
@@ -555,4 +555,13 @@
     <string name="s_search">Pencarian (kaca pembesar di layar utama)</string>
     <string name="tut_more_search_title">Pencarian</string>
     <string name="tut_more_search">Ketuk kaca pembesar di layar utama\nuntuk langsung mencari dengan mesin pilihan Anda.</string>
+    <string name="nd_title">Tunda malam ini saja</string>
+    <string name="nd_rule">Maks. 2 jam, seminggu sekali</string>
+    <string name="nd_pick">Malam ini mulai jam berapa?</string>
+    <string name="nd_why">Mau melakukan apa?</string>
+    <string name="nd_why_hint">mis. main game dengan teman</string>
+    <string name="nd_confirm">Tunda</string>
+    <string name="nd_set">Malam ini mulai %1$s</string>
+    <string name="nd_used">Sudah dipakai minggu ini (kembali hari Senin)</string>
+    <string name="nd_cancel">Batalkan</string>
 </resources>

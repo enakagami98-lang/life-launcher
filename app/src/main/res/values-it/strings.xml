@@ -535,10 +535,10 @@
     <string name="err_life_end">Inserisci una data successiva a oggi</string>
     <string name="tut6_reset">Torna ai consigliati</string>
     <string name="tut_more_night_title">App per il riposo notturno</string>
-    <string name="tut_more_night">Scegli app che si aprono anche durante il riposo notturno.\nTelefono e fotocamera funzionano sempre.\nI giochi non si possono scegliere.</string>
+    <string name="tut_more_night">Scegli le app che puoi aprire anche durante il riposo notturno.\nOgni apertura dura 5 minuti e la lista si svuota al mattino.\nPuoi rimandare l\'inizio di stasera fino a 2 ore (una volta a settimana).\nTelefono e fotocamera funzionano sempre.\nI giochi non si possono scegliere.</string>
     <string name="camera">Fotocamera</string>
     <string name="na_title">App utilizzabili nel riposo notturno</string>
-    <string name="na_desc">Scegli le app che potrebbero servirti la sera per un imprevisto (pagamenti, trasporti, mappe…). Telefono e fotocamera funzionano sempre. I giochi non si possono scegliere. Per aggiungerne una durante il riposo, scrivi un motivo o risolvi un calcolo.</string>
+    <string name="na_desc">Scegli le app che potrebbero servirti all\'improvviso di notte (pagamenti, trasporti, mappe…). Telefono e fotocamera funzionano sempre. I giochi non si possono scegliere. Per aggiungerne una durante il riposo, scrivi un motivo o risolvi un calcolo. Dopo 5 minuti torni alla schermata di riposo. Tutte le app scelte vengono rimosse alla fine del riposo.</string>
     <string name="na_add">Aggiungi un\'app</string>
     <string name="na_none">Nessuna app oltre a telefono e fotocamera</string>
     <string name="na_game">I giochi non si possono scegliere</string>
@@ -553,4 +553,13 @@
     <string name="s_search">Ricerca (lente della schermata Home)</string>
     <string name="tut_more_search_title">Ricerca</string>
     <string name="tut_more_search">Tocca la lente nella schermata Home\nper cercare subito con il motore scelto.</string>
+    <string name="nd_title">Rimanda solo stasera</string>
+    <string name="nd_rule">Fino a 2 ore, una volta a settimana</string>
+    <string name="nd_pick">A che ora inizia stasera?</string>
+    <string name="nd_why">Cosa farai?</string>
+    <string name="nd_why_hint">es. giocare con gli amici</string>
+    <string name="nd_confirm">Rimanda</string>
+    <string name="nd_set">Stasera dalle %1$s</string>
+    <string name="nd_used">Già usato questa settimana (si azzera lunedì)</string>
+    <string name="nd_cancel">Annulla</string>
 </resources>

@@ -51,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDateTime
 
 /*
  * おやすみ時間でも使えるアプリと、いつでも使えるカメラ（2026-12-14）。
@@ -103,7 +104,7 @@ fun NightAppButtons(apps: List<AppInfo>, text: Color, chip: Color) {
     ) {
         Chip(stringResource(R.string.camera), text, chip) { openCamera(context) }
         allowed.forEach { app ->
-            Chip(app.label, text, chip) { Guard.focusOpened = app.pkg; launchApp(context, app.key) }
+            Chip(app.label, text, chip) { Guard.openNightApp(app.pkg); launchApp(context, app.key) }
         }
     }
     Spacer(Modifier.height(4.dp))
@@ -171,7 +172,7 @@ fun NightAddDialog(apps: List<AppInfo>, gate: Boolean, onDismiss: () -> Unit) {
                     val done = {
                         Guard.setNightApp(p.pkg, true)
                         onDismiss()
-                        Guard.focusOpened = p.pkg
+                        Guard.openNightApp(p.pkg)
                         launchApp(context, p.key)
                     }
                     if (Guard.askMode == "math") NightMath(done) else NightWhy(done)
@@ -185,25 +186,25 @@ fun NightAddDialog(apps: List<AppInfo>, gate: Boolean, onDismiss: () -> Unit) {
 
 /** 理由を書く（「なんとなく」は不可） */
 @Composable
-private fun NightWhy(done: () -> Unit) {
+private fun NightWhy(done: () -> Unit, hint: Int = R.string.na_why_hint, confirm: Int = R.string.na_confirm) {
     val context = LocalContext.current
     var why by remember { mutableStateOf("") }
     val vague = isVague(context, why)
     OutlinedTextField(
         textStyle = userTextStyle(), value = why, onValueChange = { why = it.replace("\n", "").take(100) },
-        placeholder = { Text(stringResource(R.string.na_why_hint), color = SubInk) }, modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text(stringResource(hint), color = SubInk) }, modifier = Modifier.fillMaxWidth(),
     )
     if (vague) Text(stringResource(R.string.ask_vague), color = Danger, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
     Spacer(Modifier.height(14.dp))
     Button(
         onClick = done, enabled = why.isNotBlank() && !vague, modifier = Modifier.fillMaxWidth().height(50.dp),
         shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = OnAccent),
-    ) { Text(stringResource(R.string.na_confirm), fontWeight = FontWeight.Bold) }
+    ) { Text(stringResource(confirm), fontWeight = FontWeight.Bold) }
 }
 
 /** 算数（2桁×2桁）を1問。3回まちがえたら別の問題 */
 @Composable
-private fun NightMath(done: () -> Unit) {
+private fun NightMath(done: () -> Unit, confirm: Int = R.string.na_confirm) {
     var problem by remember { mutableStateOf(MathQuiz.make()) }
     var input by remember { mutableStateOf("") }
     var misses by remember { mutableIntStateOf(0) }
@@ -228,7 +229,7 @@ private fun NightMath(done: () -> Unit) {
         },
         enabled = input.isNotEmpty(), modifier = Modifier.fillMaxWidth().height(50.dp),
         shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = OnAccent),
-    ) { Text(stringResource(R.string.na_confirm), fontWeight = FontWeight.Bold) }
+    ) { Text(stringResource(confirm), fontWeight = FontWeight.Bold) }
 }
 
 /** 設定の「使えない時間帯」の中：おやすみ時間でも使えるアプリの一覧（足す・外す） */
@@ -254,4 +255,70 @@ fun NightAppsEditor(apps: List<AppInfo>) {
     }
     // 設定はおやすみ時間の外でしか開けないので、ここでは理由を聞かずに足す
     if (adding) NightAddDialog(apps, gate = Guard.activeLock() != null) { adding = false }
+}
+
+private fun hm(t: LocalDateTime) = minutesText(t.hour * 60 + t.minute)
+
+/**
+ * 設定の「使えない時間帯」の中：今夜だけおやすみ時間の始まりを遅らせる（2026-12-16）。
+ * ルールは Guard の「今夜だけ遅らせる」のコメントを参照（最大2時間・週に1回・始まる前だけ）。
+ * 遅らせる回が無い（今日はおやすみ時間が無い・もう始まっている）ときは何も出さない
+ */
+@Composable
+fun NightDelayRow() {
+    val resume = LocalResumeSignal.current
+    var open by remember { mutableStateOf(false) }
+    val now = remember(resume, open, Guard.nightDelayMin, Guard.night) { LocalDateTime.now() }
+    val delayed = Guard.delayedStart()?.takeIf { it.isAfter(now) }
+    val target = Guard.delayTarget(now)
+    if (delayed == null && target == null) return
+    // 遅らせられるときは、この欄を押すと時刻を選ぶ画面が開く（見出しをアクセント色に）
+    val canOpen = delayed == null && !Guard.delayUsedThisWeek(now)
+    Column(Modifier.fillMaxWidth().clickable(enabled = canOpen) { open = true }.padding(horizontal = 20.dp, vertical = 10.dp)) {
+        Text(stringResource(R.string.nd_title), color = if (canOpen) Blue else Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.nd_rule), color = SubInk, fontSize = 13.sp, lineHeight = 19.sp)
+        when {
+            delayed != null -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.nd_set, hm(delayed)), color = Blue, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextButton(onClick = { Guard.cancelDelay() }) { Text(stringResource(R.string.nd_cancel), color = SubInk) }
+            }
+            !canOpen -> Text(stringResource(R.string.nd_used), color = SubInk, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
+        }
+    }
+    if (open && target != null) NightDelayDialog(target) { open = false }
+}
+
+/** 何時からにするか（30分ごと、最大2時間）→ 何をするか（または算数）→ 遅らせる */
+@Composable
+private fun NightDelayDialog(target: LocalDateTime, onDismiss: () -> Unit) {
+    var min by remember { mutableIntStateOf(0) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Bg,
+        title = { Text(stringResource(if (min == 0) R.string.nd_pick else R.string.nd_why), fontWeight = FontWeight.Bold) },
+        text = {
+            if (min == 0) {
+                Column {
+                    (30..Guard.NIGHT_DELAY_MAX step 30).forEach { m ->
+                        Text(
+                            hm(target.plusMinutes(m.toLong())), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { min = m }
+                                .padding(vertical = 12.dp, horizontal = 8.dp),
+                        )
+                    }
+                }
+            } else {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(stringResource(R.string.nd_set, hm(target.plusMinutes(min.toLong()))), color = Blue, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(10.dp))
+                    val done = { Guard.delayTonight(min); onDismiss() }
+                    if (Guard.askMode == "math") NightMath(done, R.string.nd_confirm)
+                    else NightWhy(done, R.string.nd_why_hint, R.string.nd_confirm)
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }

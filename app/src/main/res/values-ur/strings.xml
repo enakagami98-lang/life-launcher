@@ -537,10 +537,10 @@
     <string name="err_life_end">آج کے بعد کی تاریخ درج کریں</string>
     <string name="tut6_reset">تجویز کردہ پر واپس جائیں</string>
     <string name="tut_more_night_title">آرام کے وقت کی ایپس</string>
-    <string name="tut_more_night">ایسی ایپس چنیں جو رات کے آرام کے وقت بھی کھلیں۔\nفون اور کیمرا ہمیشہ چلتے ہیں۔\nگیمز نہیں چن سکتے۔</string>
+    <string name="tut_more_night">ایسی ایپس چنیں جو رات کے آرام میں بھی کھل سکیں۔\nہر بار 5 منٹ، اور صبح فہرست صاف ہو جاتی ہے۔\nآج رات کا آغاز 2 گھنٹے تک مؤخر کر سکتے ہیں (ہفتے میں 1 بار)۔\nفون اور کیمرا ہمیشہ چلتے ہیں۔\nگیمز نہیں چنی جا سکتیں۔</string>
     <string name="camera">کیمرا</string>
     <string name="na_title">رات کے آرام کے وقت چلنے والی ایپس</string>
-    <string name="na_desc">ایسی ایپس چنیں جن کی رات کو اچانک ضرورت پڑ سکتی ہے (ادائیگی، سفر، نقشہ…)۔ فون اور کیمرا ہمیشہ چلتے ہیں۔ گیمز نہیں چن سکتے۔ آرام کے وقت کے دوران شامل کرنے کے لیے وجہ لکھیں یا ایک سوال حل کریں۔</string>
+    <string name="na_desc">رات میں اچانک ضرورت پڑنے والی ایپس چنیں (ادائیگی، سفر، نقشہ…)۔ فون اور کیمرا ہمیشہ چلتے ہیں۔ گیمز نہیں چنی جا سکتیں۔ آرام کے وقت میں شامل کرنے کے لیے وجہ لکھیں یا ایک حساب کا سوال حل کریں۔ کھولنے کے 5 منٹ بعد آپ آرام والی اسکرین پر واپس آ جائیں گے۔ آرام کا وقت ختم ہوتے ہی چنی گئی تمام ایپس ہٹ جاتی ہیں۔</string>
     <string name="na_add">ایپ شامل کریں</string>
     <string name="na_none">فون اور کیمرا کے علاوہ کوئی ایپ نہیں</string>
     <string name="na_game">گیمز نہیں چن سکتے</string>
@@ -555,4 +555,13 @@
     <string name="s_search">تلاش (ہوم اسکرین کا محدب عدسہ)</string>
     <string name="tut_more_search_title">تلاش</string>
     <string name="tut_more_search">ہوم اسکرین کے محدب عدسے سے\nمنتخب سرچ انجن میں فوراً تلاش کریں۔</string>
+    <string name="nd_title">صرف آج رات مؤخر کریں</string>
+    <string name="nd_rule">زیادہ سے زیادہ 2 گھنٹے، ہفتے میں 1 بار</string>
+    <string name="nd_pick">آج رات کتنے بجے سے شروع کریں؟</string>
+    <string name="nd_why">آپ کیا کریں گے؟</string>
+    <string name="nd_why_hint">مثلاً: دوستوں کے ساتھ گیم کھیلنا</string>
+    <string name="nd_confirm">مؤخر کریں</string>
+    <string name="nd_set">آج رات %1$s سے</string>
+    <string name="nd_used">اس ہفتے استعمال ہو چکا (پیر کو دوبارہ)</string>
+    <string name="nd_cancel">واپس لیں</string>
 </resources>

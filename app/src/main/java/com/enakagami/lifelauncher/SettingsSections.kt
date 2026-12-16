@@ -283,6 +283,7 @@ fun LockSection(apps: List<AppInfo>) {
             Text(stringResource(R.string.s_lock_need), color = Danger, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
         }
         RangeEditor(stringResource(R.string.night), Guard.night) { Guard.updateNight(it) }
+        NightDelayRow()
         NightAppsEditor(apps)
         SwitchRow(stringResource(R.string.s_goal_on), Guard.goalOn) { Guard.updateGoalOn(it) }
         SwitchRow(stringResource(R.string.mt_switch), Guard.morningTasksOn) { Guard.updateMorningTasksOn(it) }

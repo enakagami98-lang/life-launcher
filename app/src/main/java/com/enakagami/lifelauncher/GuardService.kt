@@ -123,6 +123,8 @@ class GuardService : Service() {
         Steps.ensureListening(this)
         // 習慣の時刻を過ぎてもチェックが無ければお知らせ（画面が消えていても調べる）
         HabitRemind.check(this)
+        // おやすみ時間に使えるアプリは、おやすみ時間が終わったら全部外す
+        Guard.purgeNightApps(now)
         val screenOn = getSystemService(PowerManager::class.java).isInteractive
         // ロック解除のときに決めた「何分使うか」が過ぎたらお知らせ（画面を消したらやめる）
         UseTimer.check(this, screenOn)
@@ -165,8 +167,14 @@ class GuardService : Service() {
         if (pkg == null || pkg == packageName) { hideBar(); return }
 
         // 使えない時間帯
-        if (Guard.activeLock() != null && isBlockable(pkg) && !Guard.nightAllows(pkg)) {
-            hideBar(); openLauncher(pkg, "lock"); return
+        // 使えるアプリでも、夜の画面のボタンから開いて5分たったら戻す（バーは残りの5分）
+        if (Guard.activeLock() != null && isBlockable(pkg)) {
+            val left = Guard.nightUseUntil - now
+            if (!Guard.nightAllows(pkg) || left <= 0) { hideBar(); openLauncher(pkg, "lock"); return }
+            if (!Guard.isLimited(pkg) && !Guard.appBlockedNow(pkg)) {
+                if (Guard.floatingBar) showBar(left.toFloat() / Guard.NIGHT_USE_MS) else hideBar()
+                return
+            }
         }
         // アプリごとの使えない時間（例：朝はゲームを開けない）
         if (Guard.appBlockedNow(pkg) && isBlockable(pkg)) {
@@ -196,7 +204,10 @@ class GuardService : Service() {
         // 使えない時間帯：電話中・電話を許した直後・おやすみの画面から開いたアプリ（使えるアプリ・カメラ）以外は、何を開いてもホームに戻す
         if (Guard.activeLock() != null) {
             hideBar()
-            if (!inCall() && now > Guard.allowUntil && Guard.focusOpened == null) openLauncher(null, "lock")
+            // 使えるアプリは開いてから5分まで（カメラは時間なし）
+            val opened = Guard.focusOpened
+            val openedOk = opened != null && (!Guard.nightAllows(opened) || now <= Guard.nightUseUntil)
+            if (!inCall() && now > Guard.allowUntil && !openedOk) openLauncher(null, "lock")
             return
         }
         val pkg = Guard.currentPkg ?: run { hideBar(); return }

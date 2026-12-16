@@ -15,8 +15,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.DayOfWeek
+import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.ZoneId
 
 /** 使えない時間帯。start/end は 0:00 からの分。days は 1=月 … 7=日 */
 data class LockRange(val enabled: Boolean, val start: Int, val end: Int, val days: Set<Int>) {
@@ -29,7 +32,41 @@ data class LockRange(val enabled: Boolean, val start: Int, val end: Int, val day
         // 夜22時〜朝6時のように日付をまたぐ場合、朝の部分は「前の日」の曜日で判定する
         else (t >= start && dow in days) || (t < end && yesterday in days)
     }
+
+    /** dt を含む回の始まり（使えない時間でなければ null）。日付をまたぐ回の朝の部分は前の日の始まり */
+    fun sessionStart(dt: LocalDateTime): LocalDateTime? {
+        if (!activeAt(dt)) return null
+        val t = dt.hour * 60 + dt.minute
+        val day = if (start < end || t >= start) dt.toLocalDate() else dt.toLocalDate().minusDays(1)
+        return day.atStartOfDay().plusMinutes(start.toLong())
+    }
+
+    /** now より後に始まる次の回の始まり */
+    fun nextStart(now: LocalDateTime): LocalDateTime? {
+        if (!enabled || start == end) return null
+        for (o in 0L..8L) {
+            val d = now.toLocalDate().plusDays(o)
+            if (d.dayOfWeek.value !in days) continue
+            val s = d.atStartOfDay().plusMinutes(start.toLong())
+            if (s.isAfter(now)) return s
+        }
+        return null
+    }
+
+    /** 今の回（無ければ次の回）が終わる時刻 */
+    fun endAfter(now: LocalDateTime): LocalDateTime? {
+        if (!enabled || start == end) return null
+        for (o in -1L..8L) {
+            val d = now.toLocalDate().plusDays(o)
+            if (d.dayOfWeek.value !in days) continue
+            val e = (if (start < end) d else d.plusDays(1)).atStartOfDay().plusMinutes(end.toLong())
+            if (e.isAfter(now)) return e
+        }
+        return null
+    }
 }
+
+private fun LocalDateTime.millis() = atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
 fun minutesText(m: Int) = "%02d:%02d".format(m / 60, m % 60)
 
@@ -122,6 +159,13 @@ object Guard {
         taskStepDay = prefs.getString("taskStepDay", "")!!
         focusQuiet = prefs.getBoolean("focusQuiet", true)
         JSONArray(prefs.getString("nightApps", "[]")).let { a -> for (i in 0 until a.length()) nightApps.add(a.getString(i)) }
+        nightAppsUntil = prefs.getLong("nightAppsUntil", 0)
+        // 前の版で足したアプリには期限が無い → 今の（無ければ次の）おやすみ時間が終わるまでにする
+        if (nightApps.isNotEmpty() && !prefs.contains("nightAppsUntil")) resetNightAppsUntil()
+        purgeNightApps()
+        nightDelayDay = prefs.getString("nightDelayDay", "")!!
+        nightDelayMin = prefs.getInt("nightDelayMin", 0)
+        nightDelayWeek = prefs.getString("nightDelayWeek", "")!!
         memos["night"] = prefs.getString("memo_night", "")!!
         memos["focus"] = prefs.getString("memo_focus", "")!!
         JSONArray(prefs.getString("unlockLogs", "[]")).let { a ->
@@ -204,7 +248,10 @@ object Guard {
     fun updateFloatingBar(v: Boolean) { floatingBar = v; prefs.edit().putBoolean("floatingBar", v).apply() }
     fun updateHomeOnScreenOff(v: Boolean) { homeOnScreenOff = v; prefs.edit().putBoolean("homeOnScreenOff", v).apply() }
     fun updateMorning(r: LockRange) { morning = r; prefs.edit().putString("morning", rangeJson(r)).apply() }
-    fun updateNight(r: LockRange) { night = r; prefs.edit().putString("night", rangeJson(r)).apply() }
+    fun updateNight(r: LockRange) {
+        night = r; prefs.edit().putString("night", rangeJson(r)).apply()
+        if (nightApps.isNotEmpty()) resetNightAppsUntil()
+    }
 
     private fun rangeJson(r: LockRange) = JSONObject().put("enabled", r.enabled).put("start", r.start)
         .put("end", r.end).put("days", JSONArray(r.days.sorted())).toString()
@@ -216,9 +263,57 @@ object Guard {
 
     // ---- 使えない時間帯 ----
     /** 今が使えない時間なら (名前, 解除時刻) を返す */
-    fun activeLock(now: LocalDateTime = LocalDateTime.now()): Pair<Int, String>? = when {
-        night.activeAt(now) -> R.string.lock_night to minutesText(night.end)
-        else -> null
+    fun activeLock(now: LocalDateTime = LocalDateTime.now()): Pair<Int, String>? {
+        val s = night.sessionStart(now) ?: return null
+        // 今夜だけ遅らせた回は、遅らせた時刻まで使える
+        if (nightDelayMin > 0 && nightDelayDay == s.toLocalDate().toString() && now.isBefore(s.plusMinutes(nightDelayMin.toLong()))) return null
+        return R.string.lock_night to minutesText(night.end)
+    }
+
+    // ---- 今夜だけ遅らせる（2026-12-16） ----
+    /*
+     * 友だちと夜までゲームするなど、当日決まった楽しい予定のため。ユーザーと相談して決めたルール：
+     * - おやすみ時間が始まる前に、その夜の始まりだけを最大2時間遅らせる（理由を書くか算数を1問）
+     * - 週に1回まで（月曜に戻る）。元に戻すのはすぐできるが、回数は戻らない
+     * - 次の日は元の時刻のまま（遅らせた日付で覚えているだけ）
+     */
+    const val NIGHT_DELAY_MAX = 120
+    /** 遅らせた回の始まりの日付（yyyy-MM-dd）と、遅らせた分 */
+    var nightDelayDay by mutableStateOf("")
+        private set
+    var nightDelayMin by mutableIntStateOf(0)
+        private set
+    /** 最後に遅らせた週（その週の月曜の日付） */
+    private var nightDelayWeek = ""
+
+    private fun weekKey(d: LocalDate) = d.with(DayOfWeek.MONDAY).toString()
+
+    /** 遅らせる対象の回（24時間以内に始まる次の回）。始まってからは選べない */
+    fun delayTarget(now: LocalDateTime = LocalDateTime.now()): LocalDateTime? =
+        night.nextStart(now)?.takeIf { Duration.between(now, it).toMinutes() < 24 * 60 }
+
+    fun delayUsedThisWeek(now: LocalDateTime = LocalDateTime.now()) = nightDelayWeek == weekKey(now.toLocalDate())
+
+    /** 遅らせた後の始まり（遅らせていなければ null） */
+    fun delayedStart(): LocalDateTime? {
+        if (nightDelayMin <= 0 || nightDelayDay.isEmpty()) return null
+        return runCatching { LocalDate.parse(nightDelayDay) }.getOrNull()
+            ?.atStartOfDay()?.plusMinutes((night.start + nightDelayMin).toLong())
+    }
+
+    fun delayTonight(min: Int, now: LocalDateTime = LocalDateTime.now()) {
+        val target = delayTarget(now) ?: return
+        if (delayUsedThisWeek(now)) return
+        nightDelayDay = target.toLocalDate().toString()
+        nightDelayMin = min.coerceIn(1, NIGHT_DELAY_MAX)
+        nightDelayWeek = weekKey(now.toLocalDate())
+        prefs.edit().putString("nightDelayDay", nightDelayDay).putInt("nightDelayMin", nightDelayMin)
+            .putString("nightDelayWeek", nightDelayWeek).apply()
+    }
+
+    fun cancelDelay() {
+        nightDelayMin = 0
+        prefs.edit().putInt("nightDelayMin", 0).apply()
     }
 
     // ---- おやすみ時間でも使えるアプリ（2026-12-14） ----
@@ -235,9 +330,41 @@ object Guard {
         nightApps.remove(pkg)
         if (on) nightApps.add(pkg)
         prefs.edit().putString("nightApps", JSONArray(nightApps.toList()).toString()).apply()
+        if (on) resetNightAppsUntil()
     }
 
     fun nightAllows(pkg: String) = pkg in nightApps
+
+    /*
+     * 足したアプリは、おやすみ時間が終わると全部外れる（2026-12-16、ユーザーの指示）。
+     * 昼に足したら今夜まで、夜中に足したらその夜まで。毎晩「本当に要る？」から始めるため
+     */
+    private var nightAppsUntil = 0L
+
+    private fun resetNightAppsUntil() {
+        nightAppsUntil = night.endAfter(LocalDateTime.now())?.millis() ?: 0L
+        prefs.edit().putLong("nightAppsUntil", nightAppsUntil).apply()
+    }
+
+    /** 期限を過ぎていたら全部外す（見守りサービスが2秒ごとに呼ぶ） */
+    fun purgeNightApps(now: Long = System.currentTimeMillis()) {
+        if (nightApps.isEmpty() || nightAppsUntil <= 0 || now < nightAppsUntil) return
+        nightApps.clear()
+        prefs.edit().putString("nightApps", "[]").remove("nightAppsUntil").apply()
+        nightAppsUntil = 0
+    }
+
+    /*
+     * おやすみ時間に使えるアプリは、開いてから5分でおやすみの画面に戻す（2026-12-16、ユーザーの指示）。
+     * 夜の画面のボタンから開くたびに5分。ほかの所（履歴など）から開いても、5分を過ぎていれば戻す
+     */
+    const val NIGHT_USE_MS = 5 * 60_000L
+    var nightUseUntil = 0L
+
+    fun openNightApp(pkg: String) {
+        focusOpened = pkg
+        nightUseUntil = System.currentTimeMillis() + NIGHT_USE_MS
+    }
 
     // ---- 使用時間 ----
     fun isLimited(pkg: String): Boolean { applyPendingLimits(); return limits.containsKey(pkg) }

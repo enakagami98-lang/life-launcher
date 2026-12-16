@@ -535,10 +535,10 @@
     <string name="err_life_end">Digite uma data depois de hoje</string>
     <string name="tut6_reset">Voltar ao recomendado</string>
     <string name="tut_more_night_title">Apps para o descanso da noite</string>
-    <string name="tut_more_night">Escolha apps que abrem mesmo no descanso da noite.\nTelefone e câmera sempre funcionam.\nJogos não podem ser escolhidos.</string>
+    <string name="tut_more_night">Escolha apps que você pode abrir mesmo no descanso noturno.\nCada abertura dura 5 minutos, e a lista é limpa de manhã.\nVocê pode adiar o início desta noite em até 2 horas (uma vez por semana).\nTelefone e câmera sempre funcionam.\nJogos não podem ser escolhidos.</string>
     <string name="camera">Câmera</string>
     <string name="na_title">Apps que funcionam no descanso da noite</string>
-    <string name="na_desc">Escolha apps de que você pode precisar à noite de repente (pagamentos, transporte, mapas…). Telefone e câmera sempre funcionam. Jogos não podem ser escolhidos. Para adicionar durante o descanso, escreva um motivo ou resolva uma conta.</string>
+    <string name="na_desc">Escolha apps que você pode precisar de repente à noite (pagamentos, transporte, mapas…). Telefone e câmera sempre funcionam. Jogos não podem ser escolhidos. Para adicionar um durante o descanso, escreva um motivo ou resolva uma conta. Depois de 5 minutos você volta à tela de descanso. Todos os apps escolhidos são removidos quando o descanso termina.</string>
     <string name="na_add">Adicionar app</string>
     <string name="na_none">Nenhum app além do telefone e da câmera</string>
     <string name="na_game">Jogos não podem ser escolhidos</string>
@@ -553,4 +553,13 @@
     <string name="s_search">Pesquisa (lupa da tela inicial)</string>
     <string name="tut_more_search_title">Pesquisa</string>
     <string name="tut_more_search">Toque na lupa da tela inicial\npara pesquisar na hora com o buscador escolhido.</string>
+    <string name="nd_title">Adiar só esta noite</string>
+    <string name="nd_rule">Até 2 horas, uma vez por semana</string>
+    <string name="nd_pick">A que horas começa esta noite?</string>
+    <string name="nd_why">O que você vai fazer?</string>
+    <string name="nd_why_hint">ex.: jogar com amigos</string>
+    <string name="nd_confirm">Adiar</string>
+    <string name="nd_set">Esta noite começa às %1$s</string>
+    <string name="nd_used">Já usado esta semana (volta na segunda)</string>
+    <string name="nd_cancel">Desfazer</string>
 </resources>

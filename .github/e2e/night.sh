@@ -4,6 +4,10 @@
 # - おやすみ時間の画面に「カメラ」「＋ アプリを足す」「電話をかける」
 # - カメラは開ける。時計（リストに無いアプリ）は閉じられる
 # - おやすみ中に足すときは理由を書く → 足すとすぐ開ける。ホームに戻っても、もう一度開いても閉じられない
+# 2026-12-16 追加
+# - 今夜だけ遅らせる：始まる前なら30分ごとに最大2時間（算数を解く）→「今夜は◯から」→ 元に戻すと「今週はもう使いました」
+# - 使えるアプリも開いてから5分でおやすみの画面に戻る。夜の画面のボタンからもう一度開くとまた使える
+# （おやすみ時間が終わると全部外れるのは単体テスト LockRangeTest で確認）
 PKG=com.enakagami.lifelauncher
 OUT=e2e-out; mkdir -p $OUT; R=$OUT/result.txt; : > $R
 UI="python3 .github/e2e/ui.py"
@@ -42,17 +46,44 @@ expect_text "欄の見出し" "おやすみ時間でも使えるアプリ"
 expect_text "最初は電話とカメラだけ" "電話とカメラのほかに使えるアプリはありません"
 expect_text "ゲームは選べない説明" "ゲームは選べません"
 
-log "== 2. 今の時刻を含む夜の時間にする"
-H=$(adb shell date +%H | sed "s/[^0-9]//g"); E=$(printf "%02d" $(( (10#$H + 2) % 24 )))
-log "   端末の時刻 $(adb shell date +%H:%M | sed "s/[^0-9:]//g") → 夜を ${H}:00〜${E}:00 にする"
+log "== 1b. 今夜だけ遅らせる（夜を2時間後〜4時間後にして（テスト中に始まらないよう）、算数を解いて30分遅らせる）"
+H=$(adb shell date +%H | sed "s/[^0-9]//g"); S=$(printf "%02d" $(( (10#$H + 2) % 24 ))); E=$(printf "%02d" $(( (10#$H + 4) % 24 )))
+log "   端末の時刻 $(adb shell date +%H:%M | sed "s/[^0-9:]//g") → 夜を ${S}:00〜${E}:00 にする"
 $UI tap "23:00" >/dev/null; sleep 2
-$UI tap "$((10#$H))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1
+$UI tap "$((10#$S))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1
 $UI tap "決定" >/dev/null; sleep 1
 $UI tap "06:00" >/dev/null; sleep 2
 $UI tap "$((10#$E))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1
 $UI tap "決定" >/dev/null; sleep 1
-expect_text "開始時刻" "${H}:00"; expect_text "終了時刻" "${E}:00"
-$UI tap "夜をオンにする" >/dev/null; sleep 3; snap locked
+expect_text "開始時刻" "${S}:00"; expect_text "終了時刻" "${E}:00"
+$UI tap "夜をオンにする" >/dev/null; sleep 3
+expect_no_text "まだ始まっていない" "夜のおやすみ時間"
+$UI see "算数を解く" >/dev/null; $UI tap "算数を解く" >/dev/null; sleep 1
+$UI see "今夜だけ遅らせる" >/dev/null; snap delay_row
+expect_text "遅らせる欄" "今夜だけ遅らせる"
+expect_text "遅らせる条件" "最大2時間・週に1回まで"
+$UI tap "今夜だけ遅らせる" >/dev/null; sleep 2; snap delay_pick
+expect_text "時刻を選ぶ" "今夜は何時からにしますか？"
+expect_exact "30分後" "${S}:30"
+expect_exact "2時間後" "$(printf "%02d" $(( (10#$S + 2) % 24 ))):00"
+expect_no_text "2時間30分後は無い" "$(printf "%02d" $(( (10#$S + 2) % 24 ))):30"
+$UI tap "${S}:30" >/dev/null; sleep 2; snap delay_math
+Q=$($UI texts | python3 -c "import sys; print(next((t[:-4] for t in sys.stdin.read().strip().split(' | ') if t.endswith(' = ?')), ''))")
+ANS=$(python3 -c "import sys; print(eval(sys.argv[1].replace('×','*')))" "$Q")
+log "   問題: $Q = $ANS"
+$UI tapclass android.widget.EditText >/dev/null; sleep 2; adb shell input text "$ANS"; sleep 1; key KEYCODE_BACK
+$UI tap "遅らせる" >/dev/null; sleep 2; snap delayed
+expect_text "遅らせた時刻" "今夜は ${S}:30 から"
+expect_exact "元に戻すボタン" "元に戻す"
+$UI tap "元に戻す" >/dev/null; sleep 2; snap delay_undone
+expect_text "週に1回" "今週はもう使いました"
+expect_no_text "遅らせた時刻は消える" "今夜は ${S}:30 から"
+$UI see "理由を書く" >/dev/null; $UI tap "理由を書く" >/dev/null; sleep 1
+
+log "== 2. 今の時刻を含む夜の時間にする（始まりを ${H}:00 に）"
+$UI see "${S}:00" >/dev/null; $UI tap "${S}:00" >/dev/null; sleep 2
+$UI tap "$((10#$H))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1
+$UI tap "決定" >/dev/null; sleep 3; snap locked
 expect_text "ロック画面が出る" "夜のおやすみ時間"
 expect_exact "カメラのボタン" "カメラ"
 expect_text "アプリを足すボタン" "アプリを足す"
@@ -84,5 +115,15 @@ adb shell monkey -p com.android.chrome 1 >/dev/null 2>&1; sleep 8; snap chrome_a
 expect_app "ホーム以外から開いても Chrome は使える" com.android.chrome
 key KEYCODE_HOME
 clock; expect_app "時計アプリはやはり閉じられる" $PKG
+
+log "== 5. 使えるアプリも、夜の画面のボタンから開いて5分たつと戻される"
+$UI tap "Chrome" >/dev/null; sleep 8; snap chrome_button
+expect_app "ボタンから Chrome が開く" com.android.chrome
+log "   (5分待つ)"; sleep 300; snap after_5min
+expect_app "5分たつとおやすみの画面に戻る" $PKG
+expect_text "おやすみの画面" "Night rest time"
+$UI tap "Chrome" >/dev/null; sleep 8
+expect_app "ボタンからもう一度開くとまた使える" com.android.chrome
+key KEYCODE_HOME
 
 log "== 結果: PASS $(grep -c '^PASS' $R) / FAIL $(grep -c '^FAIL' $R)"

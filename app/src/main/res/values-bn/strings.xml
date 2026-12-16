@@ -537,10 +537,10 @@
     <string name="err_life_end">আজকের পরের একটি তারিখ দিন</string>
     <string name="tut6_reset">প্রস্তাবিততে ফিরুন</string>
     <string name="tut_more_night_title">বিশ্রামের সময়ের অ্যাপ</string>
-    <string name="tut_more_night">রাতের বিশ্রামের সময়েও খোলা যায় এমন অ্যাপ বেছে নিন।\nফোন ও ক্যামেরা সবসময় চলে।\nগেম বাছাই করা যায় না।</string>
+    <string name="tut_more_night">রাতের বিশ্রামেও খোলা যায় এমন অ্যাপ বেছে নিন।\nপ্রতিবার ৫ মিনিট, আর সকালে তালিকা মুছে যায়।\nআজ রাতের শুরু ২ ঘণ্টা পর্যন্ত পিছিয়ে দিতে পারেন (সপ্তাহে ১ বার)।\nফোন আর ক্যামেরা সবসময় চলে।\nগেম বাছা যায় না।</string>
     <string name="camera">ক্যামেরা</string>
     <string name="na_title">রাতের বিশ্রামের সময় ব্যবহারযোগ্য অ্যাপ</string>
-    <string name="na_desc">সন্ধ্যায় হঠাৎ দরকার হতে পারে এমন অ্যাপ বেছে নিন (পেমেন্ট, যাতায়াত, মানচিত্র…)। ফোন ও ক্যামেরা সবসময় চলে। গেম বাছাই করা যায় না। বিশ্রামের সময় যোগ করতে হলে কারণ লিখুন বা একটি অঙ্ক কষুন।</string>
+    <string name="na_desc">রাতে হঠাৎ দরকার হতে পারে এমন অ্যাপ বেছে নিন (পেমেন্ট, যাতায়াত, ম্যাপ…)। ফোন আর ক্যামেরা সবসময় চলে। গেম বাছা যায় না। বিশ্রামের সময়ে যোগ করতে কারণ লিখুন বা একটি অঙ্ক কষুন। খোলার ৫ মিনিট পর বিশ্রামের স্ক্রিনে ফিরে যাবেন। বিশ্রামের সময় শেষ হলে বাছা সব অ্যাপ সরে যায়।</string>
     <string name="na_add">অ্যাপ যোগ করুন</string>
     <string name="na_none">ফোন ও ক্যামেরা ছাড়া কোনো অ্যাপ নেই</string>
     <string name="na_game">গেম বাছাই করা যায় না</string>
@@ -555,4 +555,13 @@
     <string name="s_search">খোঁজ (হোম স্ক্রিনের ম্যাগনিফায়ার)</string>
     <string name="tut_more_search_title">খোঁজ</string>
     <string name="tut_more_search">হোম স্ক্রিনের ম্যাগনিফায়ারে চাপুন,\nবাছাই করা সার্চ ইঞ্জিনে সঙ্গে সঙ্গে খুঁজুন।</string>
+    <string name="nd_title">শুধু আজ রাতে পিছিয়ে দিন</string>
+    <string name="nd_rule">সর্বোচ্চ ২ ঘণ্টা, সপ্তাহে ১ বার</string>
+    <string name="nd_pick">আজ রাত কটা থেকে শুরু হবে?</string>
+    <string name="nd_why">কী করবেন?</string>
+    <string name="nd_why_hint">যেমন: বন্ধুদের সাথে গেম খেলা</string>
+    <string name="nd_confirm">পিছিয়ে দিন</string>
+    <string name="nd_set">আজ রাত %1$s থেকে</string>
+    <string name="nd_used">এই সপ্তাহে ব্যবহার হয়ে গেছে (সোমবার আবার)</string>
+    <string name="nd_cancel">ফিরিয়ে নিন</string>
 </resources>

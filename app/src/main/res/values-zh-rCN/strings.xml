@@ -540,10 +540,10 @@
     <string name="err_life_end">请输入今天之后的日期</string>
     <string name="tut6_reset">恢复推荐设置</string>
     <string name="tut_more_night_title">休息时间可用的应用</string>
-    <string name="tut_more_night">可以选择夜间休息时间也能打开的应用。\n电话和相机随时可用。\n不能选择游戏。</string>
+    <string name="tut_more_night">可以选择夜间休息时间也能打开的应用。\n每次可用5分钟，早上自动移除。\n仅今晚可将开始时间推迟最多2小时（每周1次）。\n电话和相机随时可用。\n不能选择游戏。</string>
     <string name="camera">相机</string>
     <string name="na_title">夜间休息时间也能用的应用</string>
-    <string name="na_desc">可选择因临时安排晚上也需要的应用（支付、换乘、地图等）。电话和相机随时可用。不能选择游戏。在休息时间中添加时，需要写下理由或解一道算术题。</string>
+    <string name="na_desc">可选择因临时安排晚上也需要的应用（支付、换乘、地图等）。电话和相机随时可用。不能选择游戏。在休息时间中添加时，需要写下理由或解一道算术题。打开5分钟后会回到休息画面。休息时间结束后，所选应用会全部移除。</string>
     <string name="na_add">添加应用</string>
     <string name="na_none">除电话和相机外没有可用的应用</string>
     <string name="na_game">不能选择游戏</string>
@@ -558,4 +558,13 @@
     <string name="s_search">搜索（首页的放大镜）</string>
     <string name="tut_more_search_title">搜索</string>
     <string name="tut_more_search">点首页的放大镜，\n就能用选好的搜索引擎马上搜索。</string>
+    <string name="nd_title">仅今晚推迟</string>
+    <string name="nd_rule">最多2小时，每周1次</string>
+    <string name="nd_pick">今晚从几点开始？</string>
+    <string name="nd_why">要做什么？</string>
+    <string name="nd_why_hint">例：和朋友玩游戏到很晚</string>
+    <string name="nd_confirm">推迟</string>
+    <string name="nd_set">今晚从 %1$s 开始</string>
+    <string name="nd_used">本周已使用（周一恢复）</string>
+    <string name="nd_cancel">恢复</string>
 </resources>

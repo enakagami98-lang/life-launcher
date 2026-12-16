@@ -540,10 +540,10 @@
     <string name="err_life_end">오늘 이후의 날짜를 입력하세요</string>
     <string name="tut6_reset">추천으로 되돌리기</string>
     <string name="tut_more_night_title">휴식 시간에 쓸 수 있는 앱</string>
-    <string name="tut_more_night">밤 휴식 시간에도 열 수 있는 앱을 고를 수 있습니다.\n전화와 카메라는 언제든 열 수 있습니다.\n게임은 고를 수 없습니다.</string>
+    <string name="tut_more_night">밤 휴식 시간에도 열 수 있는 앱을 고를 수 있어요.\n한 번에 5분씩 열 수 있고, 아침에 해제돼요.\n오늘 밤만 시작을 최대 2시간 늦출 수 있어요 (주 1회).\n전화와 카메라는 언제든 열 수 있어요.\n게임은 고를 수 없어요.</string>
     <string name="camera">카메라</string>
     <string name="na_title">밤 휴식 시간에도 쓸 수 있는 앱</string>
-    <string name="na_desc">갑작스러운 일정으로 밤에도 필요한 앱(결제, 환승, 지도 등)을 고를 수 있습니다. 전화와 카메라는 언제든 쓸 수 있습니다. 게임은 고를 수 없습니다. 휴식 시간 중에 추가할 때는 이유를 쓰거나 계산 문제를 한 개 풉니다.</string>
+    <string name="na_desc">갑작스러운 일정으로 밤에도 쓰고 싶은 앱(결제·환승·지도 등)을 고를 수 있어요. 전화와 카메라는 언제든 쓸 수 있어요. 게임은 고를 수 없어요. 휴식 시간 중에 추가할 때는 이유를 쓰거나 계산 문제를 1개 풀어요. 연 뒤 5분이 지나면 휴식 화면으로 돌아가요. 고른 앱은 휴식 시간이 끝나면 모두 해제돼요.</string>
     <string name="na_add">앱 추가</string>
     <string name="na_none">전화와 카메라 외에 쓸 수 있는 앱이 없습니다</string>
     <string name="na_game">게임은 고를 수 없습니다</string>
@@ -558,4 +558,13 @@
     <string name="s_search">검색(홈 화면의 돋보기)</string>
     <string name="tut_more_search_title">검색</string>
     <string name="tut_more_search">홈 화면의 돋보기로\n고른 검색 엔진에서 바로 검색할 수 있습니다.</string>
+    <string name="nd_title">오늘 밤만 늦추기</string>
+    <string name="nd_rule">최대 2시간, 주 1회까지</string>
+    <string name="nd_pick">오늘 밤은 몇 시부터 할까요?</string>
+    <string name="nd_why">무엇을 하나요?</string>
+    <string name="nd_why_hint">예: 친구들과 밤까지 게임하기</string>
+    <string name="nd_confirm">늦추기</string>
+    <string name="nd_set">오늘 밤은 %1$s부터</string>
+    <string name="nd_used">이번 주에는 이미 사용했어요 (월요일에 초기화)</string>
+    <string name="nd_cancel">되돌리기</string>
 </resources>

@@ -541,10 +541,10 @@
     <string name="err_life_end">Enter a date after today</string>
     <string name="tut6_reset">Back to recommended</string>
     <string name="tut_more_night_title">Apps for night rest time</string>
-    <string name="tut_more_night">Choose apps you can open even during night rest time.\nPhone and camera always work.\nGames can\'t be chosen.</string>
+    <string name="tut_more_night">Choose apps you can open even during night rest time.\nEach opening lasts 5 minutes, and the list clears in the morning.\nYou can delay tonight\'s start by up to 2 hours (once a week).\nPhone and camera always work.\nGames can\'t be chosen.</string>
     <string name="camera">Camera</string>
     <string name="na_title">Apps you can use during night rest time</string>
-    <string name="na_desc">Pick apps you may suddenly need at night (payments, transit, maps…). Phone and camera always work. Games can\'t be chosen. To add one during rest time, write a reason or solve one math problem.</string>
+    <string name="na_desc">Pick apps you may suddenly need at night (payments, transit, maps…). Phone and camera always work. Games can\'t be chosen. To add one during rest time, write a reason or solve one math problem. After 5 minutes you go back to the rest screen. All chosen apps are removed when rest time ends.</string>
     <string name="na_add">Add an app</string>
     <string name="na_none">No apps besides phone and camera</string>
     <string name="na_game">Games can\'t be chosen</string>
@@ -559,4 +559,13 @@
     <string name="s_search">Search (magnifier on the home screen)</string>
     <string name="tut_more_search_title">Search</string>
     <string name="tut_more_search">Tap the magnifier on the home screen\nto search right away with your chosen engine.</string>
+    <string name="nd_title">Delay tonight only</string>
+    <string name="nd_rule">Up to 2 hours, once a week</string>
+    <string name="nd_pick">What time should tonight start?</string>
+    <string name="nd_why">What are you going to do?</string>
+    <string name="nd_why_hint">e.g. play games with friends</string>
+    <string name="nd_confirm">Delay</string>
+    <string name="nd_set">Tonight starts at %1$s</string>
+    <string name="nd_used">Already used this week (resets on Monday)</string>
+    <string name="nd_cancel">Undo</string>
 </resources>

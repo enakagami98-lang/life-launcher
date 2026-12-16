@@ -536,10 +536,10 @@
     <string name="err_life_end">Bugünden sonraki bir tarih gir</string>
     <string name="tut6_reset">Önerilene dön</string>
     <string name="tut_more_night_title">Dinlenme zamanı uygulamaları</string>
-    <string name="tut_more_night">Gece dinlenme zamanında da açılabilen uygulamaları seç.\nTelefon ve kamera her zaman çalışır.\nOyunlar seçilemez.</string>
+    <string name="tut_more_night">Gece dinlenmesinde bile açılabilecek uygulamaları seç.\nHer açılış 5 dakika sürer, liste sabah temizlenir.\nBu gecenin başlangıcını en fazla 2 saat erteleyebilirsin (haftada bir).\nTelefon ve kamera her zaman çalışır.\nOyunlar seçilemez.</string>
     <string name="camera">Kamera</string>
     <string name="na_title">Gece dinlenme zamanında kullanılabilen uygulamalar</string>
-    <string name="na_desc">Akşam aniden gerekebilecek uygulamaları seç (ödeme, ulaşım, harita…). Telefon ve kamera her zaman çalışır. Oyunlar seçilemez. Dinlenme zamanında eklemek için bir neden yaz veya bir işlem çöz.</string>
+    <string name="na_desc">Gece aniden gerekebilecek uygulamaları seç (ödeme, ulaşım, harita…). Telefon ve kamera her zaman çalışır. Oyunlar seçilemez. Dinlenme sırasında eklemek için bir sebep yaz ya da bir işlem çöz. 5 dakika sonra dinlenme ekranına dönersin. Seçilen tüm uygulamalar dinlenme süresi bitince kaldırılır.</string>
     <string name="na_add">Uygulama ekle</string>
     <string name="na_none">Telefon ve kamera dışında uygulama yok</string>
     <string name="na_game">Oyunlar seçilemez</string>
@@ -554,4 +554,13 @@
     <string name="s_search">Arama (ana ekrandaki büyüteç)</string>
     <string name="tut_more_search_title">Arama</string>
     <string name="tut_more_search">Ana ekrandaki büyütece dokun,\nseçtiğin arama motoruyla hemen ara.</string>
+    <string name="nd_title">Sadece bu gece ertele</string>
+    <string name="nd_rule">En fazla 2 saat, haftada bir</string>
+    <string name="nd_pick">Bu gece saat kaçta başlasın?</string>
+    <string name="nd_why">Ne yapacaksın?</string>
+    <string name="nd_why_hint">ör. arkadaşlarla oyun oynamak</string>
+    <string name="nd_confirm">Ertele</string>
+    <string name="nd_set">Bu gece %1$s itibarıyla</string>
+    <string name="nd_used">Bu hafta kullanıldı (pazartesi yenilenir)</string>
+    <string name="nd_cancel">Geri al</string>
 </resources>

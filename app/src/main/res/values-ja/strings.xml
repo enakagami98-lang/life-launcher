@@ -540,10 +540,10 @@
     <string name="err_life_end">今日より後の日付を入れてください</string>
     <string name="tut6_reset">おすすめに戻す</string>
     <string name="tut_more_night_title">おやすみ時間に使えるアプリ</string>
-    <string name="tut_more_night">おやすみ時間でも開けるアプリを選べます。\n電話とカメラはいつでも開けます。\nゲームは選べません。</string>
+    <string name="tut_more_night">おやすみ時間でも開けるアプリを選べます。\n開けるのは5分ずつで、朝には外れます。\n今夜だけ、始まりを2時間まで遅らせられます（週に1回）。\n電話とカメラはいつでも開けます。\nゲームは選べません。</string>
     <string name="camera">カメラ</string>
     <string name="na_title">おやすみ時間でも使えるアプリ</string>
-    <string name="na_desc">急な予定で夜も使いたいアプリ（支払い・乗換・地図など）を選べます。電話とカメラはいつでも使えます。ゲームは選べません。おやすみ時間の最中に足すときは、理由を書くか算数を1問解きます。</string>
+    <string name="na_desc">急な予定で夜も使いたいアプリ（支払い・乗換・地図など）を選べます。電話とカメラはいつでも使えます。ゲームは選べません。おやすみ時間の最中に足すときは、理由を書くか算数を1問解きます。開いてから5分たつと、おやすみの画面に戻ります。選んだアプリは、おやすみ時間が終わると全部外れます。</string>
     <string name="na_add">アプリを足す</string>
     <string name="na_none">電話とカメラのほかに使えるアプリはありません</string>
     <string name="na_game">ゲームは選べません</string>
@@ -558,4 +558,13 @@
     <string name="s_search">検索（トップ画面の虫眼鏡）</string>
     <string name="tut_more_search_title">検索</string>
     <string name="tut_more_search">トップ画面の虫眼鏡から、\n選んだ検索エンジンですぐ検索できます。</string>
+    <string name="nd_title">今夜だけ遅らせる</string>
+    <string name="nd_rule">最大2時間・週に1回まで</string>
+    <string name="nd_pick">今夜は何時からにしますか？</string>
+    <string name="nd_why">何をしますか？</string>
+    <string name="nd_why_hint">例：友だちと夜までゲームする</string>
+    <string name="nd_confirm">遅らせる</string>
+    <string name="nd_set">今夜は %1$s から</string>
+    <string name="nd_used">今週はもう使いました（月曜に戻ります）</string>
+    <string name="nd_cancel">元に戻す</string>
 </resources>

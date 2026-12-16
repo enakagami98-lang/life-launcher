@@ -537,10 +537,10 @@
     <string name="err_life_end">أدخل تاريخًا بعد اليوم</string>
     <string name="tut6_reset">العودة إلى المقترح</string>
     <string name="tut_more_night_title">تطبيقات وقت الراحة</string>
-    <string name="tut_more_night">اختر تطبيقات تُفتح حتى في وقت الراحة الليلي.\nالهاتف والكاميرا يعملان دائمًا.\nلا يمكن اختيار الألعاب.</string>
+    <string name="tut_more_night">اختر تطبيقات يمكن فتحها حتى في راحة الليل.\nكل مرة 5 دقائق، وتُمسح القائمة في الصباح.\nيمكنك تأجيل بداية الليلة حتى ساعتين (مرة في الأسبوع).\nالهاتف والكاميرا يعملان دائمًا.\nلا يمكن اختيار الألعاب.</string>
     <string name="camera">الكاميرا</string>
     <string name="na_title">تطبيقات تعمل في وقت الراحة الليلي</string>
-    <string name="na_desc">اختر تطبيقات قد تحتاجها فجأة في المساء (الدفع، المواصلات، الخرائط…). الهاتف والكاميرا يعملان دائمًا. لا يمكن اختيار الألعاب. للإضافة أثناء وقت الراحة، اكتب سببًا أو حُلّ مسألة حسابية.</string>
+    <string name="na_desc">اختر تطبيقات قد تحتاجها فجأة ليلًا (الدفع، المواصلات، الخرائط…). الهاتف والكاميرا يعملان دائمًا. لا يمكن اختيار الألعاب. لإضافة تطبيق أثناء وقت الراحة، اكتب سببًا أو حل مسألة حسابية. بعد 5 دقائق تعود إلى شاشة الراحة. تُزال كل التطبيقات المختارة عند انتهاء وقت الراحة.</string>
     <string name="na_add">إضافة تطبيق</string>
     <string name="na_none">لا توجد تطبيقات غير الهاتف والكاميرا</string>
     <string name="na_game">لا يمكن اختيار الألعاب</string>
@@ -555,4 +555,13 @@
     <string name="s_search">البحث (العدسة في الشاشة الرئيسية)</string>
     <string name="tut_more_search_title">البحث</string>
     <string name="tut_more_search">اضغط العدسة في الشاشة الرئيسية\nللبحث فورًا بمحرك البحث الذي اخترته.</string>
+    <string name="nd_title">التأجيل الليلة فقط</string>
+    <string name="nd_rule">حتى ساعتين، مرة في الأسبوع</string>
+    <string name="nd_pick">متى تبدأ الليلة؟</string>
+    <string name="nd_why">ماذا ستفعل؟</string>
+    <string name="nd_why_hint">مثلًا: اللعب مع الأصدقاء</string>
+    <string name="nd_confirm">تأجيل</string>
+    <string name="nd_set">الليلة تبدأ %1$s</string>
+    <string name="nd_used">استُخدم هذا الأسبوع (يعود يوم الاثنين)</string>
+    <string name="nd_cancel">تراجع</string>
 </resources>
