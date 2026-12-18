@@ -400,7 +400,7 @@
     <string name="tut_more_title">आणखी काय करता येते</string>
     <string name="tut_more_body">आवडेल तेवढेच वापरा.</string>
     <string name="tut_more_journal">त्या दिवशी काय घडले आणि काय चांगले झाले ते लिहू शकता.</string>
-    <string name="tut_more_quote">आवडते शब्द जतन करा, रोज एक होम स्क्रीनवर दिसेल. दुसरा पाहण्यासाठी \"बदला\" दाबा.</string>
+    <string name="tut_more_quote">आवडते शब्द जतन करा, दररोज एक होम स्क्रीनवर दिसेल.\nबोलणारे आणि विभागानुसार रंग वेगळे असतात,\nआणि शब्द, बोलणारे किंवा विभागाने शोधता येते.</string>
     <string name="tut_more_tasks">जवळच्या अंतिम मुदतीनुसार क्रम.\nखूण न केलेली कामे उद्यावर जातील.</string>
     <string name="tut_more_tear_title">दैनिक कॅलेंडर</string>
     <string name="tut_more_tear">दिवसाचे पहिले ध्येय किंवा काम\nलिहिल्यावर कॅलेंडरचे पान उलटेल\nआणि उरलेले दिवस एकने कमी होतील.</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">आजनंतरची तारीख टाका</string>
     <string name="tut6_reset">सुचवलेल्यावर परत जा</string>
     <string name="tut_more_night_title">विश्रांतीच्या वेळेची अ‍ॅप्स</string>
-    <string name="tut_more_night">रात्रीच्या विश्रांतीतही उघडता येतील अशी अ‍ॅप्स निवडा.\nप्रत्येक वेळी 5 मिनिटे, आणि सकाळी यादी साफ होते.\nआज रात्रीची सुरुवात 2 तासांपर्यंत पुढे ढकलता येते (आठवड्यातून 1 वेळा).\nफोन आणि कॅमेरा नेहमी चालतात.\nगेम निवडता येत नाहीत.</string>
+    <string name="tut_more_night">रात्रीच्या विश्रांतीतही उघडता येतील अशी अ‍ॅप्स निवडा.\nप्रत्येक वेळी 5 मिनिटे, आणि सकाळी यादी साफ होते.\nआज रात्रीची सुरुवात 2 तासांपर्यंत पुढे ढकलता येते (आठवड्यातून 1 वेळा).\nफोन आणि कॅमेरा नेहमी चालतात.\nगेम निवडता येत नाहीत.\nविश्रांतीच्या वेळेत सूचना बंद राहतात (कॉल आणि अलार्म वाजतील).</string>
     <string name="camera">कॅमेरा</string>
     <string name="na_title">रात्रीच्या विश्रांतीच्या वेळी वापरता येणारी अ‍ॅप्स</string>
     <string name="na_desc">रात्री अचानक लागू शकतील अशी अ‍ॅप्स निवडा (पेमेंट, प्रवास, नकाशे…). फोन आणि कॅमेरा नेहमी चालतात. गेम निवडता येत नाहीत. विश्रांतीच्या वेळेत जोडताना कारण लिहा किंवा एक गणित सोडवा. उघडल्यानंतर 5 मिनिटांनी विश्रांतीच्या स्क्रीनवर परत याल. विश्रांतीची वेळ संपली की निवडलेली सर्व अ‍ॅप्स काढली जातात.</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">आज रात्री %1$s पासून</string>
     <string name="nd_used">या आठवड्यात वापरले (सोमवारी पुन्हा)</string>
     <string name="nd_cancel">परत घ्या</string>
+    <string name="q_cat">विभाग</string>
+    <string name="q_cat_hint">उदा. काम, नाती, अभ्यास</string>
+    <string name="q_search_hint">शब्द शोधा</string>
+    <string name="q_f_all">सर्व</string>
+    <string name="q_f_words">शब्द</string>
+    <string name="q_f_speaker">बोलणारे</string>
+    <string name="q_f_cat">विभाग</string>
+    <string name="q_found">%1$d सापडले</string>
+    <string name="night_quiet">विश्रांतीच्या वेळेत कॉल सोडून सूचना बंद ठेवा</string>
+    <string name="night_quiet_rule">Loosen विश्रांतीची वेळ</string>
 </resources>

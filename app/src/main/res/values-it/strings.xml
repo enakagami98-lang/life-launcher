@@ -398,7 +398,7 @@
     <string name="tut_more_title">Altre cose che puoi fare</string>
     <string name="tut_more_body">Usa solo ciò che ti piace.</string>
     <string name="tut_more_journal">Annota cosa è successo e cosa è andato bene quel giorno.</string>
-    <string name="tut_more_quote">Salva frasi che ami e ogni giorno una appare nella home. Tocca \"Cambia\" per vederne un\'altra.</string>
+    <string name="tut_more_quote">Salva frasi che ami e ogni giorno una appare nella home.\nSono colorate per autore e categoria,\ne puoi cercare per frase, autore o categoria.</string>
     <string name="tut_more_tasks">Ordinate per scadenza.\nQuelle non spuntate passano a domani.</string>
     <string name="tut_more_tear_title">Calendario a strappo</string>
     <string name="tut_more_tear">Quando inserisci il primo obiettivo\no attività del giorno, il calendario\nsi sfoglia e ti resta un giorno in meno.</string>
@@ -535,7 +535,7 @@
     <string name="err_life_end">Inserisci una data successiva a oggi</string>
     <string name="tut6_reset">Torna ai consigliati</string>
     <string name="tut_more_night_title">App per il riposo notturno</string>
-    <string name="tut_more_night">Scegli le app che puoi aprire anche durante il riposo notturno.\nOgni apertura dura 5 minuti e la lista si svuota al mattino.\nPuoi rimandare l\'inizio di stasera fino a 2 ore (una volta a settimana).\nTelefono e fotocamera funzionano sempre.\nI giochi non si possono scegliere.</string>
+    <string name="tut_more_night">Scegli le app che puoi aprire anche durante il riposo notturno.\nOgni apertura dura 5 minuti e la lista si svuota al mattino.\nPuoi rimandare l\'inizio di stasera fino a 2 ore (una volta a settimana).\nTelefono e fotocamera funzionano sempre.\nI giochi non si possono scegliere.\nDurante il riposo le notifiche sono silenziate (chiamate e sveglie suonano comunque).</string>
     <string name="camera">Fotocamera</string>
     <string name="na_title">App utilizzabili nel riposo notturno</string>
     <string name="na_desc">Scegli le app che potrebbero servirti all\'improvviso di notte (pagamenti, trasporti, mappe…). Telefono e fotocamera funzionano sempre. I giochi non si possono scegliere. Per aggiungerne una durante il riposo, scrivi un motivo o risolvi un calcolo. Dopo 5 minuti torni alla schermata di riposo. Tutte le app scelte vengono rimosse alla fine del riposo.</string>
@@ -562,4 +562,14 @@
     <string name="nd_set">Stasera dalle %1$s</string>
     <string name="nd_used">Già usato questa settimana (si azzera lunedì)</string>
     <string name="nd_cancel">Annulla</string>
+    <string name="q_cat">Categoria</string>
+    <string name="q_cat_hint">es. lavoro, relazioni, studio</string>
+    <string name="q_search_hint">Cerca frasi</string>
+    <string name="q_f_all">Tutto</string>
+    <string name="q_f_words">Frasi</string>
+    <string name="q_f_speaker">Autore</string>
+    <string name="q_f_cat">Categoria</string>
+    <string name="q_found">%1$d trovate</string>
+    <string name="night_quiet">Silenzia le notifiche tranne le chiamate durante il riposo</string>
+    <string name="night_quiet_rule">Loosen riposo</string>
 </resources>

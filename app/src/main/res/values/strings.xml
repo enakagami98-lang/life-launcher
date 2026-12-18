@@ -404,7 +404,7 @@
     <string name="tut_more_title">More things you can do</string>
     <string name="tut_more_body">Use only what you like.</string>
     <string name="tut_more_journal">Record what happened and what went well that day.</string>
-    <string name="tut_more_quote">Save words you love, and one appears on the home screen each day. Tap \"Change\" to see another.</string>
+    <string name="tut_more_quote">Save words you love, and one appears on the home screen each day.\nThey\'re color-coded by speaker and category,\nand you can search by words, speaker or category.</string>
     <string name="tut_more_tasks">Tasks are sorted by deadline.\nUnchecked tasks carry over to tomorrow.</string>
     <string name="tut_more_tear_title">Daily calendar</string>
     <string name="tut_more_tear">When you enter your first goal or task\nof the day, the calendar flips and\nyour remaining days drop by one.</string>
@@ -541,7 +541,7 @@
     <string name="err_life_end">Enter a date after today</string>
     <string name="tut6_reset">Back to recommended</string>
     <string name="tut_more_night_title">Apps for night rest time</string>
-    <string name="tut_more_night">Choose apps you can open even during night rest time.\nEach opening lasts 5 minutes, and the list clears in the morning.\nYou can delay tonight\'s start by up to 2 hours (once a week).\nPhone and camera always work.\nGames can\'t be chosen.</string>
+    <string name="tut_more_night">Choose apps you can open even during night rest time.\nEach opening lasts 5 minutes, and the list clears in the morning.\nYou can delay tonight\'s start by up to 2 hours (once a week).\nPhone and camera always work.\nGames can\'t be chosen.\nNotifications are silenced during rest time (calls and alarms still ring).</string>
     <string name="camera">Camera</string>
     <string name="na_title">Apps you can use during night rest time</string>
     <string name="na_desc">Pick apps you may suddenly need at night (payments, transit, maps…). Phone and camera always work. Games can\'t be chosen. To add one during rest time, write a reason or solve one math problem. After 5 minutes you go back to the rest screen. All chosen apps are removed when rest time ends.</string>
@@ -568,4 +568,14 @@
     <string name="nd_set">Tonight starts at %1$s</string>
     <string name="nd_used">Already used this week (resets on Monday)</string>
     <string name="nd_cancel">Undo</string>
+    <string name="q_cat">Category</string>
+    <string name="q_cat_hint">e.g. work, relationships, study</string>
+    <string name="q_search_hint">Search words</string>
+    <string name="q_f_all">All</string>
+    <string name="q_f_words">Words</string>
+    <string name="q_f_speaker">Speaker</string>
+    <string name="q_f_cat">Category</string>
+    <string name="q_found">%1$d found</string>
+    <string name="night_quiet">Silence notifications except calls during rest time</string>
+    <string name="night_quiet_rule">Loosen rest time</string>
 </resources>

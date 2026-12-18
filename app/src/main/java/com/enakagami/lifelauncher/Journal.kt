@@ -7,6 +7,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,6 +48,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.text.font.FontStyle
@@ -394,6 +399,13 @@ fun QuoteScreen(store: Store, today: LocalDate, onClose: () -> Unit) {
     editing?.let { q -> QuoteEditor(store, q) { editing = null }; return }
     val newQuote = { editing = Quote(System.currentTimeMillis(), "") }
 
+    // 発言者・分野の色（名前が最初に出てきた順で決まる）と検索の状態
+    val speakerColors = QuoteTags.speakerColors(store.quotes)
+    val catColors = QuoteTags.categoryColors(store.quotes)
+    var field by remember { mutableStateOf(QuoteTags.Field.ALL) }
+    var query by remember { mutableStateOf("") }
+    var pick by remember { mutableStateOf<String?>(null) }
+
     FullPanel(stringResource(R.string.w_quote), onClose, action = {
         IconButton(onClick = newQuote) { Icon(Icons.Filled.Add, stringResource(R.string.q_add), tint = Blue) }
     }) {
@@ -404,8 +416,12 @@ fun QuoteScreen(store: Store, today: LocalDate, onClose: () -> Unit) {
             // 今日の言葉と、その詳しいこと（誰の言葉・出どころ・前後の文脈）
             Column(Modifier.fillMaxWidth().card().padding(horizontal = QuoteSidePad, vertical = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("“${QuoteWrap.wrap(q.text)}”", style = quoteStyle())
+                if (q.by.isNotBlank() || q.cat.isNotBlank()) {
+                    Spacer(Modifier.height(12.dp))
+                    QuoteTagRow(q, speakerColors, catColors)
+                }
             }
-            listOf(R.string.q_by to q.by, R.string.q_source to q.source, R.string.q_note to q.note)
+            listOf(R.string.q_source to q.source, R.string.q_note to q.note)
                 .filter { it.second.isNotBlank() }
                 .forEach { (label, text) ->
                     Column(Modifier.fillMaxWidth().card().padding(horizontal = 18.dp, vertical = 14.dp)) {
@@ -430,11 +446,22 @@ fun QuoteScreen(store: Store, today: LocalDate, onClose: () -> Unit) {
         if (store.quotes.isNotEmpty()) {
             Spacer(Modifier.height(4.dp))
             Text(stringResource(R.string.q_all, store.quotes.size), fontSize = 16.sp, fontWeight = FontWeight.Black, color = Ink)
-            store.quotes.sortedByDescending { it.id }.forEach { item ->
+            QuoteSearch(store.quotes, speakerColors, catColors, field, query, pick,
+                onField = { field = it; pick = null }, onQuery = { query = it }, onPick = { pick = if (pick == it) null else it })
+            val found = QuoteTags.filter(store.quotes, field, query, pick)
+            if (query.isNotBlank() || pick != null) {
+                Text(stringResource(R.string.q_found, found.size), fontSize = 13.sp, color = SubInk)
+            }
+            found.sortedByDescending { it.id }.forEach { item ->
                 Row(Modifier.fillMaxWidth().card().clickable { editing = item }.padding(horizontal = 18.dp, vertical = 14.dp)) {
                     Column(Modifier.weight(1f)) {
                         Text(item.text, fontSize = 15.sp, color = Ink, maxLines = 3, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp, style = userTextStyle())
-                        quoteCredit(item)?.let { Text(it, fontSize = 12.sp, color = SubInk, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        if (item.by.isNotBlank() || item.cat.isNotBlank()) {
+                            Spacer(Modifier.height(8.dp))
+                            QuoteTagRow(item, speakerColors, catColors, center = false)
+                        }
+                        if (item.source.isNotBlank()) Text(item.source, fontSize = 12.sp, color = SubInk, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 4.dp))
                     }
                     if (item.fav) Text("★", fontSize = 18.sp, color = Blue, modifier = Modifier.padding(start = 8.dp))
                 }
@@ -450,8 +477,9 @@ private fun QuoteEditor(store: Store, initial: Quote, onDone: () -> Unit) {
     var source by remember { mutableStateOf(initial.source) }
     var note by remember { mutableStateOf(initial.note) }
     var fav by remember { mutableStateOf(initial.fav) }
+    var cat by remember { mutableStateOf(initial.cat) }
     val exists = store.quotes.any { it.id == initial.id }
-    val current = { Quote(initial.id, text.trim(), by.trim(), source.trim(), note.trim(), fav) }
+    val current = { Quote(initial.id, text.trim(), by.trim(), source.trim(), note.trim(), fav, cat.trim()) }
     val today = LocalDate.now()
     val isToday = exists && store.quoteOf(today)?.id == initial.id
     FullPanel(stringResource(if (exists) R.string.q_edit else R.string.q_add), onDone, action = {
@@ -483,11 +511,106 @@ private fun QuoteEditor(store: Store, initial: Quote, onDone: () -> Unit) {
         }
         QuoteTextField(text) { text = it }
         LabeledField(stringResource(R.string.q_by), by, hint = stringResource(R.string.q_by_hint), minLines = 1) { by = it }
+        // これまでの発言者・分野をタップで入れられる（同じ人・同じ分野を同じ書き方にそろえ、同じ色にするため）
+        NamePicker(QuoteTags.speakerColors(store.quotes), by) { by = it }
+        LabeledField(stringResource(R.string.q_cat), cat, hint = stringResource(R.string.q_cat_hint), minLines = 1) { cat = it }
+        NamePicker(QuoteTags.categoryColors(store.quotes), cat) { cat = it }
         LabeledField(stringResource(R.string.q_source), source, hint = stringResource(R.string.q_source_hint), minLines = 1) { source = it }
         LabeledField(stringResource(R.string.q_note), note, hint = stringResource(R.string.q_note_hint), minLines = 3) { note = it }
         if (exists) {
             TextButton(onClick = { store.deleteQuote(initial.id); onDone() }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text(stringResource(R.string.q_delete), color = Danger)
+            }
+        }
+    }
+}
+
+// ---- 発言者・分野の色分けと検索（2026-12-19、QuoteTags.kt） ----
+
+/** 薄い色の名札。文字はどの背景色でも読めるよう濃い紺。selected は枠を付ける */
+@Composable
+private fun TagChip(text: String, color: Int, selected: Boolean = false, onClick: (() -> Unit)? = null) {
+    val shape = RoundedCornerShape(14.dp)
+    Text(
+        text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(QuoteTags.TAG_INK), maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.clip(shape).background(Color(color))
+            .then(if (selected) Modifier.border(2.dp, Color(QuoteTags.TAG_INK), shape) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 12.dp, vertical = 5.dp),
+    )
+}
+
+/** 言葉の発言者と分野の名札を並べる */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuoteTagRow(q: Quote, speakers: Map<String, Int>, cats: Map<String, Int>, center: Boolean = true) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp, if (center) Alignment.CenterHorizontally else Alignment.Start),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        if (q.by.isNotBlank()) TagChip("— " + q.by.trim(), colorFor(speakers, q.by))
+        if (q.cat.isNotBlank()) TagChip("# " + q.cat.trim(), colorFor(cats, q.cat))
+    }
+}
+
+/** 名前の色（全角半角・大文字小文字の違いは同じ名前として扱う） */
+private fun colorFor(map: Map<String, Int>, name: String): Int =
+    map.entries.firstOrNull { QuoteTags.norm(it.key) == QuoteTags.norm(name) }?.value ?: QuoteTags.PASTELS.last()
+
+/** 入力欄の下に、これまでの名前を色つきで並べる（タップで入れる・もう一度で消す） */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NamePicker(names: Map<String, Int>, value: String, onPick: (String) -> Unit) {
+    if (names.isEmpty()) return
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        names.forEach { (name, color) ->
+            val on = QuoteTags.norm(name) == QuoteTags.norm(value)
+            TagChip(name, color, selected = on) { onPick(if (on) "" else name) }
+        }
+    }
+}
+
+/** 検索：欄＋「すべて／言葉／発言者／分野」。発言者・分野のときは名前の名札も出す（タップで絞り込み） */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuoteSearch(
+    quotes: List<Quote>, speakers: Map<String, Int>, cats: Map<String, Int>,
+    field: QuoteTags.Field, query: String, pick: String?,
+    onField: (QuoteTags.Field) -> Unit, onQuery: (String) -> Unit, onPick: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = query, onValueChange = onQuery, singleLine = true,
+        leadingIcon = { Icon(Icons.Filled.Search, null, tint = SubInk) },
+        trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { onQuery("") }) { Icon(Icons.Filled.Close, stringResource(R.string.close), tint = SubInk) } }) else null,
+        placeholder = { Text(stringResource(R.string.q_search_hint), color = SubInk) },
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = CardBg, unfocusedContainerColor = CardBg),
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(
+            QuoteTags.Field.ALL to R.string.q_f_all, QuoteTags.Field.WORDS to R.string.q_f_words,
+            QuoteTags.Field.SPEAKER to R.string.q_f_speaker, QuoteTags.Field.CATEGORY to R.string.q_f_cat,
+        ).forEach { (f, label) ->
+            val on = f == field
+            val shape = RoundedCornerShape(16.dp)
+            Text(
+                stringResource(label), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (on) OnAccent else Ink,
+                modifier = Modifier.clip(shape).background(if (on) Blue else CardBg).clickable { onField(f) }.padding(horizontal = 14.dp, vertical = 7.dp),
+            )
+        }
+    }
+    val names = when (field) {
+        QuoteTags.Field.SPEAKER -> speakers
+        QuoteTags.Field.CATEGORY -> cats
+        else -> emptyMap()
+    }
+    if (names.isNotEmpty()) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            names.forEach { (name, color) ->
+                val n = quotes.count { QuoteTags.norm(if (field == QuoteTags.Field.SPEAKER) it.by else it.cat) == QuoteTags.norm(name) }
+                TagChip("$name  $n", color, selected = pick != null && QuoteTags.norm(pick) == QuoteTags.norm(name)) { onPick(name) }
             }
         }
     }

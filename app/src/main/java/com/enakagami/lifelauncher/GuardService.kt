@@ -255,6 +255,8 @@ class GuardService : Service() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .putExtra("guard_pkg", pkg)
             .putExtra("guard_reason", reason)
+            // 古い合図の再生を見分けるため（MainActivity.handleGuardIntent）
+            .putExtra("guard_at", now)
         fg = packageName
         // 目印は、ホームを呼び出す間だけ置く（常に置くと「他のアプリの上に重ねて表示」の通知が出続けるため）
         handler.removeCallbacks(dropAnchor)

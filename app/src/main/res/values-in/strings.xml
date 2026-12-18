@@ -400,7 +400,7 @@
     <string name="tut_more_title">Hal lain yang bisa dilakukan</string>
     <string name="tut_more_body">Pakai yang Anda suka saja.</string>
     <string name="tut_more_journal">Catat kejadian dan hal baik hari itu.</string>
-    <string name="tut_more_quote">Simpan kata-kata favorit, dan satu muncul di layar utama setiap hari. Ketuk \"Ganti\" untuk melihat yang lain.</string>
+    <string name="tut_more_quote">Simpan kata-kata favorit, dan satu muncul di layar utama setiap hari.\nWarnanya dibedakan per pembicara dan kategori,\ndan bisa dicari berdasarkan kata, pembicara, atau kategori.</string>
     <string name="tut_more_tasks">Diurutkan dari tenggat terdekat.\nYang belum dicentang pindah ke besok.</string>
     <string name="tut_more_tear_title">Kalender harian</string>
     <string name="tut_more_tear">Saat memasukkan target atau tugas\npertama hari itu, kalender berganti\ndan sisa hari berkurang satu.</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">Masukkan tanggal setelah hari ini</string>
     <string name="tut6_reset">Kembali ke rekomendasi</string>
     <string name="tut_more_night_title">Aplikasi untuk waktu istirahat</string>
-    <string name="tut_more_night">Pilih aplikasi yang tetap bisa dibuka saat istirahat malam.\nSetiap kali 5 menit, dan daftarnya dihapus pagi hari.\nAwal malam ini bisa ditunda sampai 2 jam (seminggu sekali).\nTelepon dan kamera selalu bisa dipakai.\nGame tidak bisa dipilih.</string>
+    <string name="tut_more_night">Pilih aplikasi yang tetap bisa dibuka saat istirahat malam.\nSetiap kali 5 menit, dan daftarnya dihapus pagi hari.\nAwal malam ini bisa ditunda sampai 2 jam (seminggu sekali).\nTelepon dan kamera selalu bisa dipakai.\nGame tidak bisa dipilih.\nNotifikasi dibisukan selama waktu istirahat (panggilan dan alarm tetap berbunyi).</string>
     <string name="camera">Kamera</string>
     <string name="na_title">Aplikasi saat waktu istirahat malam</string>
     <string name="na_desc">Pilih aplikasi yang mungkin mendadak dibutuhkan malam hari (pembayaran, transportasi, peta…). Telepon dan kamera selalu bisa dipakai. Game tidak bisa dipilih. Untuk menambah saat waktu istirahat, tulis alasan atau jawab satu soal hitungan. Setelah 5 menit kamu kembali ke layar istirahat. Semua aplikasi yang dipilih dihapus saat waktu istirahat berakhir.</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">Malam ini mulai %1$s</string>
     <string name="nd_used">Sudah dipakai minggu ini (kembali hari Senin)</string>
     <string name="nd_cancel">Batalkan</string>
+    <string name="q_cat">Kategori</string>
+    <string name="q_cat_hint">mis. kerja, hubungan, belajar</string>
+    <string name="q_search_hint">Cari kata</string>
+    <string name="q_f_all">Semua</string>
+    <string name="q_f_words">Kata</string>
+    <string name="q_f_speaker">Pembicara</string>
+    <string name="q_f_cat">Kategori</string>
+    <string name="q_found">%1$d ditemukan</string>
+    <string name="night_quiet">Bisukan notifikasi selain panggilan saat istirahat</string>
+    <string name="night_quiet_rule">Loosen istirahat</string>
 </resources>

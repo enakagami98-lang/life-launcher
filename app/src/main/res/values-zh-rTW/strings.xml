@@ -403,7 +403,7 @@
     <string name="tut_more_title">還有這些功能</string>
     <string name="tut_more_body">只用你想用的就好。</string>
     <string name="tut_more_journal">可以記錄當天發生的事和好的事情。</string>
-    <string name="tut_more_quote">登錄喜歡的話語，每天會有一句顯示在主畫面。點「換一句」可以換成別的。</string>
+    <string name="tut_more_quote">登錄喜歡的話語，每天會有一句顯示在主畫面。\n依說話者和分類以顏色區分，\n可以依話語、說話者、分類搜尋。</string>
     <string name="tut_more_tasks">依截止日期由近到遠排列。\n沒有打勾的會延到明天。</string>
     <string name="tut_more_tear_title">日曆翻頁</string>
     <string name="tut_more_tear">當天第一次輸入目標或任務時，\n日曆會翻頁，\n剩餘天數減少1天。</string>
@@ -540,7 +540,7 @@
     <string name="err_life_end">請輸入今天之後的日期</string>
     <string name="tut6_reset">恢復推薦設定</string>
     <string name="tut_more_night_title">休息時間可用的應用程式</string>
-    <string name="tut_more_night">可以選擇夜間休息時間也能開啟的應用程式。\n每次可用5分鐘，早上自動移除。\n僅今晚可將開始時間延後最多2小時（每週1次）。\n電話和相機隨時可用。\n不能選擇遊戲。</string>
+    <string name="tut_more_night">可以選擇夜間休息時間也能開啟的應用程式。\n每次可用5分鐘，早上自動移除。\n僅今晚可將開始時間延後最多2小時（每週1次）。\n電話和相機隨時可用。\n不能選擇遊戲。\n休息時間內通知會靜音（電話和鬧鐘照常響）。</string>
     <string name="camera">相機</string>
     <string name="na_title">夜間休息時間也能用的應用程式</string>
     <string name="na_desc">可選擇因臨時安排晚上也需要的應用程式（支付、轉乘、地圖等）。電話和相機隨時可用。不能選擇遊戲。在休息時間中新增時，需要寫下理由或解一題算術。開啟5分鐘後會回到休息畫面。休息時間結束後，所選的應用程式會全部移除。</string>
@@ -567,4 +567,14 @@
     <string name="nd_set">今晚從 %1$s 開始</string>
     <string name="nd_used">本週已使用（週一恢復）</string>
     <string name="nd_cancel">復原</string>
+    <string name="q_cat">分類</string>
+    <string name="q_cat_hint">例：工作、人際關係、學習</string>
+    <string name="q_search_hint">搜尋話語</string>
+    <string name="q_f_all">全部</string>
+    <string name="q_f_words">話語</string>
+    <string name="q_f_speaker">說話者</string>
+    <string name="q_f_cat">分類</string>
+    <string name="q_found">%1$d 則</string>
+    <string name="night_quiet">休息時間內靜音電話以外的通知</string>
+    <string name="night_quiet_rule">Loosen 休息時間</string>
 </resources>

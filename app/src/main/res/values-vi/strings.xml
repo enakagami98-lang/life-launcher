@@ -400,7 +400,7 @@
     <string name="tut_more_title">Những việc khác bạn có thể làm</string>
     <string name="tut_more_body">Chỉ dùng những gì bạn thích.</string>
     <string name="tut_more_journal">Ghi lại những gì đã xảy ra và điều tốt đẹp trong ngày.</string>
-    <string name="tut_more_quote">Lưu những câu bạn thích, mỗi ngày một câu hiện trên màn hình chính. Chạm \"Đổi\" để xem câu khác.</string>
+    <string name="tut_more_quote">Lưu những câu bạn thích, mỗi ngày một câu hiện trên màn hình chính.\nCâu được tô màu theo người nói và chủ đề,\nvà có thể tìm theo câu, người nói hoặc chủ đề.</string>
     <string name="tut_more_tasks">Sắp xếp theo hạn gần nhất.\nViệc chưa đánh dấu sẽ chuyển sang ngày mai.</string>
     <string name="tut_more_tear_title">Lịch xé</string>
     <string name="tut_more_tear">Khi nhập mục tiêu hoặc việc\nđầu tiên trong ngày, lịch lật trang\nvà số ngày còn lại giảm 1.</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">Hãy nhập một ngày sau hôm nay</string>
     <string name="tut6_reset">Trở về mặc định đề xuất</string>
     <string name="tut_more_night_title">Ứng dụng dùng trong giờ nghỉ</string>
-    <string name="tut_more_night">Chọn ứng dụng có thể mở ngay cả trong giờ nghỉ ban đêm.\nMỗi lần mở được 5 phút, danh sách được xóa vào buổi sáng.\nCó thể hoãn giờ bắt đầu tối nay tối đa 2 giờ (mỗi tuần 1 lần).\nĐiện thoại và máy ảnh luôn dùng được.\nKhông thể chọn trò chơi.</string>
+    <string name="tut_more_night">Chọn ứng dụng có thể mở ngay cả trong giờ nghỉ ban đêm.\nMỗi lần mở được 5 phút, danh sách được xóa vào buổi sáng.\nCó thể hoãn giờ bắt đầu tối nay tối đa 2 giờ (mỗi tuần 1 lần).\nĐiện thoại và máy ảnh luôn dùng được.\nKhông thể chọn trò chơi.\nThông báo bị tắt trong giờ nghỉ (cuộc gọi và báo thức vẫn reo).</string>
     <string name="camera">Máy ảnh</string>
     <string name="na_title">Ứng dụng dùng được trong giờ nghỉ ban đêm</string>
     <string name="na_desc">Chọn ứng dụng có thể bất chợt cần vào ban đêm (thanh toán, đi lại, bản đồ…). Điện thoại và máy ảnh luôn dùng được. Không thể chọn trò chơi. Khi thêm trong giờ nghỉ, hãy viết lý do hoặc giải một phép tính. Sau 5 phút bạn sẽ quay lại màn hình nghỉ. Mọi ứng dụng đã chọn sẽ bị gỡ khi giờ nghỉ kết thúc.</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">Tối nay bắt đầu lúc %1$s</string>
     <string name="nd_used">Tuần này đã dùng (đặt lại vào thứ Hai)</string>
     <string name="nd_cancel">Hoàn tác</string>
+    <string name="q_cat">Chủ đề</string>
+    <string name="q_cat_hint">vd: công việc, quan hệ, học tập</string>
+    <string name="q_search_hint">Tìm câu nói</string>
+    <string name="q_f_all">Tất cả</string>
+    <string name="q_f_words">Câu nói</string>
+    <string name="q_f_speaker">Người nói</string>
+    <string name="q_f_cat">Chủ đề</string>
+    <string name="q_found">Tìm thấy %1$d</string>
+    <string name="night_quiet">Tắt thông báo trừ cuộc gọi trong giờ nghỉ</string>
+    <string name="night_quiet_rule">Loosen giờ nghỉ</string>
 </resources>

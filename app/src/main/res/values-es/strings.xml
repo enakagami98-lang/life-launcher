@@ -398,7 +398,7 @@
     <string name="tut_more_title">Más cosas que puedes hacer</string>
     <string name="tut_more_body">Usa solo lo que te guste.</string>
     <string name="tut_more_journal">Anota lo que pasó y lo que salió bien ese día.</string>
-    <string name="tut_more_quote">Guarda frases que te gusten y verás una cada día en la pantalla de inicio. Toca \"Cambiar\" para ver otra.</string>
+    <string name="tut_more_quote">Guarda frases que te gusten y verás una cada día en la pantalla de inicio.\nSe distinguen por colores según autor y categoría,\ny puedes buscar por frase, autor o categoría.</string>
     <string name="tut_more_tasks">Se ordenan por fecha límite.\nLo que no marques pasa a mañana.</string>
     <string name="tut_more_tear_title">Calendario diario</string>
     <string name="tut_more_tear">Al escribir tu primer objetivo o tarea\ndel día, el calendario pasa la hoja\ny te queda un día menos.</string>
@@ -535,7 +535,7 @@
     <string name="err_life_end">Introduce una fecha posterior a hoy</string>
     <string name="tut6_reset">Volver a lo recomendado</string>
     <string name="tut_more_night_title">Apps para el descanso nocturno</string>
-    <string name="tut_more_night">Elige apps que puedes abrir incluso en el descanso nocturno.\nCada vez dura 5 minutos y la lista se borra por la mañana.\nPuedes retrasar el inicio de esta noche hasta 2 horas (una vez por semana).\nEl teléfono y la cámara siempre funcionan.\nNo se pueden elegir juegos.</string>
+    <string name="tut_more_night">Elige apps que puedes abrir incluso en el descanso nocturno.\nCada vez dura 5 minutos y la lista se borra por la mañana.\nPuedes retrasar el inicio de esta noche hasta 2 horas (una vez por semana).\nEl teléfono y la cámara siempre funcionan.\nNo se pueden elegir juegos.\nDurante el descanso se silencian las notificaciones (las llamadas y alarmas siguen sonando).</string>
     <string name="camera">Cámara</string>
     <string name="na_title">Apps que puedes usar en el descanso nocturno</string>
     <string name="na_desc">Elige apps que quizá necesites de repente por la noche (pagos, transporte, mapas…). El teléfono y la cámara siempre funcionan. No se pueden elegir juegos. Para añadir una durante el descanso, escribe un motivo o resuelve una operación. A los 5 minutos vuelves a la pantalla de descanso. Todas las apps elegidas se quitan al terminar el descanso.</string>
@@ -562,4 +562,14 @@
     <string name="nd_set">Esta noche empieza a las %1$s</string>
     <string name="nd_used">Ya lo usaste esta semana (se reinicia el lunes)</string>
     <string name="nd_cancel">Deshacer</string>
+    <string name="q_cat">Categoría</string>
+    <string name="q_cat_hint">p. ej. trabajo, relaciones, estudio</string>
+    <string name="q_search_hint">Buscar frases</string>
+    <string name="q_f_all">Todo</string>
+    <string name="q_f_words">Frases</string>
+    <string name="q_f_speaker">Autor</string>
+    <string name="q_f_cat">Categoría</string>
+    <string name="q_found">%1$d encontradas</string>
+    <string name="night_quiet">Silenciar notificaciones salvo llamadas en el descanso</string>
+    <string name="night_quiet_rule">Loosen descanso</string>
 </resources>

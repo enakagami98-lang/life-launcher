@@ -116,6 +116,9 @@ object Guard {
     /** 集中タイム中は電話以外の通知を止める（おやすみモード。FocusQuiet.kt） */
     var focusQuiet by mutableStateOf(true)
         private set
+    /** おやすみ時間中は電話以外の通知を止める（2026-12-19。FocusQuiet.kt） */
+    var nightQuiet by mutableStateOf(true)
+        private set
     val unlockLogs = mutableStateListOf<UnlockLog>()
 
     fun init(context: Context) {
@@ -158,6 +161,7 @@ object Guard {
         morningTasksOn = prefs.getBoolean("morningTasks", true)
         taskStepDay = prefs.getString("taskStepDay", "")!!
         focusQuiet = prefs.getBoolean("focusQuiet", true)
+        nightQuiet = prefs.getBoolean("nightQuiet", true)
         JSONArray(prefs.getString("nightApps", "[]")).let { a -> for (i in 0 until a.length()) nightApps.add(a.getString(i)) }
         nightAppsUntil = prefs.getLong("nightAppsUntil", 0)
         // 前の版で足したアプリには期限が無い → 今の（無ければ次の）おやすみ時間が終わるまでにする
@@ -655,6 +659,7 @@ object Guard {
 
     fun updateAskMode(v: String) { askMode = v; prefs.edit().putString("askMode", v).apply() }
     fun updateFocusQuiet(v: Boolean) { focusQuiet = v; prefs.edit().putBoolean("focusQuiet", v).apply() }
+    fun updateNightQuiet(v: Boolean) { nightQuiet = v; prefs.edit().putBoolean("nightQuiet", v).apply(); appContext?.let { FocusQuiet.sync(it) } }
 
     // ---- 算数（2桁×2桁。2026-12-05 に復活） ----
     /** 今出している算数の問題。解くまで変えない（アプリを行き来して問題を選び直せないように） */

@@ -106,8 +106,27 @@ class MainActivity : ComponentActivity() {
         intent?.getStringExtra("open_page")?.let { openPage.value = it; intent.removeExtra("open_page") }
         val pkg = intent?.getStringExtra("guard_pkg") ?: return
         val reason = intent.getStringExtra("guard_reason") ?: return
-        if (reason == "session" || reason == "block") guardRequest.value = GuardRequest(pkg, null, reason)
         intent.removeExtra("guard_pkg")
+        if (!isFreshGuardIntent(intent, pkg, reason)) return
+        // 同じアプリの待ち画面がもう出ているなら、待ち時間を最初からやり直さない
+        if (guardRequest.value?.pkg == pkg) return
+        if (reason == "session" || reason == "block") guardRequest.value = GuardRequest(pkg, null, reason)
+    }
+
+    /**
+     * 見守りサービスからの「待ち画面を出して」が、今のものか。
+     * 2026-12-19 の不具合：Instagram で30秒待って15分を選んだのに、もう一度待たされた（2回目はアプリ名が
+     * com.instagram.android と出ていた＝ホーム画面が作り直された直後）。ホーム画面はサービスから最初に
+     * 呼ばれたときの合図を覚えていて、作り直されるたび（履歴から開く・メモリ不足で閉じられた後など）に
+     * 古い合図をもう一度受け取っていた。→ 履歴からの起動・5秒より前の合図・もう使える状態のアプリは無視する
+     */
+    private fun isFreshGuardIntent(intent: Intent, pkg: String, reason: String): Boolean {
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return false
+        val at = intent.getLongExtra("guard_at", 0L)
+        if (System.currentTimeMillis() - at !in 0..5_000) return false
+        if (reason == "session" && Guard.sessionActive(pkg) && Guard.remainingMs(pkg) >= 30_000) return false
+        if (reason == "block" && !Guard.appBlockedNow(pkg)) return false
+        return true
     }
 
     override fun onResume() {
@@ -320,7 +339,10 @@ fun LauncherApp(
 /** 使いすぎ防止の待ち画面（ホーム画面と、集中タイムの画面の両方から出す） */
 @Composable
 private fun GuardDialogFor(req: GuardRequest, apps: List<AppInfo>, context: android.content.Context, setGuardRequest: (GuardRequest?) -> Unit) {
-    val label = apps.firstOrNull { it.pkg == req.pkg }?.label ?: req.pkg
+    // アプリ一覧を読み込む前でも、パッケージ名（com.instagram.android など）ではなくアプリ名を出す
+    val label = apps.firstOrNull { it.pkg == req.pkg }?.label ?: remember(req.pkg) {
+        runCatching { context.packageManager.let { pm -> pm.getApplicationLabel(pm.getApplicationInfo(req.pkg, 0)).toString() } }.getOrDefault(req.pkg)
+    }
     if (req.reason == "block") { BlockedDialog(req.pkg, label) { setGuardRequest(null) }; return }
     GuardDialog(
         req = req,
@@ -330,6 +352,9 @@ private fun GuardDialogFor(req: GuardRequest, apps: List<AppInfo>, context: andr
             setGuardRequest(null)
             val key = req.key ?: apps.firstOrNull { it.pkg == req.pkg }?.key
             if (key != null) launchApp(context, key)
+            else context.packageManager.getLaunchIntentForPackage(req.pkg)?.let { i ->
+                runCatching { context.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
         },
         onClose = { setGuardRequest(null) },
     )

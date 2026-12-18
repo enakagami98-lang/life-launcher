@@ -399,7 +399,7 @@
     <string name="tut_more_title">Was du noch tun kannst</string>
     <string name="tut_more_body">Nutze nur, was dir gefällt.</string>
     <string name="tut_more_journal">Halte fest, was an dem Tag passiert ist und was gut lief.</string>
-    <string name="tut_more_quote">Speichere Worte, die du magst, und täglich erscheint eins auf dem Startbildschirm. Tippe auf „Wechseln“ für ein anderes.</string>
+    <string name="tut_more_quote">Speichere Worte, die du magst, und täglich erscheint eins auf dem Startbildschirm.\nSie sind nach Person und Kategorie farbig markiert,\nund du kannst nach Worten, Person oder Kategorie suchen.</string>
     <string name="tut_more_tasks">Sortiert nach Fälligkeit.\nNicht abgehakte Aufgaben wandern auf morgen.</string>
     <string name="tut_more_tear_title">Abreißkalender</string>
     <string name="tut_more_tear">Gibst du das erste Ziel oder die erste\nAufgabe des Tages ein, blättert der Kalender\num und dir bleibt ein Tag weniger.</string>
@@ -536,7 +536,7 @@
     <string name="err_life_end">Gib ein Datum nach heute ein</string>
     <string name="tut6_reset">Auf Empfehlung zurücksetzen</string>
     <string name="tut_more_night_title">Apps für die Ruhezeit</string>
-    <string name="tut_more_night">Wähle Apps, die du auch in der Nachtruhe öffnen kannst.\nJedes Öffnen gilt 5 Minuten, morgens wird die Liste geleert.\nDu kannst den Beginn heute Abend um bis zu 2 Stunden verschieben (einmal pro Woche).\nTelefon und Kamera gehen immer.\nSpiele können nicht gewählt werden.</string>
+    <string name="tut_more_night">Wähle Apps, die du auch in der Nachtruhe öffnen kannst.\nJedes Öffnen gilt 5 Minuten, morgens wird die Liste geleert.\nDu kannst den Beginn heute Abend um bis zu 2 Stunden verschieben (einmal pro Woche).\nTelefon und Kamera gehen immer.\nSpiele können nicht gewählt werden.\nIn der Ruhezeit sind Benachrichtigungen stumm (Anrufe und Wecker klingeln weiter).</string>
     <string name="camera">Kamera</string>
     <string name="na_title">Apps in der nächtlichen Ruhezeit</string>
     <string name="na_desc">Wähle Apps, die du nachts plötzlich brauchen könntest (Bezahlen, ÖPNV, Karten …). Telefon und Kamera gehen immer. Spiele können nicht gewählt werden. Wenn du während der Ruhezeit eine hinzufügst, schreibst du einen Grund oder löst eine Rechenaufgabe. Nach 5 Minuten geht es zurück zum Ruhebildschirm. Alle gewählten Apps werden entfernt, wenn die Ruhezeit endet.</string>
@@ -563,4 +563,14 @@
     <string name="nd_set">Heute ab %1$s</string>
     <string name="nd_used">Diese Woche schon genutzt (ab Montag wieder)</string>
     <string name="nd_cancel">Rückgängig</string>
+    <string name="q_cat">Kategorie</string>
+    <string name="q_cat_hint">z. B. Arbeit, Beziehungen, Lernen</string>
+    <string name="q_search_hint">Worte suchen</string>
+    <string name="q_f_all">Alle</string>
+    <string name="q_f_words">Worte</string>
+    <string name="q_f_speaker">Person</string>
+    <string name="q_f_cat">Kategorie</string>
+    <string name="q_found">%1$d gefunden</string>
+    <string name="night_quiet">In der Ruhezeit Benachrichtigungen außer Anrufen stummschalten</string>
+    <string name="night_quiet_rule">Loosen Ruhezeit</string>
 </resources>

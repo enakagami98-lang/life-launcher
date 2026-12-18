@@ -400,7 +400,7 @@
     <string name="tut_more_title">مزید سہولتیں</string>
     <string name="tut_more_body">جو پسند ہو، بس وہی استعمال کریں۔</string>
     <string name="tut_more_journal">اس دن کیا ہوا اور کیا اچھا رہا، لکھ سکتے ہیں۔</string>
-    <string name="tut_more_quote">پسندیدہ الفاظ محفوظ کریں، ہر دن ایک ہوم اسکرین پر دکھے گا۔ دوسرا دیکھنے کے لیے \"بدلیں\" دبائیں۔</string>
+    <string name="tut_more_quote">پسندیدہ الفاظ محفوظ کریں، ہر دن ایک ہوم اسکرین پر آئے گا۔\nکہنے والے اور زمرے کے لحاظ سے رنگ الگ ہوتے ہیں،\nاور الفاظ، کہنے والے یا زمرے سے تلاش کر سکتے ہیں۔</string>
     <string name="tut_more_tasks">قریب ترین آخری تاریخ کی ترتیب سے۔\nجن پر نشان نہیں لگا وہ کل پر چلی جائیں گی۔</string>
     <string name="tut_more_tear_title">روزانہ کیلنڈر</string>
     <string name="tut_more_tear">دن کا پہلا ہدف یا کام\nلکھتے ہی کیلنڈر پلٹے گا\nاور باقی دن ایک کم ہوں گے۔</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">آج کے بعد کی تاریخ درج کریں</string>
     <string name="tut6_reset">تجویز کردہ پر واپس جائیں</string>
     <string name="tut_more_night_title">آرام کے وقت کی ایپس</string>
-    <string name="tut_more_night">ایسی ایپس چنیں جو رات کے آرام میں بھی کھل سکیں۔\nہر بار 5 منٹ، اور صبح فہرست صاف ہو جاتی ہے۔\nآج رات کا آغاز 2 گھنٹے تک مؤخر کر سکتے ہیں (ہفتے میں 1 بار)۔\nفون اور کیمرا ہمیشہ چلتے ہیں۔\nگیمز نہیں چنی جا سکتیں۔</string>
+    <string name="tut_more_night">ایسی ایپس چنیں جو رات کے آرام میں بھی کھل سکیں۔\nہر بار 5 منٹ، اور صبح فہرست صاف ہو جاتی ہے۔\nآج رات کا آغاز 2 گھنٹے تک مؤخر کر سکتے ہیں (ہفتے میں 1 بار)۔\nفون اور کیمرا ہمیشہ چلتے ہیں۔\nگیمز نہیں چنی جا سکتیں۔\nآرام کے وقت اطلاعات خاموش رہتی ہیں (کال اور الارم بجتے رہیں گے)۔</string>
     <string name="camera">کیمرا</string>
     <string name="na_title">رات کے آرام کے وقت چلنے والی ایپس</string>
     <string name="na_desc">رات میں اچانک ضرورت پڑنے والی ایپس چنیں (ادائیگی، سفر، نقشہ…)۔ فون اور کیمرا ہمیشہ چلتے ہیں۔ گیمز نہیں چنی جا سکتیں۔ آرام کے وقت میں شامل کرنے کے لیے وجہ لکھیں یا ایک حساب کا سوال حل کریں۔ کھولنے کے 5 منٹ بعد آپ آرام والی اسکرین پر واپس آ جائیں گے۔ آرام کا وقت ختم ہوتے ہی چنی گئی تمام ایپس ہٹ جاتی ہیں۔</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">آج رات %1$s سے</string>
     <string name="nd_used">اس ہفتے استعمال ہو چکا (پیر کو دوبارہ)</string>
     <string name="nd_cancel">واپس لیں</string>
+    <string name="q_cat">زمرہ</string>
+    <string name="q_cat_hint">مثلاً: کام، تعلقات، پڑھائی</string>
+    <string name="q_search_hint">الفاظ تلاش کریں</string>
+    <string name="q_f_all">سب</string>
+    <string name="q_f_words">الفاظ</string>
+    <string name="q_f_speaker">کہنے والا</string>
+    <string name="q_f_cat">زمرہ</string>
+    <string name="q_found">%1$d ملے</string>
+    <string name="night_quiet">آرام کے وقت کال کے سوا اطلاعات خاموش کریں</string>
+    <string name="night_quiet_rule">Loosen آرام کا وقت</string>
 </resources>

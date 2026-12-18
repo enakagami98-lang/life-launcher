@@ -400,7 +400,7 @@
     <string name="tut_more_title">और भी सुविधाएँ</string>
     <string name="tut_more_body">जो पसंद हो, बस वही इस्तेमाल करें।</string>
     <string name="tut_more_journal">उस दिन क्या हुआ और क्या अच्छा रहा, लिख सकते हैं।</string>
-    <string name="tut_more_quote">पसंदीदा शब्द सहेजें, हर दिन एक होम स्क्रीन पर दिखेगा। दूसरा देखने के लिए \"बदलें\" दबाएँ।</string>
+    <string name="tut_more_quote">पसंदीदा शब्द सहेजें, हर दिन एक होम स्क्रीन पर दिखेगा।\nकहने वाले और श्रेणी के हिसाब से रंग अलग होते हैं,\nऔर शब्द, कहने वाले या श्रेणी से खोज सकते हैं।</string>
     <string name="tut_more_tasks">नज़दीकी समय-सीमा के क्रम में।\nजिन पर टिक नहीं हुआ, वे कल पर चले जाएँगे।</string>
     <string name="tut_more_tear_title">दैनिक कैलेंडर</string>
     <string name="tut_more_tear">दिन का पहला लक्ष्य या काम\nडालते ही कैलेंडर पलटेगा\nऔर बचे दिन एक कम होंगे।</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">आज के बाद की तारीख़ डालें</string>
     <string name="tut6_reset">सुझाई गई सेटिंग पर लौटें</string>
     <string name="tut_more_night_title">आराम समय में चलने वाले ऐप</string>
-    <string name="tut_more_night">ऐसे ऐप चुनें जो रात के आराम में भी खुल सकें।\nहर बार 5 मिनट, और सुबह सूची साफ़ हो जाती है।\nआज रात की शुरुआत 2 घंटे तक टाल सकते हैं (हफ़्ते में 1 बार)।\nफ़ोन और कैमरा हमेशा चलते हैं।\nगेम नहीं चुने जा सकते।</string>
+    <string name="tut_more_night">ऐसे ऐप चुनें जो रात के आराम में भी खुल सकें।\nहर बार 5 मिनट, और सुबह सूची साफ़ हो जाती है।\nआज रात की शुरुआत 2 घंटे तक टाल सकते हैं (हफ़्ते में 1 बार)।\nफ़ोन और कैमरा हमेशा चलते हैं।\nगेम नहीं चुने जा सकते।\nआराम के समय सूचनाएँ बंद रहती हैं (कॉल और अलार्म बजते रहेंगे)।</string>
     <string name="camera">कैमरा</string>
     <string name="na_title">रात के आराम समय में चलने वाले ऐप</string>
     <string name="na_desc">रात में अचानक ज़रूरत पड़ने वाले ऐप चुनें (भुगतान, यात्रा, मैप…)। फ़ोन और कैमरा हमेशा चलते हैं। गेम नहीं चुने जा सकते। आराम के समय में जोड़ने के लिए वजह लिखें या एक गणित का सवाल हल करें। खोलने के 5 मिनट बाद आप आराम वाली स्क्रीन पर लौट आएँगे। आराम का समय ख़त्म होते ही चुने गए सारे ऐप हट जाते हैं।</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">आज रात %1$s से</string>
     <string name="nd_used">इस हफ़्ते इस्तेमाल हो चुका (सोमवार को फिर मिलेगा)</string>
     <string name="nd_cancel">वापस लें</string>
+    <string name="q_cat">श्रेणी</string>
+    <string name="q_cat_hint">जैसे: काम, रिश्ते, पढ़ाई</string>
+    <string name="q_search_hint">शब्द खोजें</string>
+    <string name="q_f_all">सभी</string>
+    <string name="q_f_words">शब्द</string>
+    <string name="q_f_speaker">कहने वाले</string>
+    <string name="q_f_cat">श्रेणी</string>
+    <string name="q_found">%1$d मिले</string>
+    <string name="night_quiet">आराम के समय कॉल छोड़कर सूचनाएँ बंद करें</string>
+    <string name="night_quiet_rule">Loosen आराम का समय</string>
 </resources>

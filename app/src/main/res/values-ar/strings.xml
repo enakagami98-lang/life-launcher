@@ -400,7 +400,7 @@
     <string name="tut_more_title">أشياء أخرى يمكنك فعلها</string>
     <string name="tut_more_body">استخدم ما يعجبك فقط.</string>
     <string name="tut_more_journal">سجّل ما حدث وما كان جيدًا في ذلك اليوم.</string>
-    <string name="tut_more_quote">احفظ كلمات تحبها، وستظهر واحدة على الشاشة الرئيسية كل يوم. اضغط \"تغيير\" لرؤية غيرها.</string>
+    <string name="tut_more_quote">احفظ العبارات التي تحبها، وستظهر واحدة على الشاشة الرئيسية كل يوم.\nتُلوَّن حسب القائل والتصنيف،\nويمكنك البحث بالعبارة أو القائل أو التصنيف.</string>
     <string name="tut_more_tasks">مرتبة حسب أقرب موعد.\nما لم تضع عليه علامة ينتقل إلى الغد.</string>
     <string name="tut_more_tear_title">التقويم اليومي</string>
     <string name="tut_more_tear">عند إدخال أول هدف أو مهمة\nفي اليوم يُقلب التقويم\nوتنقص الأيام المتبقية يومًا.</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">أدخل تاريخًا بعد اليوم</string>
     <string name="tut6_reset">العودة إلى المقترح</string>
     <string name="tut_more_night_title">تطبيقات وقت الراحة</string>
-    <string name="tut_more_night">اختر تطبيقات يمكن فتحها حتى في راحة الليل.\nكل مرة 5 دقائق، وتُمسح القائمة في الصباح.\nيمكنك تأجيل بداية الليلة حتى ساعتين (مرة في الأسبوع).\nالهاتف والكاميرا يعملان دائمًا.\nلا يمكن اختيار الألعاب.</string>
+    <string name="tut_more_night">اختر تطبيقات يمكن فتحها حتى في راحة الليل.\nكل مرة 5 دقائق، وتُمسح القائمة في الصباح.\nيمكنك تأجيل بداية الليلة حتى ساعتين (مرة في الأسبوع).\nالهاتف والكاميرا يعملان دائمًا.\nلا يمكن اختيار الألعاب.\nتُكتم الإشعارات خلال وقت الراحة (المكالمات والمنبهات تعمل).</string>
     <string name="camera">الكاميرا</string>
     <string name="na_title">تطبيقات تعمل في وقت الراحة الليلي</string>
     <string name="na_desc">اختر تطبيقات قد تحتاجها فجأة ليلًا (الدفع، المواصلات، الخرائط…). الهاتف والكاميرا يعملان دائمًا. لا يمكن اختيار الألعاب. لإضافة تطبيق أثناء وقت الراحة، اكتب سببًا أو حل مسألة حسابية. بعد 5 دقائق تعود إلى شاشة الراحة. تُزال كل التطبيقات المختارة عند انتهاء وقت الراحة.</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">الليلة تبدأ %1$s</string>
     <string name="nd_used">استُخدم هذا الأسبوع (يعود يوم الاثنين)</string>
     <string name="nd_cancel">تراجع</string>
+    <string name="q_cat">التصنيف</string>
+    <string name="q_cat_hint">مثال: العمل، العلاقات، الدراسة</string>
+    <string name="q_search_hint">ابحث في العبارات</string>
+    <string name="q_f_all">الكل</string>
+    <string name="q_f_words">العبارات</string>
+    <string name="q_f_speaker">القائل</string>
+    <string name="q_f_cat">التصنيف</string>
+    <string name="q_found">تم العثور على %1$d</string>
+    <string name="night_quiet">كتم الإشعارات عدا المكالمات في وقت الراحة</string>
+    <string name="night_quiet_rule">Loosen وقت الراحة</string>
 </resources>

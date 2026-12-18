@@ -403,7 +403,7 @@
     <string name="tut_more_title">ほかにもこんな機能があります</string>
     <string name="tut_more_body">使いたいものだけ使えば大丈夫です。</string>
     <string name="tut_more_journal">その日の出来事や良かったことを記録できます。</string>
-    <string name="tut_more_quote">好きな言葉を登録すると、毎日1つトップ画面に出ます。「チェンジする」で別の言葉にできます。</string>
+    <string name="tut_more_quote">好きな言葉を登録すると、毎日1つトップ画面に出ます。\n発言者と分野ごとに色分けされ、\n言葉・発言者・分野で検索できます。</string>
     <string name="tut_more_tasks">期限が近い順に並びます。\nチェックが付かなかったものは明日に持ち越されます。</string>
     <string name="tut_more_tear_title">日めくり</string>
     <string name="tut_more_tear">その日はじめて目標かタスクを\n入力すると、カレンダーがめくれて\n残りの日数が1日減ります。</string>
@@ -540,7 +540,7 @@
     <string name="err_life_end">今日より後の日付を入れてください</string>
     <string name="tut6_reset">おすすめに戻す</string>
     <string name="tut_more_night_title">おやすみ時間に使えるアプリ</string>
-    <string name="tut_more_night">おやすみ時間でも開けるアプリを選べます。\n開けるのは5分ずつで、朝には外れます。\n今夜だけ、始まりを2時間まで遅らせられます（週に1回）。\n電話とカメラはいつでも開けます。\nゲームは選べません。</string>
+    <string name="tut_more_night">おやすみ時間でも開けるアプリを選べます。\n開けるのは5分ずつで、朝には外れます。\n今夜だけ、始まりを2時間まで遅らせられます（週に1回）。\n電話とカメラはいつでも開けます。\nゲームは選べません。\nおやすみ時間中は通知が止まります（電話とアラームは鳴ります）。</string>
     <string name="camera">カメラ</string>
     <string name="na_title">おやすみ時間でも使えるアプリ</string>
     <string name="na_desc">急な予定で夜も使いたいアプリ（支払い・乗換・地図など）を選べます。電話とカメラはいつでも使えます。ゲームは選べません。おやすみ時間の最中に足すときは、理由を書くか算数を1問解きます。開いてから5分たつと、おやすみの画面に戻ります。選んだアプリは、おやすみ時間が終わると全部外れます。</string>
@@ -567,4 +567,14 @@
     <string name="nd_set">今夜は %1$s から</string>
     <string name="nd_used">今週はもう使いました（月曜に戻ります）</string>
     <string name="nd_cancel">元に戻す</string>
+    <string name="q_cat">分野</string>
+    <string name="q_cat_hint">例：仕事、人間関係、勉強</string>
+    <string name="q_search_hint">言葉を検索</string>
+    <string name="q_f_all">すべて</string>
+    <string name="q_f_words">言葉</string>
+    <string name="q_f_speaker">発言者</string>
+    <string name="q_f_cat">分野</string>
+    <string name="q_found">%1$d件</string>
+    <string name="night_quiet">おやすみ時間中は電話以外の通知を止める</string>
+    <string name="night_quiet_rule">Loosen おやすみ時間</string>
 </resources>

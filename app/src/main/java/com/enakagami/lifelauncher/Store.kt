@@ -63,7 +63,8 @@ data class JournalEntry(
 
 /** 心に残った言葉。by＝誰の言葉・誰から聞いたか、source＝本・番組など、note＝前後の文脈やメモ */
 /** fav = お気に入り（毎日のくじで、ほかの言葉より FAV_WEIGHT 倍出やすい） */
-data class Quote(val id: Long, val text: String, val by: String = "", val source: String = "", val note: String = "", val fav: Boolean = false)
+/** 今日の言葉。cat＝自分で決める分野（2026-12-19 追加。発言者 by と分野 cat はそれぞれ薄い色で色分けする：QuoteTags.kt） */
+data class Quote(val id: Long, val text: String, val by: String = "", val source: String = "", val note: String = "", val fav: Boolean = false, val cat: String = "")
 
 /** お気に入りの言葉が出やすくなる倍率 */
 const val FAV_WEIGHT = 3
@@ -452,7 +453,7 @@ class Store(context: Context) {
         val a = JSONArray(prefs.getString("quotes", "[]"))
         for (i in 0 until a.length()) {
             val o = a.getJSONObject(i)
-            add(Quote(o.getLong("id"), o.getString("text"), o.optString("by"), o.optString("source"), o.optString("note"), o.optBoolean("fav")))
+            add(Quote(o.getLong("id"), o.getString("text"), o.optString("by"), o.optString("source"), o.optString("note"), o.optBoolean("fav"), o.optString("cat")))
         }
     }
 
@@ -502,7 +503,7 @@ class Store(context: Context) {
 
     private fun saveQuotes() {
         val a = JSONArray()
-        quotes.forEach { a.put(JSONObject().put("id", it.id).put("text", it.text).put("by", it.by).put("source", it.source).put("note", it.note).put("fav", it.fav)) }
+        quotes.forEach { a.put(JSONObject().put("id", it.id).put("text", it.text).put("by", it.by).put("source", it.source).put("note", it.note).put("fav", it.fav).put("cat", it.cat)) }
         prefs.edit().putString("quotes", a.toString()).apply()
     }
 

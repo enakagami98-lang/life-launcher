@@ -399,7 +399,7 @@
     <string name="tut_more_title">Yapabileceğin başka şeyler</string>
     <string name="tut_more_body">Sadece hoşuna gidenleri kullan.</string>
     <string name="tut_more_journal">O gün olanları ve iyi giden şeyleri kaydedebilirsin.</string>
-    <string name="tut_more_quote">Sevdiğin sözleri kaydet, her gün biri ana ekranda çıksın. Başkasını görmek için \"Değiştir\"e dokun.</string>
+    <string name="tut_more_quote">Sevdiğin sözleri kaydet, her gün biri ana ekranda görünsün.\nSöyleyene ve kategoriye göre renklendirilir,\nsöz, söyleyen ya da kategoriyle arayabilirsin.</string>
     <string name="tut_more_tasks">Teslim tarihi yakın olandan sıralanır.\nİşaretlenmeyenler yarına aktarılır.</string>
     <string name="tut_more_tear_title">Günlük takvim</string>
     <string name="tut_more_tear">Günün ilk hedefini veya görevini\ngirince takvim yaprağı döner\nve kalan günün bir azalır.</string>
@@ -536,7 +536,7 @@
     <string name="err_life_end">Bugünden sonraki bir tarih gir</string>
     <string name="tut6_reset">Önerilene dön</string>
     <string name="tut_more_night_title">Dinlenme zamanı uygulamaları</string>
-    <string name="tut_more_night">Gece dinlenmesinde bile açılabilecek uygulamaları seç.\nHer açılış 5 dakika sürer, liste sabah temizlenir.\nBu gecenin başlangıcını en fazla 2 saat erteleyebilirsin (haftada bir).\nTelefon ve kamera her zaman çalışır.\nOyunlar seçilemez.</string>
+    <string name="tut_more_night">Gece dinlenmesinde bile açılabilecek uygulamaları seç.\nHer açılış 5 dakika sürer, liste sabah temizlenir.\nBu gecenin başlangıcını en fazla 2 saat erteleyebilirsin (haftada bir).\nTelefon ve kamera her zaman çalışır.\nOyunlar seçilemez.\nDinlenme süresinde bildirimler susturulur (aramalar ve alarmlar yine çalar).</string>
     <string name="camera">Kamera</string>
     <string name="na_title">Gece dinlenme zamanında kullanılabilen uygulamalar</string>
     <string name="na_desc">Gece aniden gerekebilecek uygulamaları seç (ödeme, ulaşım, harita…). Telefon ve kamera her zaman çalışır. Oyunlar seçilemez. Dinlenme sırasında eklemek için bir sebep yaz ya da bir işlem çöz. 5 dakika sonra dinlenme ekranına dönersin. Seçilen tüm uygulamalar dinlenme süresi bitince kaldırılır.</string>
@@ -563,4 +563,14 @@
     <string name="nd_set">Bu gece %1$s itibarıyla</string>
     <string name="nd_used">Bu hafta kullanıldı (pazartesi yenilenir)</string>
     <string name="nd_cancel">Geri al</string>
+    <string name="q_cat">Kategori</string>
+    <string name="q_cat_hint">ör. iş, ilişkiler, ders</string>
+    <string name="q_search_hint">Söz ara</string>
+    <string name="q_f_all">Tümü</string>
+    <string name="q_f_words">Sözler</string>
+    <string name="q_f_speaker">Söyleyen</string>
+    <string name="q_f_cat">Kategori</string>
+    <string name="q_found">%1$d bulundu</string>
+    <string name="night_quiet">Dinlenme süresinde aramalar dışındaki bildirimleri sustur</string>
+    <string name="night_quiet_rule">Loosen dinlenme</string>
 </resources>

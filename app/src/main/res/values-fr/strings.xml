@@ -398,7 +398,7 @@
     <string name="tut_more_title">Autres fonctions</string>
     <string name="tut_more_body">Utilisez seulement ce qui vous plaît.</string>
     <string name="tut_more_journal">Notez ce qui s\'est passé et ce qui a bien marché ce jour-là.</string>
-    <string name="tut_more_quote">Enregistrez des phrases que vous aimez : une s\'affiche chaque jour sur l\'accueil. Touchez « Changer » pour en voir une autre.</string>
+    <string name="tut_more_quote">Enregistrez des phrases que vous aimez : une s\'affiche chaque jour sur l\'accueil.\nElles sont colorées par auteur et par catégorie,\net vous pouvez chercher par phrase, auteur ou catégorie.</string>
     <string name="tut_more_tasks">Triées par échéance.\nCe qui n\'est pas coché passe au lendemain.</string>
     <string name="tut_more_tear_title">Éphéméride</string>
     <string name="tut_more_tear">Quand vous saisissez le premier objectif\nou tâche du jour, le calendrier tourne\net il vous reste un jour de moins.</string>
@@ -535,7 +535,7 @@
     <string name="err_life_end">Saisissez une date postérieure à aujourd\'hui</string>
     <string name="tut6_reset">Revenir aux recommandations</string>
     <string name="tut_more_night_title">Applis pour le repos du soir</string>
-    <string name="tut_more_night">Choisissez des apps utilisables même pendant le repos nocturne.\nChaque ouverture dure 5 minutes et la liste s\'efface le matin.\nVous pouvez retarder le début de ce soir jusqu\'à 2 heures (une fois par semaine).\nLe téléphone et l\'appareil photo fonctionnent toujours.\nLes jeux ne peuvent pas être choisis.</string>
+    <string name="tut_more_night">Choisissez des apps utilisables même pendant le repos nocturne.\nChaque ouverture dure 5 minutes et la liste s\'efface le matin.\nVous pouvez retarder le début de ce soir jusqu\'à 2 heures (une fois par semaine).\nLe téléphone et l\'appareil photo fonctionnent toujours.\nLes jeux ne peuvent pas être choisis.\nLes notifications sont coupées pendant le repos (appels et alarmes sonnent toujours).</string>
     <string name="camera">Appareil photo</string>
     <string name="na_title">Applis utilisables pendant le repos du soir</string>
     <string name="na_desc">Choisissez les apps dont vous pourriez avoir besoin la nuit (paiement, transports, cartes…). Le téléphone et l\'appareil photo fonctionnent toujours. Les jeux ne peuvent pas être choisis. Pour en ajouter une pendant le repos, écrivez une raison ou résolvez un calcul. Après 5 minutes, vous revenez à l\'écran de repos. Toutes les apps choisies sont retirées à la fin du repos.</string>
@@ -562,4 +562,14 @@
     <string name="nd_set">Ce soir à partir de %1$s</string>
     <string name="nd_used">Déjà utilisé cette semaine (remis à zéro lundi)</string>
     <string name="nd_cancel">Annuler</string>
+    <string name="q_cat">Catégorie</string>
+    <string name="q_cat_hint">ex. travail, relations, études</string>
+    <string name="q_search_hint">Rechercher</string>
+    <string name="q_f_all">Tout</string>
+    <string name="q_f_words">Phrases</string>
+    <string name="q_f_speaker">Auteur</string>
+    <string name="q_f_cat">Catégorie</string>
+    <string name="q_found">%1$d trouvées</string>
+    <string name="night_quiet">Couper les notifications sauf appels pendant le repos</string>
+    <string name="night_quiet_rule">Loosen repos</string>
 </resources>

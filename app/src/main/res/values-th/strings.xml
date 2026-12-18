@@ -400,7 +400,7 @@
     <string name="tut_more_title">ยังทำสิ่งเหล่านี้ได้อีก</string>
     <string name="tut_more_body">ใช้เฉพาะที่ชอบก็พอ</string>
     <string name="tut_more_journal">บันทึกเรื่องที่เกิดขึ้นและเรื่องดี ๆ ของวันนั้นได้</string>
-    <string name="tut_more_quote">บันทึกคำที่ชอบ แล้วจะมีหนึ่งคำขึ้นบนหน้าหลักทุกวัน แตะ \"เปลี่ยน\" เพื่อดูคำอื่น</string>
+    <string name="tut_more_quote">บันทึกคำที่ชอบ แล้วจะมีหนึ่งคำแสดงบนหน้าจอหลักทุกวัน\nแยกสีตามผู้พูดและหมวดหมู่\nและค้นหาได้ตามคำ ผู้พูด หรือหมวดหมู่</string>
     <string name="tut_more_tasks">เรียงตามกำหนดส่งที่ใกล้ที่สุด\nรายการที่ไม่ได้ติ๊กจะยกไปพรุ่งนี้</string>
     <string name="tut_more_tear_title">ปฏิทินรายวัน</string>
     <string name="tut_more_tear">เมื่อใส่เป้าหมายหรืองาน\nแรกของวัน ปฏิทินจะพลิก\nและวันที่เหลือลดลง 1 วัน</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">ใส่วันที่หลังจากวันนี้</string>
     <string name="tut6_reset">กลับไปใช้ค่าที่แนะนำ</string>
     <string name="tut_more_night_title">แอปที่ใช้ได้ในเวลาพักผ่อน</string>
-    <string name="tut_more_night">เลือกแอปที่เปิดได้แม้ในเวลาพักกลางคืน\nเปิดได้ครั้งละ 5 นาที และรายการจะล้างตอนเช้า\nเลื่อนเวลาเริ่มคืนนี้ได้สูงสุด 2 ชั่วโมง (สัปดาห์ละครั้ง)\nโทรศัพท์และกล้องใช้ได้เสมอ\nเลือกเกมไม่ได้</string>
+    <string name="tut_more_night">เลือกแอปที่เปิดได้แม้ในเวลาพักกลางคืน\nเปิดได้ครั้งละ 5 นาที และรายการจะล้างตอนเช้า\nเลื่อนเวลาเริ่มคืนนี้ได้สูงสุด 2 ชั่วโมง (สัปดาห์ละครั้ง)\nโทรศัพท์และกล้องใช้ได้เสมอ\nเลือกเกมไม่ได้\nระหว่างเวลาพักผ่อน การแจ้งเตือนจะถูกปิดเสียง (สายเรียกเข้าและนาฬิกาปลุกยังดังอยู่)</string>
     <string name="camera">กล้อง</string>
     <string name="na_title">แอปที่ใช้ได้ในเวลาพักผ่อนตอนกลางคืน</string>
     <string name="na_desc">เลือกแอปที่อาจต้องใช้กะทันหันตอนกลางคืน (ชำระเงิน เดินทาง แผนที่ ฯลฯ) โทรศัพท์และกล้องใช้ได้เสมอ เลือกเกมไม่ได้ ถ้าเพิ่มระหว่างเวลาพัก ต้องเขียนเหตุผลหรือแก้โจทย์เลข 1 ข้อ เปิดแล้ว 5 นาทีจะกลับไปหน้าพัก แอปที่เลือกทั้งหมดจะถูกนำออกเมื่อเวลาพักจบ</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">คืนนี้เริ่ม %1$s</string>
     <string name="nd_used">สัปดาห์นี้ใช้ไปแล้ว (รีเซ็ตวันจันทร์)</string>
     <string name="nd_cancel">ยกเลิก</string>
+    <string name="q_cat">หมวดหมู่</string>
+    <string name="q_cat_hint">เช่น งาน ความสัมพันธ์ การเรียน</string>
+    <string name="q_search_hint">ค้นหาคำ</string>
+    <string name="q_f_all">ทั้งหมด</string>
+    <string name="q_f_words">คำ</string>
+    <string name="q_f_speaker">ผู้พูด</string>
+    <string name="q_f_cat">หมวดหมู่</string>
+    <string name="q_found">พบ %1$d รายการ</string>
+    <string name="night_quiet">ปิดเสียงการแจ้งเตือนยกเว้นสายเรียกเข้าระหว่างเวลาพักผ่อน</string>
+    <string name="night_quiet_rule">Loosen เวลาพักผ่อน</string>
 </resources>

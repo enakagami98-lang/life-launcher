@@ -403,7 +403,7 @@
     <string name="tut_more_title">이런 기능도 있어요</string>
     <string name="tut_more_body">쓰고 싶은 것만 쓰면 돼요.</string>
     <string name="tut_more_journal">그날 있었던 일과 좋았던 일을 기록할 수 있습니다.</string>
-    <string name="tut_more_quote">좋아하는 말을 등록하면 매일 하나가 홈 화면에 나와요. \'바꾸기\'로 다른 말을 볼 수 있어요.</string>
+    <string name="tut_more_quote">좋아하는 말을 등록하면 매일 하나가 홈 화면에 나와요.\n말한 사람과 분야별로 색이 나뉘고,\n말·말한 사람·분야로 검색할 수 있어요.</string>
     <string name="tut_more_tasks">마감이 가까운 순서로 정렬됩니다.\n체크하지 않은 것은 내일로 넘어갑니다.</string>
     <string name="tut_more_tear_title">달력 넘기기</string>
     <string name="tut_more_tear">그날 처음으로 목표나 할 일을\n입력하면 달력이 넘어가고\n남은 날수가 하루 줄어듭니다.</string>
@@ -540,7 +540,7 @@
     <string name="err_life_end">오늘 이후의 날짜를 입력하세요</string>
     <string name="tut6_reset">추천으로 되돌리기</string>
     <string name="tut_more_night_title">휴식 시간에 쓸 수 있는 앱</string>
-    <string name="tut_more_night">밤 휴식 시간에도 열 수 있는 앱을 고를 수 있어요.\n한 번에 5분씩 열 수 있고, 아침에 해제돼요.\n오늘 밤만 시작을 최대 2시간 늦출 수 있어요 (주 1회).\n전화와 카메라는 언제든 열 수 있어요.\n게임은 고를 수 없어요.</string>
+    <string name="tut_more_night">밤 휴식 시간에도 열 수 있는 앱을 고를 수 있어요.\n한 번에 5분씩 열 수 있고, 아침에 해제돼요.\n오늘 밤만 시작을 최대 2시간 늦출 수 있어요 (주 1회).\n전화와 카메라는 언제든 열 수 있어요.\n게임은 고를 수 없어요.\n쉬는 시간에는 알림이 꺼져요(전화와 알람은 울려요).</string>
     <string name="camera">카메라</string>
     <string name="na_title">밤 휴식 시간에도 쓸 수 있는 앱</string>
     <string name="na_desc">갑작스러운 일정으로 밤에도 쓰고 싶은 앱(결제·환승·지도 등)을 고를 수 있어요. 전화와 카메라는 언제든 쓸 수 있어요. 게임은 고를 수 없어요. 휴식 시간 중에 추가할 때는 이유를 쓰거나 계산 문제를 1개 풀어요. 연 뒤 5분이 지나면 휴식 화면으로 돌아가요. 고른 앱은 휴식 시간이 끝나면 모두 해제돼요.</string>
@@ -567,4 +567,14 @@
     <string name="nd_set">오늘 밤은 %1$s부터</string>
     <string name="nd_used">이번 주에는 이미 사용했어요 (월요일에 초기화)</string>
     <string name="nd_cancel">되돌리기</string>
+    <string name="q_cat">분야</string>
+    <string name="q_cat_hint">예: 일, 인간관계, 공부</string>
+    <string name="q_search_hint">말 검색</string>
+    <string name="q_f_all">전체</string>
+    <string name="q_f_words">말</string>
+    <string name="q_f_speaker">말한 사람</string>
+    <string name="q_f_cat">분야</string>
+    <string name="q_found">%1$d개</string>
+    <string name="night_quiet">쉬는 시간에는 전화 외 알림 끄기</string>
+    <string name="night_quiet_rule">Loosen 쉬는 시간</string>
 </resources>

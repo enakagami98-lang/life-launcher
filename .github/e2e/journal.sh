@@ -88,6 +88,31 @@ log "== 2c. 「チェンジする」でほかの言葉に（2026-12-05）"
 $UI tap "⟳ Change" >/dev/null; sleep 2; snap quote_changed
 expect_text "チェンジするとほかの言葉に" "“xyz”"
 expect_no_text "前の言葉ではなくなる" "“abc”"
+log "== 2d. 発言者・分野の色の名札と検索（2026-12-19）"
+$UI tap "xyz" >/dev/null; sleep 2
+$UI tapbelow "Who said it / who you heard it from" android.widget.EditText >/dev/null; sleep 4; softword kim
+$UI tapbelow "Category" android.widget.EditText >/dev/null; sleep 4; softword wow
+key KEYCODE_BACK
+$UI tap "Save" >/dev/null; sleep 2; snap quote_tagged
+expect_text "発言者の名札" "— kim"
+expect_text "分野の名札" "# wow"
+$UI tap "abc" >/dev/null; sleep 2
+expect_text "編集画面にこれまでの分野の名札" "wow"
+$UI tap "wow" >/dev/null; sleep 1
+$UI tap "Save" >/dev/null; sleep 2
+$UI tap "Category" >/dev/null; sleep 2; snap quote_search_cat
+expect_text "分野で探すと名前の名札と件数" "wow  2"
+$UI tap "wow  2" >/dev/null; sleep 2
+expect_text "分野で絞り込み" "2 found"
+$UI tap "Speaker" >/dev/null; sleep 2
+$UI tap "kim  1" >/dev/null; sleep 2; snap quote_search_speaker
+expect_text "発言者で絞り込み" "1 found"
+expect_no_text "ほかの人の言葉は出ない" "abc"
+$UI tap "Words" >/dev/null; sleep 2
+$UI tap "Search words" >/dev/null; sleep 4; softword ab
+key KEYCODE_BACK; snap quote_search_word
+expect_text "単語で検索" "1 found"
+expect_text "見つかった言葉" "abc"
 key KEYCODE_BACK
 
 log "== 3. 振り返り日記を書く（キーボードと入力欄が重ならないか）"

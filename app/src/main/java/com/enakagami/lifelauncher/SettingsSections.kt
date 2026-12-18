@@ -285,6 +285,17 @@ fun LockSection(apps: List<AppInfo>) {
         RangeEditor(stringResource(R.string.night), Guard.night) { Guard.updateNight(it) }
         NightDelayRow()
         NightAppsEditor(apps)
+        // おやすみ時間中は電話以外の通知を止める（2026-12-19。許可が無ければ「許可する」）
+        if (FocusQuiet.supported) {
+            SwitchRow(stringResource(R.string.night_quiet), Guard.nightQuiet) { Guard.updateNightQuiet(it) }
+            val granted = remember(resume) { FocusQuiet.granted(context) }
+            if (Guard.nightQuiet && !granted) {
+                Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.focus_quiet_need), color = Danger, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { FocusQuiet.openPermission(context) }) { Text(stringResource(R.string.allow), fontWeight = FontWeight.Bold) }
+                }
+            }
+        }
         SwitchRow(stringResource(R.string.s_goal_on), Guard.goalOn) { Guard.updateGoalOn(it) }
         SwitchRow(stringResource(R.string.mt_switch), Guard.morningTasksOn) { Guard.updateMorningTasksOn(it) }
         SwitchRow(stringResource(R.string.s_home_on_off), Guard.homeOnScreenOff) { Guard.updateHomeOnScreenOff(it) }

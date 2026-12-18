@@ -45,6 +45,11 @@ $UI see "おやすみ時間でも使えるアプリ" >/dev/null; snap settings
 expect_text "欄の見出し" "おやすみ時間でも使えるアプリ"
 expect_text "最初は電話とカメラだけ" "電話とカメラのほかに使えるアプリはありません"
 expect_text "ゲームは選べない説明" "ゲームは選べません"
+$UI see "おやすみ時間中は電話以外の通知を止める" >/dev/null
+expect_text "通知を止めるスイッチ（2026-12-19）" "おやすみ時間中は電話以外の通知を止める"
+expect_text "許可が無いときの案内" "おやすみモードへのアクセス"
+adb shell cmd notification allow_dnd $PKG >/dev/null 2>&1; sleep 1
+log "   おやすみ前の zen_mode=$(adb shell settings get global zen_mode | tr -d '\r')"
 
 log "== 1b. 今夜だけ遅らせる（夜を2時間後〜4時間後にして（テスト中に始まらないよう）、算数を解いて30分遅らせる）"
 H=$(adb shell date +%H | sed "s/[^0-9]//g"); S=$(printf "%02d" $(( (10#$H + 2) % 24 ))); E=$(printf "%02d" $(( (10#$H + 4) % 24 )))
@@ -88,6 +93,9 @@ expect_text "ロック画面が出る" "夜のおやすみ時間"
 expect_exact "カメラのボタン" "カメラ"
 expect_text "アプリを足すボタン" "アプリを足す"
 expect_exact "電話のボタン" "電話をかける"
+sleep 4; Z=$(adb shell settings get global zen_mode | tr -d '\r')
+if [ "$Z" != "0" ]; then ok "おやすみ時間に入ると通知が止まる（zen_mode=$Z）"; else ng "おやすみ時間なのに通知が止まっていない（zen_mode=0）"; fi
+log "   $(adb shell dumpsys notification | grep -m1 -o 'Loosen おやすみ時間[^,]*' )"
 
 log "== 3. カメラは開ける・リストに無いアプリは閉じられる"
 $UI tap "カメラ" >/dev/null; sleep 8; snap camera

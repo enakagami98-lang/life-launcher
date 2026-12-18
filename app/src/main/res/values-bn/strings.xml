@@ -400,7 +400,7 @@
     <string name="tut_more_title">আরও যা করতে পারেন</string>
     <string name="tut_more_body">যা ভালো লাগে শুধু সেটাই ব্যবহার করুন।</string>
     <string name="tut_more_journal">সেদিন কী ঘটল আর কী ভালো হলো, লিখে রাখতে পারেন।</string>
-    <string name="tut_more_quote">পছন্দের কথা সেভ করুন, প্রতিদিন একটি হোম স্ক্রিনে দেখাবে। অন্যটি দেখতে \"বদলান\" চাপুন।</string>
+    <string name="tut_more_quote">প্রিয় কথা সেভ করুন, প্রতিদিন একটি হোম স্ক্রিনে দেখাবে।\nবক্তা ও বিভাগ অনুযায়ী রঙে আলাদা করা থাকে,\nআর কথা, বক্তা বা বিভাগ দিয়ে খুঁজতে পারবেন।</string>
     <string name="tut_more_tasks">নিকটতম সময়সীমা অনুযায়ী সাজানো।\nযেগুলোতে টিক পড়েনি সেগুলো কালকে যাবে।</string>
     <string name="tut_more_tear_title">দৈনিক ক্যালেন্ডার</string>
     <string name="tut_more_tear">দিনের প্রথম লক্ষ্য বা কাজ\nলিখলে ক্যালেন্ডার উল্টে যাবে\nআর বাকি দিন এক কমবে।</string>
@@ -537,7 +537,7 @@
     <string name="err_life_end">আজকের পরের একটি তারিখ দিন</string>
     <string name="tut6_reset">প্রস্তাবিততে ফিরুন</string>
     <string name="tut_more_night_title">বিশ্রামের সময়ের অ্যাপ</string>
-    <string name="tut_more_night">রাতের বিশ্রামেও খোলা যায় এমন অ্যাপ বেছে নিন।\nপ্রতিবার ৫ মিনিট, আর সকালে তালিকা মুছে যায়।\nআজ রাতের শুরু ২ ঘণ্টা পর্যন্ত পিছিয়ে দিতে পারেন (সপ্তাহে ১ বার)।\nফোন আর ক্যামেরা সবসময় চলে।\nগেম বাছা যায় না।</string>
+    <string name="tut_more_night">রাতের বিশ্রামেও খোলা যায় এমন অ্যাপ বেছে নিন।\nপ্রতিবার ৫ মিনিট, আর সকালে তালিকা মুছে যায়।\nআজ রাতের শুরু ২ ঘণ্টা পর্যন্ত পিছিয়ে দিতে পারেন (সপ্তাহে ১ বার)।\nফোন আর ক্যামেরা সবসময় চলে।\nগেম বাছা যায় না।\nবিশ্রামের সময় নোটিফিকেশন বন্ধ থাকে (কল ও অ্যালার্ম বাজবে)।</string>
     <string name="camera">ক্যামেরা</string>
     <string name="na_title">রাতের বিশ্রামের সময় ব্যবহারযোগ্য অ্যাপ</string>
     <string name="na_desc">রাতে হঠাৎ দরকার হতে পারে এমন অ্যাপ বেছে নিন (পেমেন্ট, যাতায়াত, ম্যাপ…)। ফোন আর ক্যামেরা সবসময় চলে। গেম বাছা যায় না। বিশ্রামের সময়ে যোগ করতে কারণ লিখুন বা একটি অঙ্ক কষুন। খোলার ৫ মিনিট পর বিশ্রামের স্ক্রিনে ফিরে যাবেন। বিশ্রামের সময় শেষ হলে বাছা সব অ্যাপ সরে যায়।</string>
@@ -564,4 +564,14 @@
     <string name="nd_set">আজ রাত %1$s থেকে</string>
     <string name="nd_used">এই সপ্তাহে ব্যবহার হয়ে গেছে (সোমবার আবার)</string>
     <string name="nd_cancel">ফিরিয়ে নিন</string>
+    <string name="q_cat">বিভাগ</string>
+    <string name="q_cat_hint">যেমন: কাজ, সম্পর্ক, পড়াশোনা</string>
+    <string name="q_search_hint">কথা খুঁজুন</string>
+    <string name="q_f_all">সব</string>
+    <string name="q_f_words">কথা</string>
+    <string name="q_f_speaker">বক্তা</string>
+    <string name="q_f_cat">বিভাগ</string>
+    <string name="q_found">%1$dটি পাওয়া গেছে</string>
+    <string name="night_quiet">বিশ্রামের সময় কল ছাড়া নোটিফিকেশন বন্ধ রাখুন</string>
+    <string name="night_quiet_rule">Loosen বিশ্রামের সময়</string>
 </resources>
