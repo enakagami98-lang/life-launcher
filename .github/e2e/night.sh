@@ -62,7 +62,8 @@ $UI tap "$((10#$E))時" >/dev/null; $UI tap "00分" >/dev/null; sleep 1
 $UI tap "決定" >/dev/null; sleep 1
 expect_text "開始時刻" "${S}:00"; expect_text "終了時刻" "${E}:00"
 $UI tap "夜をオンにする" >/dev/null; sleep 3
-expect_no_text "まだ始まっていない" "夜のおやすみ時間"
+# 設定の「夜のおやすみ時間が終わったら…」に部分一致しないよう、夜の画面の見出しは完全一致で見る（2026-12-19）
+if $UI has "夜のおやすみ時間" >/dev/null; then ng "まだ始まっていないのに夜の画面"; else ok "まだ始まっていない"; fi
 $UI see "算数を解く" >/dev/null; $UI tap "算数を解く" >/dev/null; sleep 1
 $UI see "今夜だけ遅らせる" >/dev/null; snap delay_row
 expect_text "遅らせる欄" "今夜だけ遅らせる"

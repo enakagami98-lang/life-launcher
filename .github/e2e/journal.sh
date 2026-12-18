@@ -50,7 +50,7 @@ log "== 2. 今日の言葉を登録する"
 $UI tap "Today's words" >/dev/null; sleep 2; snap quote_empty
 expect_text "空のときの説明" "one shows here each day"
 $UI tap "＋ Add new" >/dev/null; sleep 2
-expect_text "入力欄はトップと同じ形の説明（2026-11-23）" "same line breaks"
+expect_no_text "入力欄の説明は消した（2026-12-14）" "same line breaks"
 $UI tapbelow "Words" android.widget.EditText >/dev/null; check_field "言葉の欄" quote_text_kb; softword abc
 $UI tapbelow "Source (book, show, etc.)" android.widget.EditText >/dev/null; check_field "出どころの欄" quote_source_kb; softword bac
 $UI tapbelow "Context / notes" android.widget.EditText >/dev/null; check_field "メモの欄（一番下）" quote_note_kb; softword cab
@@ -117,7 +117,7 @@ key KEYCODE_BACK
 
 log "== 3. 振り返り日記を書く（キーボードと入力欄が重ならないか）"
 to_journal; snap journal_empty
-expect_text "義務ではない説明" "No need to write every day"
+expect_no_text "義務ではない説明は消した（2026-12-14）" "No need to write every day"
 expect_text "まだ無い" "No entries yet"
 $UI tap "Write today's journal" >/dev/null; sleep 2; snap journal_editor
 $UI tapbelow "What happened and what you thought" android.widget.EditText >/dev/null; check_field "最初の欄" journal_first_kb; softword abc
